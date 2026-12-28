@@ -92,5 +92,5 @@ export const Transition: FC<Props> = ({
 
     useEventListener('animationend', handleAnimationEnd, nodeRef.current);
 
-    return (shouldRender || !unmountNode) && children;
+    return (show || shouldRender || !unmountNode) && children;
 };

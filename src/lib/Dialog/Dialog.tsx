@@ -63,7 +63,9 @@ export const Dialog = forwardRef<HTMLDialogElement, Props>(
         useFocusTrap(dialogRef.current, isOpen, trapFocus);
         useEffect(() => {
             if (isOpen) {
-                dialogRef.current?.showModal();
+                if (dialogRef.current && !dialogRef.current.open) {
+                    dialogRef.current.showModal();
+                }
                 document.body.classList.add(classes.noScroll);
             }
             onToggle(isOpen);

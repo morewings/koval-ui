@@ -50,6 +50,19 @@ export default defineConfig({
             recipe: 'vite',
         }),
     },
+    optimizeDeps: {
+        include: [
+            '@floating-ui/react-dom',
+            '@tanstack/react-table',
+            '@tanstack/react-virtual',
+            'awesome-debounce-promise',
+            'classnames',
+            'css-vars-hook',
+            'storybook/test',
+            'use-debounce',
+            'vitest-browser-react',
+        ],
+    },
     test: {
         passWithNoTests: true,
         browser: {
@@ -74,6 +87,7 @@ export default defineConfig({
                 test: {
                     name: 'unit',
                     globals: true,
+                    setupFiles: ['./src/internal/testUtils/setupVitest.tsx'],
                 },
             },
             {

@@ -1,64 +1,87 @@
-export {};
-// import type {FC} from 'react';
-// import {createRef} from 'react';
-//
-// import {render} from '@/common/testUtils';
-//
-// /**
-//  * Test utility containing a set of tests to cover Library API features.
-//  * @see LibraryProps
-//  * @example
-//  * // inside test file
-//  * libraryAPITestCase(
-//  *  // provide a Component to test
-//  *  Accordion,
-//  *  // Set name to label tests
-//  *  'Accordion',
-//  *  // Add props required to run component
-//  *  { content: itemSingleComponent }
-//  *  );
-//  */
-// export const libraryAPITestCase = <TProps,>(Component: FC<TProps>, name: string, defaultProps = {} as TProps) => {
-//     describe(`${name} - Native API`, () => {
-//         const propValue = 'bar';
-//
-//         it('renders provided `data-` attributes', () => {
-//             const name = 'foo';
-//             const {getByTestId} = render(
-//                 <Component
-//                     {...defaultProps}
-//                     dataAttributes={{[name]: propValue, testid: propValue}}
-//                     className={propValue}
-//                 />
-//             );
-//             expect(getByTestId(propValue)).toHaveAttribute(`data-${name}`, propValue);
-//             expect(getByTestId(propValue)).toHaveAttribute('data-testid', propValue);
-//         });
-//
-//         it.each(['id', 'role'])('renders native string props', propName => {
-//             const {getByTestId} = render(
-//                 <Component {...defaultProps} dataAttributes={{testid: propValue}} {...{[propName]: propValue}} />
-//             );
-//             expect(getByTestId(propValue)).toHaveAttribute(propName, propValue);
-//         });
-//
-//         it('renders `className` prop', () => {
-//             const {getByTestId} = render(
-//                 <Component {...defaultProps} dataAttributes={{testid: propValue}} className={propValue} />
-//             );
-//             expect(getByTestId(propValue).getAttribute('class')).toMatch(propValue);
-//         });
-//
-//         it('accepts ref as a callback', () => {
-//             const ref = jest.fn();
-//             render(<Component {...defaultProps} innerRef={ref} />);
-//             expect(ref.mock.calls[0][0]).toMatchSnapshot();
-//         });
-//
-//         it('accepts ref as a Mutable Object', () => {
-//             const ref = createRef<HTMLInputElement>();
-//             render(<Component {...defaultProps} innerRef={ref} />);
-//             expect(ref.current).toMatchSnapshot();
-//         });
-//     });
-// };
+import type {ComponentType, ReactNode} from 'react';
+import {createRef} from 'react';
+import {describe, expect, test, vi} from 'vitest';
+import {page} from 'vitest/browser';
+
+import type {DataAttributes, LibraryProps} from './LibraryTypes.tsx';
+
+export type LibraryAPITestOptions<TProps> = {
+    defaultProps?: Partial<TProps>;
+    wrapper?: ComponentType<{children: ReactNode}>;
+    skipRef?: boolean;
+};
+
+/**
+ * Shared browser-mode contract test suite verifying Koval UI's standard
+ * `LibraryProps & DataAttributes` and `forwardRef` behavior.
+ */
+export const libraryAPITestCase = <TProps extends DataAttributes & LibraryProps>(
+    Component: ComponentType<TProps>,
+    name: string,
+    options: LibraryAPITestOptions<NoInfer<TProps>> = {}
+) => {
+    const {defaultProps = {} as Partial<TProps>, wrapper, skipRef = false} = options;
+    const TargetComponent = Component as ComponentType<Record<string, unknown>>;
+
+    describe(`${name} - Library API`, () => {
+        test('forwards data-* and aria-* attributes', async () => {
+            const {getByTestId} = await page.render(
+                <TargetComponent
+                    {...defaultProps}
+                    data-testid="koval-api-target"
+                    data-custom="custom-val"
+                    aria-label="koval-aria-label"
+                />,
+                {wrapper}
+            );
+            const target = getByTestId('koval-api-target');
+            await expect.element(target).toHaveAttribute('data-custom', 'custom-val');
+            await expect.element(target).toHaveAttribute('aria-label', 'koval-aria-label');
+        });
+
+        test('forwards id and role props', async () => {
+            const customId = defaultProps.id ?? 'koval-custom-id';
+            const {getByTestId} = await page.render(
+                <TargetComponent
+                    {...defaultProps}
+                    id={customId}
+                    role="region"
+                    data-testid="koval-api-props"
+                />,
+                {wrapper}
+            );
+            const target = getByTestId('koval-api-props');
+            await expect.element(target).toHaveAttribute('id', customId);
+            await expect.element(target).toHaveAttribute('role', 'region');
+        });
+
+        test('applies custom className', async () => {
+            const {container} = await page.render(
+                <TargetComponent
+                    {...defaultProps}
+                    className="koval-custom-class"
+                    data-testid="koval-api-class"
+                />,
+                {wrapper}
+            );
+            expect(container.ownerDocument.querySelector('.koval-custom-class')).not.toBeNull();
+        });
+
+        if (!skipRef) {
+            test('forwards callback and object refs to a DOM Element', async () => {
+                const callbackRef = vi.fn();
+                const objectRef = createRef<HTMLElement>();
+
+                await page.render(<TargetComponent {...defaultProps} ref={callbackRef} />, {
+                    wrapper,
+                });
+                expect(callbackRef).toHaveBeenCalledWith(expect.any(Element));
+
+                await page.render(<TargetComponent {...defaultProps} ref={objectRef} />, {
+                    wrapper,
+                });
+                expect(objectRef.current).toBeInstanceOf(Element);
+            });
+        }
+    });
+};

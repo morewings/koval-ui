@@ -1,97 +1,73 @@
 ---
 name: create-component
 description: >-
-  Scaffold and implement a new Koval UI React component under src/lib/ following
-  the project's TypeScript, CSS Modules, theme token, SSR, Storybook 10, and
-  Vitest browser-mode conventions. Use when creating a new component or adding
-  missing stories, MDX docs, or tests to an existing component.
+  Scaffold and implement a new Koval UI React component (or sub-component in a
+  multi-component module) under src/lib/ following Koval UI's TypeScript, CSS
+  Modules, internal hooks/icons, SSR, and packaging conventions. Use when adding
+  a new component or extending an existing component family.
 ---
 
 # Create a Koval UI Component
 
-Follow this checklist when adding a new component under `src/lib/<ComponentName>/`.
+Follow this workflow when adding a new component under `src/lib/<ComponentName>/` (or a new sub-component inside a multi-component directory such as `Text/`, `Number/`, `Name/`, `Layout/`, `Skeleton/`, or `Navigation/`).
 
-> **Reminder (Rule #1)**: Never stage or commit generated files (`git add`, `git commit`, etc. are forbidden).
+> **Rule #1 (Git)**: Never stage or commit generated files (`git add`, `git commit`, etc. are forbidden).
+>
+> **Theme Guardrail**: Consume existing `--kg-*` variables from `src/lib/Theme/theme.ts`. If a token appears missing or any theme/color/token decision is unclear, **never guess or hardcode values—activate `manage-themes` and ask the user first**.
+>
+> **Strict Browser Policy (Local Chrome via Chrome MCP ONLY)**: When visually previewing or debugging the new component in a browser, **always use the local Google Chrome browser via Chrome MCP** (see `storybook-workbench`). Never use Playwright scripts, Puppeteer, webview browsers, or any other browser alternative.
 
-## 1. Pick the Right Reference Pattern
+## 1. Select the Matching Component Archetype
 
-Before writing code, inspect an existing sibling component matching the category:
+Inspect the closest reference component and reuse existing primitives from [internal-primitives.md](./references/internal-primitives.md) before writing custom hooks, icons, or utilities:
 
-- **Action / Presentational DOM wrapper**: `src/lib/Button/` or `src/lib/Card/`
-- **Textual or validated form input**: `src/lib/InputText/` (uses `@/internal/inputs` validation hooks & prop types)
-- **Floating / positioned UI**: `src/lib/Tooltip/` or `src/lib/Select/` (uses `@floating-ui/react-dom` and `@/internal/Portal`)
-- **Global state / imperative overlay**: `src/lib/Dialog/`, `src/lib/Toast/`, or `src/lib/Drawer/` (uses `@/internal/store/createStoreProvider.tsx` and must be wired into `src/lib/Provider/Provider.tsx` if global)
+1. **Presentational / Semantic Wrapper** (`src/lib/Button/`, `src/lib/Card/`, `src/lib/Figure/`, `src/lib/Progress/`):
+   - Native HTML element wrapped in `forwardRef<HTMLElementType, Props>` with `DataAttributes & LibraryProps`.
+2. **Form Input Control** (`src/lib/InputText/`, `src/lib/InputNumber/`, `src/lib/InputCheckbox/`, `src/lib/Select/`):
+   - Intersect props with `NativePropsTextual` (or `NativePropsInteractive` / `NativePropsNumeric`), `CallbackPropsTextual` (or `CallbackPropsInteractive`), and `ValidationProps` from `@/internal/inputs`.
+   - Wire `useInternalRef`, `useInternalId`, `useValidation`, `useExternalValidation`, `useRevalidateOnFormChange`, and validation icons (`@/internal/Icons`).
+   - Import or follow `@/internal/inputs/stateSelectorsTextual.css` / `stateSelectorsInteractive.css` patterns, and showcase the new input inside `src/lib/Form/Form.stories.tsx` ("With all available inputs").
+3. **Floating / Anchored Overlay** (`src/lib/Tooltip/`, `src/lib/Menu/`):
+   - Position with `@floating-ui/react-dom`, render overlay through `@/internal/Portal`, and handle dismissal with `useDismiss` / `useOutsideClick` / `useFocusTrap`.
+4. **Global Store-Driven Overlay** (`src/lib/Dialog/`, `src/lib/Drawer/`, `src/lib/Toast/`, `src/lib/Notification/`):
+   - Build context + reducer with `createStoreProvider` (`@/internal/store/createStoreProvider.tsx`), expose a `use<ComponentName>State` hook, use `@/internal/Transitions` and `@/internal/Actions`, and **mount `<ComponentNameProvider>` inside `src/lib/Provider/Provider.tsx`**.
+5. **Intl / Locale-Aware Formatter** (`src/lib/DateTime/`, `src/lib/Number/`, `src/lib/Name/`, `src/lib/Flag/`):
+   - Use `useBrowserLocale` and ISO/unit types from `@/internal/locale`.
+6. **Media or Virtualized Widget** (`src/lib/Audio/`, `src/lib/Video/`, `src/lib/VirtualList/`, `src/lib/DataTable/`):
+   - Reuse `@/internal/MediaEmbeds` hooks (`usePlay`, `useSound`, `useTime`, `useLoadingState`) or `@tanstack/react-virtual` / `@tanstack/react-table`.
 
-## 2. Create Component Files in `src/lib/<ComponentName>/`
+## 2. Implement Component Source Files in `src/lib/<ComponentName>/`
 
 ### `Types.ts` *(optional)*
-Extract shared `enum` constants (e.g., `Variants`, `Sizes`) or complex union types here. Never use TypeScript `interface` — only `type` and `enum`.
+- Extract shared `enum` constants (`Variants`, `Sizes`, `Modes`) or union types. Never use TypeScript `interface`—only `type` and `enum`.
 
 ### `<ComponentName>.module.css`
 - Use `camelCase` class names (`localsConvention: 'camelCase'`).
-- Place local `--kebab-case` CSS custom properties **before** standard CSS properties, and keep standard CSS properties sorted **alphabetically** (or run `CI=true pnpm fix:style` afterwards).
-- Use `--kg-*` theme variables from `src/lib/Theme/theme.ts` (`--kg-color-do`, `--kg-background-000`, `--kg-size-unit`, `--kg-border-radius-300`, `--kg-time-xs`, etc.).
-- Keep CSS nesting depth `<= 3` and compound selectors `<= 5`. Put spaces around `calc()` operators.
-- Do **not** wrap rules in `@layer`; `wrapInLayerPlugin.ts` wraps `.module.css` files in `@layer koval-components` automatically.
+- Declare local `--kebab-case` custom properties **first**, followed by standard CSS properties sorted **alphabetically** (or run `CI=true pnpm fix:style`).
+- Consume `--kg-*` tokens (`--kg-color-do`, `--kg-background-000`, `--kg-size-unit`, `--kg-border-radius-300`, `--kg-time-xs`, etc.).
+- Keep CSS nesting depth `<= 3`, compound selectors `<= 5`, and put spaces around `calc()` operators.
+- Do **not** add `@layer`; `wrapInLayerPlugin.ts` wraps every `.module.css` file in `@layer koval-components` automatically.
 
 ### `<ComponentName>.tsx`
-- Enforce 4-group import ordering with one blank line between groups:
+- Enforce 4-group import ordering with one empty line between groups:
   1. Node builtins
-  2. External packages (`react`, `classnames`) — keep `import type {...}` separate from runtime imports!
-  3. Internal `@/...` (`import type {DataAttributes, LibraryProps} from '@/internal/LibraryAPI';`)
+  2. External runtime packages (`react`, `classnames`, `@floating-ui/react-dom`) — never import `devDependencies` in `src/lib/` or `src/internal/`, and always separate `import type` from value imports!
+  3. Internal `@/...` (`@/internal/LibraryAPI`, `@/internal/hooks/...`, `@/lib/...`)
   4. Relative (`./<ComponentName>.module.css`, `./Types.ts`)
-- Format with 4-space indent, single quotes, semicolons, and **no bracket spacing** (`{foo}`, not `{ foo }`).
-- Define props as `export type Props = DataAttributes & LibraryProps & { ... };`.
-- Wrap DOM elements with `forwardRef<HTMLElementType, Props>(...)` and set `<ComponentName>.displayName = '<ComponentName>';`.
-- Guard any browser-only globals (`window`, `document`, `navigator`) inside `useEffect`, `useSafeLayoutEffect`, event callbacks, or `isBrowser` checks (`eslint-plugin-ssr-friendly`).
+- Format with 4 spaces, single quotes, semicolons, and **no bracket spacing** (`{foo}`).
+- Define `export type Props = DataAttributes & LibraryProps & { ... };` with JSDoc comments on public props (consumed by Storybook `react-docgen-typescript`).
+- Wrap DOM elements in `forwardRef<HTMLElementType, Props>(...)` and set `<ComponentName>.displayName = '<ComponentName>';`.
+- **SSR safety (`eslint-plugin-ssr-friendly`)**: Never access `window`, `document`, `navigator`, or browser-only constructors during render or module evaluation; guard inside `useEffect`, `useSafeLayoutEffect`, event callbacks, or `isBrowser`.
 
-### `<ComponentName>.stories.tsx`
-- Use Storybook 10 CSF3 with `@storybook/react-vite` and `storybook/test`:
-  ```tsx
-  import type {Meta, StoryObj} from '@storybook/react-vite';
-  import {fn} from 'storybook/test';
-  ```
-- Place the story `title` under one of the top-level categories configured in `.storybook/preview.tsx`: `Layout/...`, `Inputs/...`, `Typography/...`, `Embeds & IFrame/...`, or `Components/...`.
-- Hide base/noise props (`className`, `id`, `role`, event callbacks) from the controls table via `argTypes: {className: {table: {disable: true}}}` when matching sibling stories.
+### `index.ts` & Public Entry Export
+1. Create `src/lib/<ComponentName>/index.ts` exporting the component, any public hooks/enums, and public prop/config types (`export type {Props as ComponentNameProps} from './ComponentName.tsx';`).
+2. Re-export the public API from `src/lib/index.ts`.
 
-### `<ComponentName>.mdx`
-- Document imports, description, `<Primary />`, and `<ArgTypes of={ComponentName} />` using `@storybook/addon-docs/blocks` (see `src/lib/Button/Button.mdx`). Ensure the `<Meta title="..." />` matches the intended Storybook sidebar section.
+## 3. Add Stories, MDX Docs, Tests & Verify (Companion Skills)
 
-### `<ComponentName>.test.tsx`
-- Write Vitest browser-mode tests using `vitest` and `vitest-browser-react` (runs in headless Chromium via Playwright):
-  ```tsx
-  import {describe, expect, test} from 'vitest';
-  import {render} from 'vitest-browser-react';
+Complete the component by following these dedicated skills in order:
 
-  import {Provider} from '@/lib/Provider';
-
-  import {ComponentName} from './ComponentName.tsx';
-
-  describe('ComponentName', () => {
-      test('renders children', async () => {
-          const {getByText} = await render(
-              <Provider>
-                  <ComponentName>Hello</ComponentName>
-              </Provider>
-          );
-          await expect.element(getByText('Hello')).toBeInTheDocument();
-      });
-  });
-  ```
-
-### `index.ts` & Public Export
-1. In `src/lib/<ComponentName>/index.ts`:
-   ```ts
-   export {ComponentName} from './ComponentName.tsx';
-   export type {Props as ComponentNameProps} from './ComponentName.tsx';
-   ```
-2. Export the component (and any public types/hooks) from `src/lib/index.ts`.
-
-## 3. Validate Everything
-
-Run the verification suite and fix any reported issues (add `--config.verify-deps-before-run=false` after `pnpm` when running inside a sandbox):
-
-```bash
-CI=true pnpm fix:code && CI=true pnpm fix:style && CI=true pnpm fix:mdx
-CI=true pnpm lint:types && CI=true pnpm test && CI=true pnpm build
-```
+1. **Stories & MDX Docs**: Follow **`create-story`** to author `<ComponentName>.stories.tsx` and `<ComponentName>.mdx`.
+2. **Browser Unit & Interaction Tests**: Follow **`write-tests`** to author `<ComponentName>.test.tsx` (including `libraryAPITestCase`) and optional story `play` functions.
+3. **Live Visual Check in Local Chrome**: Follow **`storybook-workbench`** to inspect the component across themes and viewports in **local Chrome via Chrome MCP**.
+4. **Full Verification Gate**: Follow **`verify-changes`** (`fix:code`, `fix:style`, `fix:mdx`, `lint:types`, `test`, `test:storybook`, `build`, `build:docs`).

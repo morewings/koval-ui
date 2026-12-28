@@ -140,9 +140,24 @@ Every public component under `src/lib/<ComponentName>/` follows a consistent str
 - **`<ComponentName>.mdx`**:
   - Storybook docs page using `@storybook/addon-docs/blocks` (`Meta`, `Markdown`, `Primary`, `ArgTypes`).
 - **`<ComponentName>.test.tsx`**:
-  - Vitest browser-mode tests using `vitest` and `vitest-browser-react` (wrapped in `<Provider>` when theme/context is required).
-  - Note: `render(...)` from `vitest-browser-react` is **async** (`const {getByRole} = await render(...)`) and runs in real headless Chromium via Playwright; use `await expect.element(locator)...` assertions.
+  - Vitest browser-mode tests using `vitest` and `page` / `userEvent` from `vitest/browser`.
+  - Shared test setup (`src/internal/testUtils/setupVitest.tsx`, configured in `vitest.config.ts`) automatically loads `@/lib/CSS/styles.css` and wraps `page.render(...)` / `page.renderHook(...)` in `<Provider>`, so individual tests do not need to import `<Provider>` (import `render` from `@/internal/testUtils` only when passing `{theme}` or `{withoutProvider: true}`).
+  - Note: `page.render(...)` is **async** (`const {getByRole} = await page.render(...)`); use `await expect.element(locator)...` assertions.
 - **`Types.ts`** *(optional)*:
   - Extracted enums/types (e.g., `Variants`, `Sizes`) when shared across files.
 - **`index.ts`**:
   - Re-exports the component and its public types (`export {ComponentName} from './ComponentName.tsx';`, `export type {Props as ComponentNameProps} from './ComponentName.tsx';`), and **must** be re-exported from `src/lib/index.ts`.
+
+---
+
+## 7. Browser Policy, Theming Guardrail & Workspace Skills
+
+- **Local Chrome via Chrome MCP ONLY**: For all live browser tasks (inspecting Storybook stories, switching themes/viewports, verifying visual layout, or debugging DOM/CSS/console), **always use the local Google Chrome browser via Chrome MCP**. Never use standalone Playwright scripts/CLIs, Puppeteer, built-in webview browsers, or any other browser alternative.
+- **Theming — Always Ask, Never Guess**: Theming in Koval UI is active, ongoing work. Never invent, extrapolate, or guess `--kg-*` token names, colors, contrast pairings, preset overrides, or `PublicThemeType` exposure. Always ask the user for exact decisions before modifying theme context.
+- **Granular Procedural Skills (`.agents/skills/`)**: Load the matching skill before starting work:
+  - `create-component` — Scaffold/extend `src/lib/` components across all 6 archetypes + `src/internal/` primitives catalog.
+  - `create-story` — Author Storybook 10 CSF3 `*.stories.tsx` and companion `*.mdx` pages using shared `@/internal` controls/mocks.
+  - `storybook-workbench` — Run `pnpm start:docs`, use `@storybook/addon-mcp` (`/mcp`), inspect `/iframe.html` in local Chrome via Chrome MCP, and maintain `.storybook/*`.
+  - `write-tests` — Author `vitest-browser-react` unit tests (`libraryAPITestCase`, `<Provider>`, async validation, portals) and story `play` tests.
+  - `manage-themes` — Clarify and apply theme token, preset (`Podil`/`Dnipro`/`Dovzhenko`), and `convert:theme` changes.
+  - `verify-changes` — Execute full static analysis, MDX formatting, tests, `pnpm build`, and `pnpm build:docs` checks.
