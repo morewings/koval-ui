@@ -40,6 +40,9 @@ export type Props = DataAttributes &
         placement?: Placement;
     };
 
+/**
+ * @see https://koval.support/docs/floating/tooltip
+ */
 export const Tooltip = forwardRef<HTMLDivElement, Props>(
     (
         {

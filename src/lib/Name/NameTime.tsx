@@ -29,6 +29,9 @@ export type Props = DataAttributes &
         timePeriod: keyof typeof TimePeriods;
     };
 
+/**
+ * @see https://koval.support/docs/localized/name
+ */
 export const NameTime = forwardRef<HTMLDivElement, Props>(
     ({className, locale: localeProp, timePeriod, style, ...nativeProps}, ref) => {
         const userLocale = useBrowserLocale();

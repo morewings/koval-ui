@@ -23,6 +23,9 @@ export type Props = DataAttributes &
         double?: boolean;
     };
 
+/**
+ * @see https://koval.support/docs/content/skeleton
+ */
 export const SkeletonAction = forwardRef<HTMLDivElement, Props>(
     (
         {

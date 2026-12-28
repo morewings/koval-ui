@@ -90,6 +90,9 @@ export type Props = DataAttributes &
         permissionsConfig?: PermissionsConfig;
     };
 
+/**
+ * @see https://koval.support/docs/embeds/iframe
+ */
 export const Iframe = forwardRef<HTMLIFrameElement, Props>(
     (
         {

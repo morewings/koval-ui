@@ -31,6 +31,9 @@ export type Props = DataAttributes &
         id: string;
     };
 
+/**
+ * @see https://koval.support/docs/floating/drawer
+ */
 export const Drawer = forwardRef<HTMLDivElement, Props>(
     ({children, className, placement = Placements.left, id, ...nativeProps}, refProp) => {
         const ref = useInternalRef(refProp);

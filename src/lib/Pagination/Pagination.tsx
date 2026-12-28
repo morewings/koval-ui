@@ -31,6 +31,9 @@ export type Props = DataAttributes &
         showPageButtons?: boolean;
     };
 
+/**
+ * @see https://koval.support/docs/content/pagination
+ */
 export const Pagination = forwardRef<HTMLDivElement, Props>(
     (
         {

@@ -19,6 +19,9 @@ export type Props = DataAttributes &
         borderRadius?: number;
     };
 
+/**
+ * @see https://koval.support/docs/content/skeleton
+ */
 export const SkeletonShape = forwardRef<HTMLDivElement, Props>(
     (
         {

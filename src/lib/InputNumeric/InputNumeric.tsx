@@ -48,6 +48,9 @@ export type Props = DataAttributes &
         mode?: keyof typeof Modes;
     };
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputNumeric = forwardRef<HTMLInputElement, Props>(
     (
         {

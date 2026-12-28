@@ -27,6 +27,9 @@ const filterUndefined = (target: Record<string, number | string | undefined>) =>
     >;
 };
 
+/**
+ * @see https://koval.support/docs/layout/grid
+ */
 export const Col = forwardRef<HTMLElement, ColProps>(
     (
         {

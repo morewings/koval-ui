@@ -34,6 +34,9 @@ export type Props = DataAttributes &
         label?: string;
     };
 
+/**
+ * @see https://koval.support/docs/content/progress
+ */
 export const Progress = forwardRef<HTMLProgressElement, Props>(
     (
         {max = 100, value, className, variant = Variants.plain, label, id: idProp, ...nativeProps},

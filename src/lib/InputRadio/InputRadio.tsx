@@ -21,6 +21,9 @@ export type Props = DataAttributes &
         label?: string;
     };
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputRadio = forwardRef<HTMLInputElement, Props>(
     (
         {

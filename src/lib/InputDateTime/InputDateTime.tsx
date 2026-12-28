@@ -29,6 +29,9 @@ export type Props = DataAttributes &
 
 const noOp = () => {};
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputDateTime = forwardRef<HTMLInputElement, Props>(
     (
         {

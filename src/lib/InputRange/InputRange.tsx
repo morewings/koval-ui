@@ -55,6 +55,9 @@ const createOptions = ({
     });
 };
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputRange = forwardRef<HTMLInputElement, Props>(
     (
         {

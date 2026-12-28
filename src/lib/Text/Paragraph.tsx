@@ -26,6 +26,9 @@ export type Props = DataAttributes &
         hyphens?: keyof typeof Hyphens;
     };
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const P = forwardRef<HTMLParagraphElement, Props>(
     ({children, className, hyphens = Hyphens.none, ...nativeProps}, ref) => {
         return (

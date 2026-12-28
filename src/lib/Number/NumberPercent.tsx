@@ -22,6 +22,9 @@ export type Props = DataAttributes &
         | 'currencySign'
     >;
 
+/**
+ * @see https://koval.support/docs/localized/number
+ */
 export const NumberPercent = forwardRef<HTMLSpanElement, Props>(
     (
         {

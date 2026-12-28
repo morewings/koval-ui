@@ -50,6 +50,9 @@ export type Props = DataAttributes &
         resize?: 'horizontal' | 'vertical' | 'both' | 'none';
     };
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const Textarea = forwardRef<HTMLTextAreaElement, Props>(
     (
         {

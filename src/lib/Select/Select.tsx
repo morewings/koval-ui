@@ -41,6 +41,9 @@ export type Props = DataAttributes &
         size?: SelectHTMLAttributes<HTMLSelectElement>['size'];
     };
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const Select = forwardRef<HTMLSelectElement, Props>(
     (
         {

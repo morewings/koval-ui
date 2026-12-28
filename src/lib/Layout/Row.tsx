@@ -19,6 +19,9 @@ type RowProps = DataAttributes &
         children: ReactNode;
     };
 
+/**
+ * @see https://koval.support/docs/layout/grid
+ */
 export const Row = forwardRef<HTMLElement, RowProps>(
     ({className, children, as = 'div', ...nativeProps}, ref) => {
         const {LocalRoot, ref: internalRef} = useLocalTheme();

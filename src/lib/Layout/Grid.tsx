@@ -33,6 +33,9 @@ const normalizeWidth = (widthProp: Props['width']) => {
     return `${widthProp}px`;
 };
 
+/**
+ * @see https://koval.support/docs/layout/grid
+ */
 export const Grid = forwardRef<HTMLElement, Props>(
     ({width = 1280, className, as = 'div', children, gap = 16, base = 12, ...nativeProps}, ref) => {
         const {LocalRoot, ref: internalRef} = useLocalTheme();

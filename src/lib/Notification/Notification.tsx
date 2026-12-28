@@ -17,6 +17,9 @@ export type Props = NotificationProps & {
     onDenied?: () => void;
 };
 
+/**
+ * @see https://koval.support/docs/floating/notification
+ */
 export const Notification: FC<Props> = ({
     id,
     title,

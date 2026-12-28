@@ -72,6 +72,9 @@ export type Props = DataAttributes &
         children?: ReactNode;
     };
 
+/**
+ * @see https://koval.support/docs/embeds/audio
+ */
 export const Audio = forwardRef<HTMLAudioElement, Props>(
     (
         {

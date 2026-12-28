@@ -39,6 +39,9 @@ export type Props = DataAttributes &
         height?: number;
     };
 
+/**
+ * @see https://koval.support/docs/content/card
+ */
 export const Card = forwardRef<HTMLDivElement, Props>(
     (
         {

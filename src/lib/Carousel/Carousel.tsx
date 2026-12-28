@@ -36,6 +36,9 @@ export type Props = {
     autoRotate?: number;
 };
 
+/**
+ * @see https://koval.support/docs/content/carousel
+ */
 export const Carousel: FC<Props> = ({
     children,
     width,

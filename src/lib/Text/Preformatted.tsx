@@ -19,6 +19,9 @@ export type Props = DataAttributes &
         contentEditable?: HTMLAttributes<HTMLPreElement>['contentEditable'];
     };
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const Pre = forwardRef<HTMLPreElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (

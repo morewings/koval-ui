@@ -15,6 +15,9 @@ export type Props = DataAttributes &
         children?: ReactNode;
     };
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const A = forwardRef<HTMLAnchorElement, Props & {href?: string}>(
     ({children, className, href = '#', ...nativeProps}, ref) => {
         return (
@@ -31,6 +34,9 @@ export const A = forwardRef<HTMLAnchorElement, Props & {href?: string}>(
 
 A.displayName = 'A';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const B = forwardRef<HTMLElement, Props>(({children, className, ...nativeProps}, ref) => {
     return (
         <b {...nativeProps} className={classNames(classes.bold, className)} ref={ref}>
@@ -41,6 +47,9 @@ export const B = forwardRef<HTMLElement, Props>(({children, className, ...native
 
 B.displayName = 'B';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const Strong = forwardRef<HTMLElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -55,6 +64,9 @@ Strong.displayName = 'Strong';
 
 B.displayName = 'B';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const I = forwardRef<HTMLElement, Props>(({children, className, ...nativeProps}, ref) => {
     return (
         <i {...nativeProps} className={classNames(classes.italic, className)} ref={ref}>
@@ -65,6 +77,9 @@ export const I = forwardRef<HTMLElement, Props>(({children, className, ...native
 
 I.displayName = 'I';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const Em = forwardRef<HTMLElement, Props>(({children, className, ...nativeProps}, ref) => {
     return (
         <em {...nativeProps} className={classNames(classes.emphasized, className)} ref={ref}>
@@ -75,6 +90,9 @@ export const Em = forwardRef<HTMLElement, Props>(({children, className, ...nativ
 
 Em.displayName = 'Em';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const Mark = forwardRef<HTMLElement, Props>(({children, className, ...nativeProps}, ref) => {
     return (
         <mark {...nativeProps} className={classNames(classes.marked, className)} ref={ref}>
@@ -85,6 +103,9 @@ export const Mark = forwardRef<HTMLElement, Props>(({children, className, ...nat
 
 Mark.displayName = 'Mark';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const Small = forwardRef<HTMLElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -97,6 +118,9 @@ export const Small = forwardRef<HTMLElement, Props>(
 
 Small.displayName = 'Small';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const Del = forwardRef<HTMLModElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -109,6 +133,9 @@ export const Del = forwardRef<HTMLModElement, Props>(
 
 Del.displayName = 'Del';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const Ins = forwardRef<HTMLModElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -121,6 +148,9 @@ export const Ins = forwardRef<HTMLModElement, Props>(
 
 Ins.displayName = 'Ins';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const Sub = forwardRef<HTMLElement, Props>(({children, className, ...nativeProps}, ref) => {
     return (
         <sub {...nativeProps} className={classNames(classes.subscript, className)} ref={ref}>
@@ -131,6 +161,9 @@ export const Sub = forwardRef<HTMLElement, Props>(({children, className, ...nati
 
 Sub.displayName = 'Sub';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const Sup = forwardRef<HTMLElement, Props>(({children, className, ...nativeProps}, ref) => {
     return (
         <sup {...nativeProps} className={classNames(classes.superscript, className)} ref={ref}>
@@ -141,6 +174,9 @@ export const Sup = forwardRef<HTMLElement, Props>(({children, className, ...nati
 
 Sup.displayName = 'Sup';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const Kbd = forwardRef<HTMLElement, Props>(({children, className, ...nativeProps}, ref) => {
     return (
         <kbd {...nativeProps} className={classNames(classes.keyboard, className)} ref={ref}>
@@ -151,6 +187,9 @@ export const Kbd = forwardRef<HTMLElement, Props>(({children, className, ...nati
 
 Kbd.displayName = 'Kbd';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const Code = forwardRef<HTMLElement, Props>(({children, className, ...nativeProps}, ref) => {
     return (
         <code {...nativeProps} className={classNames(classes.code, className)} ref={ref}>
@@ -161,6 +200,9 @@ export const Code = forwardRef<HTMLElement, Props>(({children, className, ...nat
 
 Code.displayName = 'Code';
 
+/**
+ * @see https://koval.support/docs/typography/inline
+ */
 export const S = forwardRef<HTMLElement, Props>(({children, className, ...nativeProps}, ref) => {
     return (
         <s {...nativeProps} className={classNames(classes.strikeThrough, className)} ref={ref}>

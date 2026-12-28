@@ -31,6 +31,9 @@ export type Props = DataAttributes &
         enableNoWrap?: boolean;
     } & DateFormatOptions;
 
+/**
+ * @see https://koval.support/docs/localized/date
+ */
 export const DateTime = forwardRef<HTMLSpanElement, Props>(
     (
         {
