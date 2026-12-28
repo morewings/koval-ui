@@ -16,8 +16,12 @@ import {Variants} from './Variants.ts';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Reference element that anchors the floating menu */
         children: ReactNode;
-        /** Control visibility of the Menu */
+        /**
+         * Control visibility of the Menu
+         * @see https://koval.support/docs/floating/menu
+         */
         isOpen?: boolean;
         /**
          * Provide Menu content

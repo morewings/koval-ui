@@ -39,6 +39,7 @@ export type Props = DataAttributes &
     LibraryProps & {
         /**
          * Set the width of the video file
+         * @see https://koval.support/docs/embeds/video
          */
         width?: number | '100%';
         /**

@@ -10,8 +10,12 @@ import classes from './Layout.module.css';
 
 type RowProps = DataAttributes &
     LibraryProps & {
-        /** Select an HTML element to render as a container */
+        /**
+         * Select an HTML element to render as a container
+         * @see https://koval.support/docs/layout/grid
+         */
         as?: ElementType;
+        /** Columns rendered inside the grid row */
         children: ReactNode;
     };
 

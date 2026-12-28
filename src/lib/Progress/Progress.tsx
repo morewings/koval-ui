@@ -16,6 +16,7 @@ export type Props = DataAttributes &
         /**
          * Provide maximum for progress scale
          * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/progress#max
+         * @see https://koval.support/docs/content/progress
          */
         max?: number;
         /**

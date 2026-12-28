@@ -8,6 +8,10 @@ import classes from './Text.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * Inline text or nested elements
+         * @see https://koval.support/docs/typography/inline
+         */
         children?: ReactNode;
     };
 

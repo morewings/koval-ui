@@ -9,6 +9,10 @@ import classes from './Layout.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * Content rendered inside the page footer row
+         * @see https://koval.support/docs/layout/page
+         */
         children?: ReactNode;
     };
 

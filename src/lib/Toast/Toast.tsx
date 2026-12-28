@@ -25,10 +25,17 @@ enum Variants {
 
 export type Props = DataAttributes &
     LibraryProps & {
-        /** Provide unique id to the Toast */
+        /**
+         * Provide unique id to the Toast
+         * @see https://koval.support/docs/floating/toast
+         */
         id: NonNullable<LibraryProps['id']>;
+        /** Optional custom content rendered inside the Toast */
         children?: ReactNode;
-        /** Provide an array of actions with callbacks */
+        /**
+         * Provide an array of actions with callbacks
+         * @see https://koval.support/docs/floating/actions
+         */
         actions?: (ActionProps | [ActionProps, ActionProps])[];
         /**
          * Provide an Icon component to show instead default one

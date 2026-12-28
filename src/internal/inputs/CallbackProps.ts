@@ -5,12 +5,14 @@ export type CallbackPropsTextual<TElement = HTMLInputElement> = {
      * Provide value for controlled TextInput.
      * Setting this prop enables controlled mode.
      * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#value
+     * @see https://koval.support/docs/inputs/input-capture
      */
     value?: InputHTMLAttributes<TElement>['value'];
     /**
      * Provide value for non-controlled TextInput.
      * Setting this prop enables non-controlled mode.
      * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input#value
+     * @see https://koval.support/docs/inputs/input-capture
      */
     defaultValue?: InputHTMLAttributes<TElement>['defaultValue'];
     /**

@@ -23,8 +23,17 @@ export type Props = DataAttributes &
     NativePropsInteractive &
     Omit<CallbackPropsTextual<HTMLSelectElement>, 'defaultValue'> &
     ValidationProps & {
+        /** Option elements (`<option>` or `<optgroup>`) rendered inside the select */
         children?: ReactNode;
+        /**
+         * Optional icon component rendered before the select value
+         * @see https://koval.support/docs/icons
+         */
         prefix?: FC;
+        /**
+         * Allow selecting multiple options
+         * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/select#multiple
+         */
         multiple?: SelectHTMLAttributes<HTMLSelectElement>['multiple'];
         /**
          * Define the width of the input in characters

@@ -20,8 +20,12 @@ import {convertPermissions} from './convertPermissions.ts';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Optional fallback content rendered inside the iframe element */
         children?: ReactNode;
-        /** Provide an url of the embedded page */
+        /**
+         * Provide an url of the embedded page
+         * @see https://koval.support/docs/embeds/iframe
+         */
         src?: string;
         /**
          * Provide custom HTML for the iframe.

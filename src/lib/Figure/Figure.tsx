@@ -15,8 +15,11 @@ enum Positions {
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Media element displayed inside the figure */
         children: ReactElement;
+        /** Optional caption text rendered inside `<figcaption>` */
         caption?: string;
+        /** Horizontal alignment of the figure within its container */
         position?: keyof typeof Positions;
     };
 

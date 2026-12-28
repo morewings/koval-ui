@@ -9,6 +9,10 @@ import classes from './Text.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * Heading text or content
+         * @see https://koval.support/docs/typography/components
+         */
         children?: ReactNode;
         /**
          * Display the anchor link with the Header

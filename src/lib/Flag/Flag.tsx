@@ -15,6 +15,7 @@ export type Props = DataAttributes &
         /**
          * Provide a two-letter ISO 3166 region code
          * @see https://www.iso.org/iso-3166-country-codes.html
+         * @see https://koval.support/docs/localized/flag
          */
         countryCode: keyof typeof CountryCodes;
         /**

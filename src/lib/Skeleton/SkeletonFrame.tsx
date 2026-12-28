@@ -13,7 +13,12 @@ import {normalizeUnit} from './normalizeUnit.ts';
 export type Props = DataAttributes &
     LibraryProps &
     SkeletonProps & {
+        /**
+         * Corner radius of the skeleton frame in pixels
+         * @see https://koval.support/docs/content/skeleton
+         */
         borderRadius?: number;
+        /** Skeleton elements grouped inside the frame */
         children?: ReactNode;
     };
 

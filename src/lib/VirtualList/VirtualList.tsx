@@ -25,6 +25,7 @@ export type Props = DataAttributes &
          * The actual height of each item is checked during the render, so items never cut.
          */
         variableItemSize?: boolean;
+        /** List item elements to virtualize */
         children: ReactNode[];
     };
 

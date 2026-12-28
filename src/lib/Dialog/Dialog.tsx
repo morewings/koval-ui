@@ -16,8 +16,12 @@ import {Animations} from './types.ts';
 
 export type Props = DataAttributes &
     LibraryProps & {
-        /** Provide unique id for Dialog */
+        /**
+         * Provide unique id for Dialog
+         * @see https://koval.support/docs/floating/dialog
+         */
         id: NonNullable<LibraryProps['id']>;
+        /** Dialog body content */
         children?: ReactNode;
         /** Configure outside click behavior */
         closeOnClickOutside?: boolean;
@@ -25,7 +29,10 @@ export type Props = DataAttributes &
         onToggle?: (open: boolean) => void;
         /** Display close icon at the right top corner */
         showCloseButton?: boolean;
-        /** Provide an array of actions with callbacks */
+        /**
+         * Provide an array of actions with callbacks
+         * @see https://koval.support/docs/floating/actions
+         */
         actions?: (
             | ComponentProps<typeof ActionButton>
             | [ComponentProps<typeof ActionButton>, ComponentProps<typeof ActionButton>]

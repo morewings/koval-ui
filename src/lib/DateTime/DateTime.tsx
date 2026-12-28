@@ -21,6 +21,8 @@ export type Props = DataAttributes &
          * Provide a string with a BCP 47 language tag or an Intl.Locale instance,
          * or an array of such locale identifiers. Defaults to user setting
          * @see https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat#locales
+         * @see https://koval.support/docs/localized/locale-api
+         * @see https://koval.support/docs/localized/date
          */
         locale?: Locale;
         /**

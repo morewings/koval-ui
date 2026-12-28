@@ -8,6 +8,10 @@ import classes from './Text.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * Quoted content rendered inside `<blockquote>`
+         * @see https://koval.support/docs/typography/components
+         */
         children?: ReactNode;
     };
 

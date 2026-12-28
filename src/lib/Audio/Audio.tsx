@@ -35,6 +35,7 @@ export type Props = DataAttributes &
         /**
          * A URL for an image to be shown left to audio controls.
          * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio#poster
+         * @see https://koval.support/docs/embeds/audio
          */
         poster?: string;
         /**
@@ -67,6 +68,7 @@ export type Props = DataAttributes &
          * Provide a title for the audio
          */
         title?: string;
+        /** Optional fallback content rendered inside the audio element */
         children?: ReactNode;
     };
 

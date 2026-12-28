@@ -22,7 +22,19 @@ export type Props = DataAttributes &
     LibraryProps &
     Omit<NativePropsTextual, 'maxLength' | 'minLength' | 'autoComplete' | 'inputMode' | 'pattern'> &
     CallbackPropsTextual &
-    ValidationProps & {min?: string; max?: string};
+    ValidationProps & {
+        /**
+         * Earliest date accepted in `YYYY-MM-DD` format
+         * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date#min
+         * @see https://koval.support/docs/inputs
+         */
+        min?: string;
+        /**
+         * Latest date accepted in `YYYY-MM-DD` format
+         * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/date#max
+         */
+        max?: string;
+    };
 
 export const InputDate = forwardRef<HTMLInputElement, Props>(
     (

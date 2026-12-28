@@ -17,8 +17,12 @@ import classes from './Tooltip.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Trigger/reference element that anchors the Tooltip */
         children: ReactNode;
-        /** Control visibility of Tooltip */
+        /**
+         * Control visibility of Tooltip
+         * @see https://koval.support/docs/floating/tooltip
+         */
         isOpen?: boolean;
         /**
          * Provide Tooltip content

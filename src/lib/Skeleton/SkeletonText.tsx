@@ -11,7 +11,15 @@ import classes from './Skeleton.module.css';
 import {SkeletonShape} from './SkeletonShape.tsx';
 import type {SkeletonProps} from './SkeletonTypes.ts';
 
-export type Props = DataAttributes & LibraryProps & SkeletonProps & {lines?: number};
+export type Props = DataAttributes &
+    LibraryProps &
+    SkeletonProps & {
+        /**
+         * Number of placeholder text lines to render
+         * @see https://koval.support/docs/content/skeleton
+         */
+        lines?: number;
+    };
 
 export const SkeletonText = forwardRef<HTMLDivElement, Props>(
     (

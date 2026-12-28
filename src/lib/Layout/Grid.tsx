@@ -11,7 +11,10 @@ import classes from './Layout.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
-        /** Set Container width in pixels as a number or set to `fluid` to make it 100% */
+        /**
+         * Set Container width in pixels as a number or set to `fluid` to make it 100%
+         * @see https://koval.support/docs/layout/grid
+         */
         width?: SizeUnit | FluidUnit;
         /** Set amount of columns to place in container */
         base?: number;
@@ -19,6 +22,7 @@ export type Props = DataAttributes &
         gap?: number;
         /** Select HTML element to render as a container */
         as?: ElementType;
+        /** Grid rows and content */
         children: ReactNode;
     };
 

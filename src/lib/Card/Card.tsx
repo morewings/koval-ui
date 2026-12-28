@@ -19,10 +19,14 @@ enum Layouts {
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Card body content */
         children?: ReactNode;
         /** Provide an url for header image */
         headerImageUrl?: string;
-        /** Provide an array of actions with callbacks */
+        /**
+         * Provide an array of actions with callbacks
+         * @see https://koval.support/docs/floating/actions
+         */
         actions?: (
             | ComponentProps<typeof ActionButton>
             | [ComponentProps<typeof ActionButton>, ComponentProps<typeof ActionButton>]

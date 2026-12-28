@@ -14,12 +14,16 @@ import classes from './Tabs.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
-        /** Set a pre-selected Tab name */
+        /**
+         * Set a pre-selected Tab name
+         * @see https://koval.support/docs/content/tabs
+         */
         selected?: string;
         /** Define common width for all portions */
         width?: number;
         /** Define common height for all portions */
         height?: number;
+        /** One or more `Tab` elements */
         children: ReactElement<TabProps> | ReactElement<TabProps>[];
         /** Callback when user selects different Tab */
         onToggle?: (tabName: string) => void;

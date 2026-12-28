@@ -9,6 +9,10 @@ import classes from './FormField.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * Input or `InputGroup` element wrapped by the field
+         * @see https://koval.support/docs/inputs/form-field
+         */
         children: ReactElement;
         /** Set text label */
         label: string;

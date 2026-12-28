@@ -13,10 +13,14 @@ import {Dots} from './Dots.tsx';
 import classes from './Carousel.module.css';
 
 export type Props = {
-    /** Carousel with in pixels */
+    /**
+     * Carousel width in pixels
+     * @see https://koval.support/docs/content/carousel
+     */
     width: number;
     /** Carousel height in pixels */
     height: number;
+    /** Slide elements rendered inside the Carousel */
     children?: ReactNode;
     /** Initially visible cell index */
     defaultVisible?: number;

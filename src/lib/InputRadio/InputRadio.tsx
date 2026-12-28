@@ -17,6 +17,7 @@ export type Props = DataAttributes &
     NativePropsInteractive &
     CallbackPropsInteractive &
     Omit<ValidationProps, 'validatorFn'> & {
+        /** Visible label text associated with the radio input */
         label?: string;
     };
 

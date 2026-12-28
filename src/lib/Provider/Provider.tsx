@@ -14,8 +14,13 @@ import {convertTheme} from '@/internal/utils/convertThemeVarName.ts';
 import classes from './Provider.module.css';
 
 export type Props = {
+    /** Application content wrapped by the Koval UI provider */
     children?: ReactNode;
-    /** Provide an object with theme colors and sizes parameters */
+    /**
+     * Provide an object with theme colors and sizes parameters
+     * @see https://koval.support/docs/theme/available
+     * @see https://koval.support/docs/theme/create-theme
+     */
     theme?: PublicThemeType;
 };
 

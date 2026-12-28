@@ -6,7 +6,13 @@ import type {DataAttributes, LibraryProps} from '@/internal/LibraryAPI';
 
 import classes from './Navigation.module.css';
 
-export type Props = DataAttributes & LibraryProps & {children: ReactNode; className?: string};
+export type Props = DataAttributes &
+    LibraryProps & {
+        /** Brand name or logo content rendered inside the navigation heading */
+        children: ReactNode;
+        /** Additional CSS class name */
+        className?: string;
+    };
 
 export const NavBrand: FC<Props> = forwardRef<HTMLHeadingElement, Props>(
     ({children, className, ...nativeProps}, ref) => {

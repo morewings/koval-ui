@@ -8,6 +8,10 @@ import classes from './Text.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * List items (`<li>` for `Ul`/`Ol`, or `<dt>`/`<dd>` for `Dl`)
+         * @see https://koval.support/docs/typography/components
+         */
         children?: ReactNode;
     };
 
