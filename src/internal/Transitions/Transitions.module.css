@@ -224,3 +224,75 @@
     animation: scale-in var(--kg-time-sm) cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
     animation-direction: reverse;
 }
+
+/**
+ * ----------------------------------------
+ * animation reduced-motion fade
+ * ----------------------------------------
+ */
+
+@keyframes reduced-fade-in {
+    0% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes reduced-fade-out {
+    0% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slide-top-enter,
+    .scale-in-enter {
+        animation: reduced-fade-in var(--kg-time-xs) ease-out both;
+    }
+
+    .slide-top-exit,
+    .scale-in-exit {
+        animation: reduced-fade-out var(--kg-time-xs) ease-in both;
+    }
+
+    .backdrop-fade-enter {
+        &::backdrop {
+            animation: reduced-fade-in var(--kg-time-xs) ease-out both;
+        }
+    }
+
+    .backdrop-fade-exit {
+        &::backdrop {
+            animation: reduced-fade-out var(--kg-time-xs) ease-in both;
+        }
+    }
+
+    .slide-bottom-enter {
+        animation: reduced-fade-in var(--kg-time-xs) ease-out both;
+        transform: translateX(-50%);
+    }
+
+    .slide-bottom-exit {
+        animation: reduced-fade-out var(--kg-time-xs) ease-in both;
+        transform: translateX(-50%);
+    }
+
+    .slide-left-enter,
+    .slide-right-enter {
+        animation: reduced-fade-in var(--kg-time-xs) ease-out both;
+        transform: translate(0, 0);
+    }
+
+    .slide-left-exit,
+    .slide-right-exit {
+        animation: reduced-fade-out var(--kg-time-xs) ease-in both;
+        transform: translate(0, 0);
+    }
+}

@@ -42,6 +42,11 @@
     max-height: 100%;
     max-width: 100%;
     width: var(--width);
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+        background: var(--loading-color);
+    }
 }
 
 .skeleton-text {
