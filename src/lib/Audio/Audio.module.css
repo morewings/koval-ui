@@ -120,6 +120,11 @@
         background-position-x: 180%;
         background-size: 200% 100%;
         cursor: progress;
+
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+            background: var(--loading-color);
+        }
     }
 
     &:active {

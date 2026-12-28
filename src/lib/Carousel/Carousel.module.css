@@ -43,6 +43,10 @@
     transform-style: preserve-3d;
     transition: transform 666ms ease-out;
     width: 100%;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
 }
 
 .navigation {
@@ -109,6 +113,10 @@
     transform: rotateY(calc(var(--cell-rotate) * 1deg)) translateZ(calc(var(--translate) * 1px));
     transform-style: preserve-3d;
     transition: transform var(--kg-time-md) ease-out;
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
 
     & img {
         display: block;

@@ -71,3 +71,17 @@
         }
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .progress:indeterminate {
+        &::-moz-progress-bar {
+            animation: none;
+            transform: translateX(50%);
+        }
+
+        &::-webkit-progress-value {
+            animation: none;
+            transform: translateX(50%);
+        }
+    }
+}

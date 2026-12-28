@@ -37,6 +37,10 @@
     transition: height var(--kg-time-xs) ease-in;
     width: min-content;
 
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+
     &.selectable {
         --selection-height: 68px;
     }
