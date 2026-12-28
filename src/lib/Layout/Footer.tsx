@@ -16,6 +16,9 @@ export type Props = DataAttributes &
         children?: ReactNode;
     };
 
+/**
+ * @see https://koval.support/docs/layout/page
+ */
 export const Footer = forwardRef<HTMLDivElement, Props>(
     ({children, className, ...restProps}, ref) => {
         return (

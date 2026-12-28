@@ -103,6 +103,9 @@ export type Props = DataAttributes &
         >['loading'];
     };
 
+/**
+ * @see https://koval.support/docs/embeds/picture
+ */
 export const Picture = forwardRef<HTMLDivElement, Props>(
     ({className, alt, src, sources, width, height, loading = 'lazy', ...nativeProps}, ref) => {
         const [isLoaded, setLoaded] = useState(false);

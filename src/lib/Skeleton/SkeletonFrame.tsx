@@ -22,6 +22,9 @@ export type Props = DataAttributes &
         children?: ReactNode;
     };
 
+/**
+ * @see https://koval.support/docs/content/skeleton
+ */
 export const SkeletonFrame = forwardRef<HTMLDivElement, Props>(
     (
         {

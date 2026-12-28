@@ -26,6 +26,9 @@ const allowedPlacements: Placement[] = [
     'top-end',
 ];
 
+/**
+ * @see https://koval.support/docs/floating/menu
+ */
 export const MenuActions: FC<Props> = ({
     children,
     /** Provide an array of actions with callbacks */

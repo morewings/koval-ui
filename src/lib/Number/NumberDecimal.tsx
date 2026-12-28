@@ -13,6 +13,9 @@ export type Props = DataAttributes &
     LibraryProps &
     Omit<NumberProps, 'unitDisplay' | 'unit' | 'currency' | 'currencyDisplay' | 'currencySign'>;
 
+/**
+ * @see https://koval.support/docs/localized/number
+ */
 export const NumberDecimal = forwardRef<HTMLSpanElement, Props>(
     (
         {

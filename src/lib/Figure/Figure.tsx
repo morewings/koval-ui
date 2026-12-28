@@ -23,6 +23,9 @@ export type Props = DataAttributes &
         position?: keyof typeof Positions;
     };
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const Figure = forwardRef<HTMLDivElement, Props>(
     ({children, className, caption, position = Positions.center, ...nativeProps}, ref) => {
         const theme = useMemo(

@@ -168,6 +168,9 @@ const defaultFilters: ColumnFiltersState = [];
 
 const defaultSelection: RowSelectionState = {};
 
+/**
+ * @see https://koval.support/docs/datatable/overview
+ */
 export const DataTable = forwardRef<HTMLTableElement, Props>(
     (
         {

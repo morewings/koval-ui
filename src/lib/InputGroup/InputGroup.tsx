@@ -58,6 +58,9 @@ export type Props = DataAttributes &
         hint?: string;
     };
 
+/**
+ * @see https://koval.support/docs/inputs/input-group
+ */
 export const InputGroup = forwardRef<HTMLFieldSetElement, Props>(
     (
         {className, id, label, children, name, disabled, hint, required, onChange, ...nativeProps},

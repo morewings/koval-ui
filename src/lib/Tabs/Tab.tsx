@@ -17,6 +17,9 @@ export type Props = {
     icon?: FC<HTMLAttributes<HTMLOrSVGElement> & unknown>;
 };
 
+/**
+ * @see https://koval.support/docs/content/tabs
+ */
 export const Tab: FC<Props> = ({children}) => {
     return <div className={classes.tab}>{children}</div>;
 };

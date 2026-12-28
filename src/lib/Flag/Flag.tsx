@@ -24,6 +24,9 @@ export type Props = DataAttributes &
         size?: number;
     };
 
+/**
+ * @see https://koval.support/docs/localized/flag
+ */
 export const Flag = forwardRef<HTMLDivElement, Props>(
     ({className, countryCode, size = 24, ...nativeProps}, outerRef) => {
         const {LocalRoot, ref} = useLocalTheme<HTMLDivElement>();

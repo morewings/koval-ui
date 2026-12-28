@@ -60,6 +60,9 @@ const allowedPlacementsDefault: Placement[] = [
     'top-end',
 ];
 
+/**
+ * @see https://koval.support/docs/floating/menu
+ */
 export const Menu = forwardRef<HTMLDivElement, Props>(
     (
         {

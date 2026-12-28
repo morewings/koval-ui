@@ -34,6 +34,9 @@ export type Props = DataAttributes &
         indeterminate?: boolean;
     };
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputCheckbox = forwardRef<HTMLInputElement, Props>(
     (
         {

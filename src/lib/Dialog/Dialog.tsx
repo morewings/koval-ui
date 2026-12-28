@@ -47,6 +47,9 @@ export type Props = DataAttributes &
         animation?: keyof typeof Animations;
     };
 
+/**
+ * @see https://koval.support/docs/floating/dialog
+ */
 export const Dialog = forwardRef<HTMLDialogElement, Props>(
     (
         {

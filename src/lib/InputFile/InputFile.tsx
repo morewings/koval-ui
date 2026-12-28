@@ -38,6 +38,9 @@ export type Props = DataAttributes &
         multiple?: InputHTMLAttributes<HTMLInputElement>['multiple'];
     };
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputFile = forwardRef<HTMLInputElement, Props>(
     (
         {

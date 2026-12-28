@@ -19,6 +19,9 @@ export type Props = DataAttributes &
         wrapperClassName?: string;
     };
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const Table = forwardRef<HTMLTableElement, Props>(
     ({children, className, wrapperRef, wrapperClassName, ...nativeProps}, ref) => {
         return (

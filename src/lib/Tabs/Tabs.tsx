@@ -29,6 +29,9 @@ export type Props = DataAttributes &
         onToggle?: (tabName: string) => void;
     };
 
+/**
+ * @see https://koval.support/docs/content/tabs
+ */
 export const Tabs = forwardRef<HTMLDivElement, Props>(
     (
         {

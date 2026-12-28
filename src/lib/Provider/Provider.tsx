@@ -24,6 +24,9 @@ export type Props = {
     theme?: PublicThemeType;
 };
 
+/**
+ * @see https://koval.support/docs/theme/available
+ */
 export const Provider: FC<Props> = ({children, theme: themeProp = themePodil}) => {
     const normalizedTheme = useMemo(() => {
         return convertTheme({...theme, ...themeProp});

@@ -24,6 +24,9 @@ export type Props = DataAttributes &
         countryCode: keyof typeof CountryCodes;
     };
 
+/**
+ * @see https://koval.support/docs/localized/name
+ */
 export const NameRegion = forwardRef<HTMLDivElement, Props>(
     ({className, locale: localeProp, countryCode, ...nativeProps}, ref) => {
         const userLocale = useBrowserLocale();

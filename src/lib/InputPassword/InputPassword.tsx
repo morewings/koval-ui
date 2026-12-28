@@ -30,6 +30,9 @@ enum InputType {
     text = 'text',
 }
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputPassword = forwardRef<HTMLInputElement, Props>(
     (
         {

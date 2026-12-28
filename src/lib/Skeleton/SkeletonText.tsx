@@ -21,6 +21,9 @@ export type Props = DataAttributes &
         lines?: number;
     };
 
+/**
+ * @see https://koval.support/docs/content/skeleton
+ */
 export const SkeletonText = forwardRef<HTMLDivElement, Props>(
     (
         {

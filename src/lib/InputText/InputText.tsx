@@ -40,6 +40,9 @@ export type Props = DataAttributes &
         prefix?: FC;
     };
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputText = forwardRef<HTMLInputElement, Props>(
     (
         {

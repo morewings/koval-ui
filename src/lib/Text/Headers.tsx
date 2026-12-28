@@ -20,6 +20,9 @@ export type Props = DataAttributes &
         anchor?: string;
     };
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const Header = forwardRef<
     HTMLHeadingElement,
     Props & {as: 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'}
@@ -39,6 +42,9 @@ export const Header = forwardRef<
 
 Header.displayName = 'Header';
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const H1 = forwardRef<HTMLHeadingElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -55,6 +61,9 @@ export const H1 = forwardRef<HTMLHeadingElement, Props>(
 
 H1.displayName = 'H1';
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const H2 = forwardRef<HTMLHeadingElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -71,6 +80,9 @@ export const H2 = forwardRef<HTMLHeadingElement, Props>(
 
 H2.displayName = 'H2';
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const H3 = forwardRef<HTMLHeadingElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -87,6 +99,9 @@ export const H3 = forwardRef<HTMLHeadingElement, Props>(
 
 H3.displayName = 'H3';
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const H4 = forwardRef<HTMLHeadingElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -103,6 +118,9 @@ export const H4 = forwardRef<HTMLHeadingElement, Props>(
 
 H4.displayName = 'H4';
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const H5 = forwardRef<HTMLHeadingElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -119,6 +137,9 @@ export const H5 = forwardRef<HTMLHeadingElement, Props>(
 
 H5.displayName = 'H5';
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const H6 = forwardRef<HTMLHeadingElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (

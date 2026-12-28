@@ -36,6 +36,9 @@ export type Props = DataAttributes &
         max?: string;
     };
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputDate = forwardRef<HTMLInputElement, Props>(
     (
         {

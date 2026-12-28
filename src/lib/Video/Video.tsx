@@ -146,6 +146,9 @@ const normalizeSize = (size?: number | string) => {
     }
 };
 
+/**
+ * @see https://koval.support/docs/embeds/video
+ */
 export const Video = forwardRef<HTMLVideoElement, Props>(
     (
         {

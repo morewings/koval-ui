@@ -36,6 +36,9 @@ export type Props = DataAttributes &
         predefinedColors?: string[];
     };
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputColor = forwardRef<HTMLInputElement, Props>(
     (
         {

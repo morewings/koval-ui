@@ -15,6 +15,9 @@ export type Props = DataAttributes &
         children?: ReactNode;
     };
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const Ul = forwardRef<HTMLUListElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -27,6 +30,9 @@ export const Ul = forwardRef<HTMLUListElement, Props>(
 
 Ul.displayName = 'Ul';
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const Ol = forwardRef<HTMLOListElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (
@@ -39,6 +45,9 @@ export const Ol = forwardRef<HTMLOListElement, Props>(
 
 Ol.displayName = 'Ol';
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const Dl = forwardRef<HTMLDListElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (

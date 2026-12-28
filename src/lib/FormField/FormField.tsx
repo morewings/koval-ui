@@ -25,6 +25,9 @@ export type Props = DataAttributes &
         required?: boolean;
     };
 
+/**
+ * @see https://koval.support/docs/inputs/form-field
+ */
 export const FormField = forwardRef<HTMLDivElement, Props>(
     ({className, children, label, hint, required, ...nativeProps}, ref) => {
         const inputProps = Children.only(children).props;

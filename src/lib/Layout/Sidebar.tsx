@@ -18,6 +18,9 @@ export type Props = DataAttributes &
         children?: ReactNode;
     };
 
+/**
+ * @see https://koval.support/docs/layout/page
+ */
 export const Sidebar = forwardRef<HTMLDivElement, Props>(
     ({children, className, xs, sm, md, lg, xl, ...restProps}, ref) => {
         return (

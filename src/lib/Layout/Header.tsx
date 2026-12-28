@@ -18,6 +18,9 @@ export type Props = DataAttributes &
         sticky?: boolean;
     };
 
+/**
+ * @see https://koval.support/docs/layout/page
+ */
 export const Header: FC<Props> = forwardRef<HTMLDivElement, Props>(
     ({children, sticky = false, className, ...restProps}, ref) => {
         return (

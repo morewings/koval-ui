@@ -55,6 +55,9 @@ export type Props = DataAttributes &
         closeLabel?: string;
     };
 
+/**
+ * @see https://koval.support/docs/floating/toast
+ */
 export const Toast = forwardRef<HTMLDivElement, Props>(
     (
         {

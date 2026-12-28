@@ -40,6 +40,9 @@ export type Props = DataAttributes &
         optimum?: number;
     };
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const Meter = forwardRef<HTMLMeterElement, Props>(
     ({max, min, value, low, high, optimum, className, ...nativeProps}, ref) => {
         return (

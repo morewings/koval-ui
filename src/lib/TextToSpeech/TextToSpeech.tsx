@@ -48,6 +48,9 @@ export type Props = DataAttributes &
         onEnd?: (event: SpeechSynthesisEvent) => void;
     };
 
+/**
+ * @see https://koval.support/docs/content/tts
+ */
 export const TextToSpeech = forwardRef<HTMLDivElement, Props>(
     (
         {

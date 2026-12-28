@@ -33,6 +33,9 @@ const SPINNER_EVENT_TYPE = 'change_spinner';
 
 const ChangeEventSpinner = new Event(SPINNER_EVENT_TYPE, {bubbles: true});
 
+/**
+ * @see https://koval.support/docs/inputs
+ */
 export const InputNumber = forwardRef<HTMLInputElement, Props>(
     (
         {

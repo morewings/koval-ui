@@ -15,6 +15,9 @@ export type Props = DataAttributes &
         children?: ReactNode;
     };
 
+/**
+ * @see https://koval.support/docs/typography/components
+ */
 export const BlockQuote = forwardRef<HTMLQuoteElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (

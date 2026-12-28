@@ -30,6 +30,9 @@ export type Props = DataAttributes &
         currencyCode: keyof typeof CurrencyCodes;
     };
 
+/**
+ * @see https://koval.support/docs/localized/name
+ */
 export const NameCurrency = forwardRef<HTMLDivElement, Props>(
     ({className, locale: localeProp, currencyCode, style, ...nativeProps}, ref) => {
         const userLocale = useBrowserLocale();

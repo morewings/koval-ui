@@ -15,6 +15,9 @@ export type Props = DataAttributes &
         children?: ReactNode;
     };
 
+/**
+ * @see https://koval.support/docs/typography/text
+ */
 export const Text: FC<Props> = forwardRef<HTMLDivElement, Props>(
     ({children, className, ...nativeProps}, ref) => {
         return (

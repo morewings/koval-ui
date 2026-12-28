@@ -7,6 +7,9 @@ import classes from './Layout.module.css';
 
 export type Props = GridProps;
 
+/**
+ * @see https://koval.support/docs/layout/page
+ */
 export const Page = forwardRef<HTMLDivElement, Props>(
     (
         {width = 'fluid', className, as = 'div', children, gap = 0, base = 12, ...nativeProps},
