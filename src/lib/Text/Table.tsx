@@ -8,8 +8,14 @@ import classes from './Text.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * Table sections (`<thead>`, `<tbody>`, `<tfoot>`, etc.)
+         * @see https://koval.support/docs/typography/components
+         */
         children: ReactNode;
+        /** Optional ref attached to the outer scrollable wrapper element */
         wrapperRef?: MutableRefObject<HTMLDivElement | null>;
+        /** Additional CSS class name applied to the outer wrapper element */
         wrapperClassName?: string;
     };
 

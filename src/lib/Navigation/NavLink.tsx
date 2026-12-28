@@ -8,8 +8,11 @@ import classes from './Navigation.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Visible label and title attribute for the navigation link */
         title: string;
+        /** Destination URL for the link */
         href: string;
+        /** Custom link component to render instead of the default `<a>` element (e.g. Next.js `Link`) */
         as?: ElementType<
             AriaAttributes &
                 DataAttributes & {
@@ -20,8 +23,14 @@ export type Props = DataAttributes &
                     ref?: ForwardedRef<HTMLElement>;
                 } & unknown
         >;
+        /**
+         * Optional icon component rendered before the link title
+         * @see https://koval.support/docs/icons
+         */
         icon?: FC<HTMLAttributes<HTMLOrSVGElement> & unknown>;
+        /** Indent the link to indicate a nested navigation item */
         shift?: boolean;
+        /** Highlight the link as the currently active page */
         isCurrent?: boolean;
     };
 

@@ -14,8 +14,12 @@ import classes from './Pagination.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Optional content (unused) */
         children?: ReactNode;
-        /** Set the total number of pages */
+        /**
+         * Set the total number of pages
+         * @see https://koval.support/docs/content/pagination
+         */
         totalPages: number;
         /** Callback to run on page change */
         onPageSelect: (pageNumber: number) => void;

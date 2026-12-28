@@ -20,6 +20,10 @@ export type Props = DataAttributes &
     Omit<NativePropsTextual, 'maxLength' | 'minLength' | 'autoComplete' | 'inputMode' | 'pattern'> &
     Omit<CallbackPropsTextual, 'defaultValue'> &
     ValidationProps & {
+        /**
+         * Optional prefix icon component
+         * @see https://koval.support/docs/icons
+         */
         prefix?: FC;
     };
 

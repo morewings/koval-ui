@@ -32,6 +32,10 @@ export type Props = DataAttributes &
          * Set a label text for the group
          */
         label?: string;
+        /**
+         * Checkbox or radio input elements belonging to the group
+         * @see https://koval.support/docs/inputs/input-group
+         */
         children: ReactElement<ChildProps & unknown>[];
         /**
          * Provide a name for each input control in the group

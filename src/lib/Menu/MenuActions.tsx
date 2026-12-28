@@ -9,6 +9,11 @@ import {Menu} from './Menu.tsx';
 import classes from './Menu.module.css';
 
 export type Props = Omit<MenuProps, 'content' | 'alignWidth'> & {
+    /**
+     * Provide an array of actions with callbacks
+     * @see https://koval.support/docs/floating/actions
+     * @see https://koval.support/docs/floating/menu
+     */
     actions?: ComponentProps<typeof Actions>['actions'];
 };
 

@@ -53,10 +53,12 @@ import {isInDateRange, isInPercentRange} from './filterFns.ts';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Optional custom children (unused by default table layout) */
         children?: ReactNode;
         /**
          * Provide table columns configuration
          * @see Column
+         * @see https://koval.support/docs/datatable/api
          */
         columns: Column[];
         /**

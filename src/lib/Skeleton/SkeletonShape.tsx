@@ -12,6 +12,10 @@ import {normalizeUnit} from './normalizeUnit.ts';
 export type Props = DataAttributes &
     LibraryProps &
     SkeletonProps & {
+        /**
+         * Corner radius of the skeleton shape in pixels
+         * @see https://koval.support/docs/content/skeleton
+         */
         borderRadius?: number;
     };
 

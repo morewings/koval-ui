@@ -31,7 +31,7 @@ export type ValidationProps = {
      * Set external validation state for input. Can be a string or a validator function
      * @see ValidationState
      * @see ValidatorFn
-     * @see https://koval.support/inputs/input-validation
+     * @see https://koval.support/docs/inputs/input-validation
      */
     validation?: keyof typeof ValidationState | ValidatorFn;
     /**

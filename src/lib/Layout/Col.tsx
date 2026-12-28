@@ -16,6 +16,7 @@ export type ColProps = DataAttributes &
     Partial<OffsetConfig> & {
         /** Select an HTML element to render as a container */
         as?: ElementType;
+        /** Content rendered inside the grid column */
         children?: ReactNode;
     };
 

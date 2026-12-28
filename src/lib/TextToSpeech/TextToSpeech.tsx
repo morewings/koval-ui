@@ -11,6 +11,10 @@ import {useSpeechSynth} from './useSpeechSynth.ts';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * Content whose text will be read aloud using the Web Speech API
+         * @see https://koval.support/docs/content/tts
+         */
         children?: ReactNode;
         /**
          * Provide a string with a BCP 47 language tag or an Intl.Locale instance,

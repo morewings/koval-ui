@@ -17,6 +17,7 @@ type Props = DataAttributes &
         /**
          * Set the name of the HTMLFormElement.
          * @see https://developer.mozilla.org/en-US/docs/Web/API/HTMLFormElement/name
+         * @see https://koval.support/docs/inputs/form
          */
         name?: FormHTMLAttributes<HTMLFormElement>['name'];
         /**

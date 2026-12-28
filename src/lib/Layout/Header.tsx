@@ -9,6 +9,10 @@ import classes from './Layout.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * Content rendered inside the page header
+         * @see https://koval.support/docs/layout/page
+         */
         children?: ReactNode;
         /** Attach header to the page top */
         sticky?: boolean;

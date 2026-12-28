@@ -13,7 +13,9 @@ enum Layouts {
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Button elements grouped together */
         children?: ReactNode;
+        /** Direction in which the grouped buttons are arranged */
         layout?: keyof typeof Layouts;
     };
 

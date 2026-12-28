@@ -14,7 +14,12 @@ import {normalizeUnit} from './normalizeUnit.ts';
 export type Props = DataAttributes &
     LibraryProps &
     SkeletonProps & {
+        /** Optional content (unused by default placeholder buttons) */
         children?: ReactNode;
+        /**
+         * Render two action button placeholders side by side
+         * @see https://koval.support/docs/content/skeleton
+         */
         double?: boolean;
     };
 

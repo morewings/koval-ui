@@ -14,6 +14,10 @@ enum Hyphens {
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * Paragraph content
+         * @see https://koval.support/docs/typography/components
+         */
         children?: ReactNode;
         /**
          * Set hyphenation mode for the text

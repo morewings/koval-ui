@@ -25,7 +25,16 @@ export type Props = DataAttributes &
     Omit<NativePropsTextual, 'inputMode' | 'maxLength' | 'minLength' | 'pattern' | 'readOnly'> &
     ValidationProps &
     CallbackPropsTextual & {
+        /**
+         * Comma-separated list of accepted file types
+         * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/accept
+         * @see https://koval.support/docs/inputs
+         */
         accept?: InputHTMLAttributes<HTMLInputElement>['accept'];
+        /**
+         * Allow selecting more than one file
+         * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/multiple
+         */
         multiple?: InputHTMLAttributes<HTMLInputElement>['multiple'];
     };
 

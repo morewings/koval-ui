@@ -16,6 +16,7 @@ export type Props = DataAttributes &
          * Provide a site/app name to render inside the panel on the left
          */
         name?: string;
+        /** Navigation list or control elements rendered inside the panel */
         children?: ReactNode;
         /**
          * Enable to make the panel sticky

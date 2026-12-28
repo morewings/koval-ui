@@ -20,10 +20,14 @@ enum Placements {
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Content rendered inside the sliding drawer panel */
         children?: ReactNode;
         /** Choose side to attach Drawer */
         placement?: keyof typeof Placements;
-        /** Provide unique id for Drawer */
+        /**
+         * Provide unique id for Drawer
+         * @see https://koval.support/docs/floating/drawer
+         */
         id: string;
     };
 

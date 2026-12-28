@@ -69,6 +69,7 @@ export type Props = DataAttributes &
         /**
          * Provide default image url
          * @see https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/src
+         * @see https://koval.support/docs/embeds/picture
          */
         src: string;
         /**

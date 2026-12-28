@@ -8,6 +8,10 @@ import classes from './Text.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * HTML typography content styled by the Koval Text container
+         * @see https://koval.support/docs/typography/text
+         */
         children?: ReactNode;
     };
 

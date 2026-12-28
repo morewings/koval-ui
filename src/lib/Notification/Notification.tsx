@@ -6,10 +6,14 @@ import type {NotificationProps, Id} from './NotificationReducer.ts';
 import {useNotificationState} from './useNotificationState.tsx';
 
 export type Props = NotificationProps & {
-    /** Unique id of notification */
+    /**
+     * Unique id of notification
+     * @see https://koval.support/docs/floating/notification
+     */
     id: Id;
     /** Callback triggered when Notification toggles */
     onToggle?: (isOpen: boolean) => void;
+    /** Callback triggered when notification permission is denied by the user */
     onDenied?: () => void;
 };
 

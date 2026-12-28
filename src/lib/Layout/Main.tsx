@@ -11,6 +11,10 @@ import classes from './Layout.module.css';
 export type Props = DataAttributes &
     LibraryProps &
     Partial<SizesConfig> & {
+        /**
+         * Primary page content rendered inside `<main>`
+         * @see https://koval.support/docs/layout/page
+         */
         children?: ReactNode;
     };
 

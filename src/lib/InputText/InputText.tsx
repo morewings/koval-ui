@@ -35,6 +35,7 @@ export type Props = DataAttributes &
         size?: InputHTMLAttributes<HTMLInputElement>['size'];
         /**
          * Provide an icon to prepend to the input
+         * @see https://koval.support/docs/icons
          */
         prefix?: FC;
     };

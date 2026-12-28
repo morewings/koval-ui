@@ -17,8 +17,18 @@ export type Props = DataAttributes &
     Omit<NativePropsTextual, 'maxLength' | 'minLength' | 'autoComplete' | 'inputMode' | 'size'> &
     Omit<CallbackPropsTextual, 'onChange'> &
     ValidationProps & {
+        /** Callback fired when the selected time changes */
         onChange?: (event: ChangeEvent<HTMLInputElement>) => void;
+        /**
+         * Earliest time accepted in `HH:MM` format
+         * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time#min
+         * @see https://koval.support/docs/inputs
+         */
         min?: string;
+        /**
+         * Latest time accepted in `HH:MM` format
+         * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input/time#max
+         */
         max?: string;
     };
 

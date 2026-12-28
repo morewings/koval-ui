@@ -17,9 +17,13 @@ enum Layouts {
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /** Navigation link elements rendered inside the list */
         children?: ReactNode;
+        /** Orientation of the navigation items */
         layout?: keyof typeof Layouts;
+        /** Accessible label for the toggle button shown when collapsed */
         collapsedLabel?: string;
+        /** Collapse horizontal navigation items into a drawer menu */
         collapsed?: boolean;
     };
 

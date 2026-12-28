@@ -9,6 +9,10 @@ import classes from './Layout.module.css';
 
 export type Props = DataAttributes &
     LibraryProps & {
+        /**
+         * Main content area children, typically `Main` and optional `Sidebar` columns
+         * @see https://koval.support/docs/layout/page
+         */
         children?: ReactNode;
     };
 

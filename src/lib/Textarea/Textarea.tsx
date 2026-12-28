@@ -18,6 +18,10 @@ export type Props = DataAttributes &
     Omit<NativePropsTextual, 'inputMode' | 'pattern' | 'size'> &
     CallbackPropsTextual<HTMLTextAreaElement> &
     ValidationProps & {
+        /**
+         * Optional icon component prepended to the textarea
+         * @see https://koval.support/docs/icons
+         */
         prefix?: FC;
         /**
          * The visible width of the text control, in average character widths.
