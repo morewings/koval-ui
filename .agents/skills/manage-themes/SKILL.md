@@ -30,7 +30,7 @@ Before making any theme or token modification, confirm all of the following with
 3. **Preset behavior**: What exact values should each built-in preset (`themePodil`, `themeDnipro`, `themeDovzhenko`, or a new preset) use?
 4. **Documentation & Playground exposure**: Should the token or preset be surfaced in `src/storybook-pages/Theme.mdx`, `ThemePalette.tsx`, `.storybook/preview.tsx`, or `src/env/theme-playground/`?
 
-For the complete mapping of current `theme.ts` keys to `--kg-*` variables and `PublicThemeType` exposure, read [theme-tokens.md](./references/theme-tokens.md).
+For the complete mapping of current `theme.ts` keys to `--kg-*` variables and `PublicThemeType` exposure, read [theme-tokens.md](./references/theme-tokens.md). You may also load the **`koval-ui` MCP server's built-in `docs-research` skill** (`docs_fetch("skill://docs-research/SKILL.md")` or `resources/read`) to search and fetch full `/docs/theme` pages from `koval.support` for background context—while still always asking the user before making any theme decisions.
 
 ## 2. Theme System Architecture & Update Procedure
 

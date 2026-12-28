@@ -57,12 +57,17 @@ Once `http://localhost:6006` is running, use **Chrome MCP** in the local Chrome 
 3. **Inspecting Cascade Layers & `--kg-*` Variables**:
    Use Chrome MCP DevTools inspection (DOM snapshot, computed styles, console logs) to verify `@layer koval-reset, koval-components` specificity and `--kg-*` custom properties applied by `.koval-provider`.
 
-## 3. Storybook MCP Addon (`@storybook/addon-mcp`)
+## 3. MCP Servers (`@storybook/addon-mcp` & `koval-ui` Docs MCP)
 
-`.storybook/main.ts` registers `@storybook/addon-mcp`, which automatically serves an MCP endpoint while `pnpm start:docs` is active:
+Two distinct MCP servers are available when working on Koval UI docs and stories:
 
-- **Endpoint**: `http://localhost:6006/mcp`
-- **Capabilities**: Exposes story index lookup, `preview-stories`, and `get-storybook-story-instructions` for discovering existing stories and component metadata directly from the running Storybook instance.
+1. **Local Storybook MCP (`@storybook/addon-mcp`)**:
+   - `.storybook/main.ts` registers `@storybook/addon-mcp`, serving `http://localhost:6006/mcp` while `pnpm start:docs` is running.
+   - Provides live local story index lookup, `preview-stories`, and `get-storybook-story-instructions`.
+2. **Published Koval UI Docs MCP (`koval-ui`)**:
+   - Configured in `.agents/plugins/koval-docs/mcp_config.json` (and `.mcp.json`) at `https://koval.support/mcp`.
+   - Exposes `docs_search`, `docs_fetch`, and the built-in **`docs-research` MCP skill** (`skill://docs-research/SKILL.md`), which can be read via `docs_fetch("skill://docs-research/SKILL.md")` or `resources/read`.
+   - Load `skill://docs-research/SKILL.md` before researching published `koval.support` docs so you follow its search → fetch full page (`#heading-id` optional) → cite URLs workflow rather than relying on search snippets.
 
 ## 4. Storybook Test Runner & Chromatic Pipeline
 

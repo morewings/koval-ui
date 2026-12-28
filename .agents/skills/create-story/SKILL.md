@@ -60,7 +60,7 @@ Before defining custom `argTypes`, reuse Koval UI's shared controls and mocks in
 
 ## 4. Companion `<Component>.mdx` Structure
 
-Every story file should have a companion `<Component>.mdx` documenting public usage:
+Every story file should have a companion `<Component>.mdx` documenting public usage. When aligning descriptions, prop terminology, or usage notes with `koval.support`, load the **`koval-ui` MCP server's built-in `docs-research` skill** first (`docs_fetch("skill://docs-research/SKILL.md")` or `resources/read`), then use `docs_search` and `docs_fetch` to read full published pages rather than snippets:
 
 ```mdx
 import {

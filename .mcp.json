@@ -1,0 +1,8 @@
+{
+    "mcpServers": {
+        "koval-ui": {
+            "type": "http",
+            "url": "https://koval.support/mcp"
+        }
+    }
+}

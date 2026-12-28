@@ -19,7 +19,7 @@ Follow this workflow when adding a new component under `src/lib/<ComponentName>/
 
 ## 1. Select the Matching Component Archetype
 
-Inspect the closest reference component and reuse existing primitives from [internal-primitives.md](./references/internal-primitives.md) before writing custom hooks, icons, or utilities:
+Inspect the closest reference component and reuse existing primitives from [internal-primitives.md](./references/internal-primitives.md) before writing custom hooks, icons, or utilities. When checking published Koval UI API conventions or related component guides on `koval.support` (such as `/docs/component-api`, `/docs/inputs`, or `/docs/floating`), load the MCP server's built-in `docs-research` skill first (`docs_fetch("skill://docs-research/SKILL.md")` or `resources/read`) so you search via `docs_search`, fetch full pages with `docs_fetch`, and cite exact URLs accurately:
 
 1. **Presentational / Semantic Wrapper** (`src/lib/Button/`, `src/lib/Card/`, `src/lib/Figure/`, `src/lib/Progress/`):
    - Native HTML element wrapped in `forwardRef<HTMLElementType, Props>` with `DataAttributes & LibraryProps`.

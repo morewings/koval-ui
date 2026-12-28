@@ -150,9 +150,10 @@ Every public component under `src/lib/<ComponentName>/` follows a consistent str
 
 ---
 
-## 7. Browser Policy, Theming Guardrail & Workspace Skills
+## 7. Browser Policy, MCP Servers, Theming Guardrail & Workspace Skills
 
 - **Local Chrome via Chrome MCP ONLY**: For all live browser tasks (inspecting Storybook stories, switching themes/viewports, verifying visual layout, or debugging DOM/CSS/console), **always use the local Google Chrome browser via Chrome MCP**. Never use standalone Playwright scripts/CLIs, Puppeteer, built-in webview browsers, or any other browser alternative.
+- **Koval UI Docs MCP (`koval-ui`)**: Configured at `.agents/plugins/koval-docs/mcp_config.json` (and `.mcp.json`) pointing to `https://koval.support/mcp` (Streamable HTTP). Exposes `docs_search`, `docs_fetch`, and the built-in **`docs-research` MCP skill** (`skill://docs-research/SKILL.md`, readable via `docs_fetch("skill://docs-research/SKILL.md")` or `resources/read`). Before answering or researching published Koval UI docs on `koval.support`, load `skill://docs-research/SKILL.md` and follow its workflow: search with specific keywords via `docs_search`, fetch full pages (or `#heading-id` sections) via `docs_fetch` instead of relying on snippets, and cite the exact `koval.support` URLs.
 - **Theming — Always Ask, Never Guess**: Theming in Koval UI is active, ongoing work. Never invent, extrapolate, or guess `--kg-*` token names, colors, contrast pairings, preset overrides, or `PublicThemeType` exposure. Always ask the user for exact decisions before modifying theme context.
 - **Granular Procedural Skills (`.agents/skills/`)**: Load the matching skill before starting work:
   - `create-component` — Scaffold/extend `src/lib/` components across all 6 archetypes + `src/internal/` primitives catalog.
