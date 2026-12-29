@@ -1,14 +1,13 @@
 import type {ChangeEvent, FC, InputHTMLAttributes} from 'react';
-import {Fragment} from 'react';
 import {forwardRef, useCallback} from 'react';
 import classNames from 'classnames';
 
-import {IconErrorOutline, IconValid, IconLoader} from '@/internal/Icons';
 import type {DataAttributes, LibraryProps} from '@/internal/LibraryAPI';
 import type {NativePropsTextual, CallbackPropsTextual, ValidationProps} from '@/internal/inputs';
 import {
     ValidationState,
     useValidation,
+    useValidationIcon,
     useRevalidateOnFormChange,
     useExternalValidation,
 } from '@/internal/inputs';
@@ -88,12 +87,7 @@ export const InputText = forwardRef<HTMLInputElement, Props>(
 
         useRevalidateOnFormChange(inputRef, validateTextual, revalidateOnFormChange);
 
-        const ValidationIcon = {
-            [ValidationState.error]: IconErrorOutline,
-            [ValidationState.valid]: IconValid,
-            [ValidationState.inProgress]: IconLoader,
-            [ValidationState.pristine]: Fragment,
-        }[validity!];
+        const ValidationIcon = useValidationIcon(validity);
 
         const handleChange = useCallback(
             (event: ChangeEvent<HTMLInputElement>) => {

@@ -55,6 +55,10 @@ CI=true pnpm convert:theme
   ```bash
   CI=true pnpm test:storybook
   ```
+- **Run combined `unit` + `storybook` tests with merged V8 coverage** (matches PR CI in `.github/workflows/unit-tests.yml`, writing reports to `coverage/`):
+  ```bash
+  CI=true pnpm test:coverage
+  ```
 
 ## 4. Production Library & Storybook Docs Builds
 

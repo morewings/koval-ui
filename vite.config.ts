@@ -22,8 +22,8 @@ export default defineConfig(({command}) => ({
             svgrOptions: {
                 typescript: true,
             },
-            esbuildOptions: {
-                loader: 'tsx',
+            oxcOptions: {
+                lang: 'tsx',
             },
             include: '**/*.svg?react',
         }),

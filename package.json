@@ -56,7 +56,7 @@
     "test": "vitest run --config=vitest.config.ts --project=unit",
     "test:storybook": "vitest run --config=vitest.config.ts --project=storybook",
     "test:watch": "vitest watch --config=vitest.config.ts --project=unit",
-    "coverage": "vitest run --config=vitest.config.ts --coverage",
+    "test:coverage": "vitest run --config=vitest.config.ts --coverage",
     "preview": "vite preview",
     "start:docs": "storybook dev -p 6006 --no-open",
     "build:docs": "storybook build",
@@ -148,7 +148,7 @@
     "unique-names-generator": "4.7.1",
     "vite": "8.1.7",
     "vite-plugin-dts": "4.5.4",
-    "vite-plugin-svgr": "4.3.0",
+    "vite-plugin-svgr": "5.2.0",
     "vitest": "4.1.12",
     "vitest-browser-react": "2.2.0"
   }

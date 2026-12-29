@@ -62,9 +62,9 @@ For detailed patterns (store hooks under `<Provider>`, `AsyncFunction` validatio
   CI=true pnpm vitest run --config=vitest.config.ts --project=storybook src/lib/<Name>/<Name>.stories.tsx
   CI=true pnpm test:storybook
   ```
-- **Check V8 coverage**:
+- **Run combined `unit` + `storybook` tests with merged V8 coverage** (scoped to `src/lib/` and `src/internal/`, outputs reports to `coverage/`):
   ```bash
-  CI=true pnpm coverage
+  CI=true pnpm test:coverage
   ```
 - **Lint & typecheck test files**:
   ```bash
