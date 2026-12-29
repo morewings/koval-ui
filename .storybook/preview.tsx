@@ -56,25 +56,6 @@ const preview: Preview = {
                 date: /Date$/i,
             },
         },
-        options: {
-            storySort: {
-                method: 'alphabetical',
-                order: [
-                    'Intro',
-                    'Theme',
-                    'Layout',
-                    ['Description'],
-                    'Inputs',
-                    ['Description'],
-                    'Typography',
-                    ['Description'],
-                    'Embeds & IFrame',
-                    ['Description'],
-                    'Components',
-                    ['Description'],
-                ],
-            },
-        },
         viewport: {options: customViewports},
     },
 

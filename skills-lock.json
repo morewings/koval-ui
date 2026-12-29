@@ -1,0 +1,14 @@
+{
+  "skills": {
+    "ui-review": {
+      "commit": "c762419363d8e9ae275a147aeffb5528756d4a27",
+      "computedHash": "815d054e688fa19e6b4b77421a8d9a0f74aabd55b7ca835c14379912bb82b2a4",
+      "installMode": "copy",
+      "ref": "v11.1.2",
+      "skillPath": "skills/ui-review/SKILL.md",
+      "source": "storybookjs/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
