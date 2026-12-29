@@ -50,7 +50,7 @@ Before defining custom `argTypes`, reuse Koval UI's shared controls and mocks in
 - **Hide base/noise props from Controls table**: Disable `className`, `id`, `role`, and `on*` callbacks via `{table: {disable: true}}` in `argTypes`, while binding event spies (`onClick: fn()`, `onChange: fn()`) in `meta.args`.
 - **Map non-serializable props via radio controls**: For icon components (`FC`), JSX slots, validator functions, or complex data presets, use `options: [...]`, `mapping: {...}`, and `control: {type: 'radio', labels: {...}}`.
 - **Uncontrolled vs. Controlled stories**:
-  - React hooks (`useState`, `useCallback`) inside `render: args => { ... }` are explicitly allowed in `*.stories.*` by `eslint.config.js`.
+  - React hooks (`useState`, `useCallback`) inside `render: args => { ... }` are explicitly allowed in `*.stories.*` by `eslint-plugin-storybook` (`flat/recommended`) in `eslint.config.js`. Prefer arrow functions for story `render`, `play`, and helper functions.
   - On stateful stories, set `parameters: {docs: {source: {language: 'tsx', type: 'code'}}}` for clean Docs code snippets (see `src/lib/InputText/InputText.stories.tsx`).
 - **Imperative overlay stories** (`Dialog`, `Drawer`, `Toast`, `Notification`): Use `parameters: {layout: 'fullscreen'}` and render a trigger `<Button>` calling `useDialogState('story-unique-id')` / `useToastState()` alongside the overlay component.
 - **Multi-component directories** (`Text/`, `Number/`, `Name/`, `Layout/`, `Skeleton/`, `Navigation/`): Create one `<SubComponent>.stories.tsx` and one `<SubComponent>.mdx` per public component rather than combining unrelated components into one story file.

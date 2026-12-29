@@ -1,3 +1,6 @@
 allowBuilds:
   esbuild: true
   unrs-resolver: true
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-react>eslint: "10"

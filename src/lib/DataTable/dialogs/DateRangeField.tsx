@@ -1,8 +1,8 @@
 import type {FC, ChangeEvent} from 'react';
-import {useEffect} from 'react';
-import {useCallback, useState} from 'react';
+import {useCallback, useEffect} from 'react';
 
 import {FormField, InputDate} from '@/lib';
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 import classes from './Dialog.module.css';
 import type {ColumnFormatOptions, FilterValue, DateRangeFilterValue} from './../types.ts';
@@ -14,11 +14,7 @@ export type Props = {
 };
 
 export const DateRangeField: FC<Props> = ({value: valueProp, onChange}) => {
-    const [value, setValue] = useState(valueProp as DateRangeFilterValue);
-
-    useEffect(() => {
-        setValue(valueProp as DateRangeFilterValue);
-    }, [valueProp]);
+    const [value, setValue] = useSyncedState(valueProp as DateRangeFilterValue);
 
     const [from, to] = value as DateRangeFilterValue;
     const handleMinChange = useCallback(

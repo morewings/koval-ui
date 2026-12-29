@@ -1,5 +1,7 @@
 import {type ChangeEvent, type MutableRefObject, useCallback, useEffect, useState} from 'react';
 
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
+
 export type Props = {
     embedRef: MutableRefObject<HTMLMediaElement | null>;
     mutedProp: boolean;
@@ -15,11 +17,7 @@ export const useSound = ({embedRef, mutedProp}: Props) => {
         [embedRef]
     );
 
-    const [muted, setMuted] = useState(mutedProp);
-
-    useEffect(() => {
-        setMuted(mutedProp);
-    }, [mutedProp]);
+    const [muted, setMuted] = useSyncedState(mutedProp);
 
     const handleToggleMuted = useCallback(() => {
         setMuted(!muted);

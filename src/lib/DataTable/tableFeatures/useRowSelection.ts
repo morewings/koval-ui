@@ -1,5 +1,7 @@
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {useCallback, useEffect, useMemo} from 'react';
 import type {RowSelectionState, Updater} from '@tanstack/react-table';
+
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 import {ProcessingModes} from './../types.ts';
 
@@ -11,10 +13,7 @@ export type Props = {
 
 export const useRowSelection = ({rowSelectionProp, onRowSelect, processingMode}: Props) => {
     const isClient = processingMode === ProcessingModes.internal;
-    const [rowSelection, setRowSelection] = useState<RowSelectionState>(rowSelectionProp);
-    useEffect(() => {
-        setRowSelection(rowSelectionProp);
-    }, [rowSelectionProp]);
+    const [rowSelection, setRowSelection] = useSyncedState(rowSelectionProp);
 
     useEffect(() => {
         onRowSelect(rowSelection);

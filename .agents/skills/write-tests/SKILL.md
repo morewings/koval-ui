@@ -39,7 +39,7 @@ Koval UI tests run in a real browser DOM (not `jsdom`):
 - **Auto-retrying assertions**: Use `await expect.element(locator).toBeVisible()`, `.toHaveAttribute(...)`, `.toHaveValue(...)`, `.toBeDisabled()`.
 - **Include the Library API contract suite**: Call `libraryAPITestCase(Component, 'ComponentName', options)` from `@/internal/LibraryAPI/libraryAPITestCase.tsx` in every public DOM component's `describe` block.
 - **Respect ESLint rules inside test files**:
-  - Separate `import type` from value imports, keep 4-group import ordering (`builtin`, `external`, `@/**`, `./`), use `type` (never `interface`), and format with `{noBracketSpacing}`.
+  - Separate `import type` from value imports, keep 4-group import ordering (`builtin`, `external`, `@/**`, `./`), use `type` (never `interface`), prefer arrow functions over `function` declarations, and format with `{noBracketSpacing}`.
   - Helper React components inside `*.test.tsx` are still checked by `eslint-plugin-ssr-friendly`—keep direct `window`/`document` access inside `useEffect`, event handlers, or `test(...)` bodies.
   - Never import `@testing-library/react` or `@testing-library/jest-dom`.
 

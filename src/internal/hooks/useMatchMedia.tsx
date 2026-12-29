@@ -1,25 +1,33 @@
-import {useState, useEffect} from 'react';
+import {useCallback, useSyncExternalStore} from 'react';
+
+const getServerSnapshot = () => false;
 
 /**
  * React hook, use to match media queries
  * @see https://fireship.io/snippets/use-media-query-hook/
  */
 export const useMatchMedia = (query: string) => {
-    const [matches, setMatches] = useState(false);
+    const subscribe = useCallback(
+        (callback: () => void) => {
+            if (typeof window === 'undefined' || !window.matchMedia) {
+                return () => {};
+            }
+            const media = window.matchMedia(query);
+            if (!media) {
+                return () => {};
+            }
+            media.addEventListener('change', callback);
+            return () => media.removeEventListener('change', callback);
+        },
+        [query]
+    );
 
-    useEffect(() => {
-        const media = window.matchMedia(query);
-        // fallback for usage in tests
-        if (!window.matchMedia) {
-            return;
+    const getSnapshot = useCallback(() => {
+        if (typeof window === 'undefined' || !window.matchMedia) {
+            return false;
         }
-        if (media.matches !== matches) {
-            setMatches(media.matches);
-        }
-        const listener = () => setMatches(media.matches);
-        media.addEventListener('change', listener);
-        return () => media.removeEventListener('change', listener);
-    }, [matches, query]);
+        return window.matchMedia(query)?.matches ?? false;
+    }, [query]);
 
-    return matches;
+    return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 };

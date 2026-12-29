@@ -55,6 +55,7 @@ Inspect the closest reference component and reuse existing primitives from [inte
   3. Internal `@/...` (`@/internal/LibraryAPI`, `@/internal/hooks/...`, `@/lib/...`)
   4. Relative (`./<ComponentName>.module.css`, `./Types.ts`)
 - Format with 4 spaces, single quotes, semicolons, and **no bracket spacing** (`{foo}`).
+- Prefer arrow functions (`const fn = (...) => ...`) over `function` declarations for components, hooks, and helpers; use callable `type` aliases for overloaded signatures.
 - Define `export type Props = DataAttributes & LibraryProps & { ... };` with JSDoc comments on public props (consumed by Storybook `react-docgen-typescript`).
 - Wrap DOM elements in `forwardRef<HTMLElementType, Props>(...)` and set `<ComponentName>.displayName = '<ComponentName>';`.
 - **SSR safety (`eslint-plugin-ssr-friendly`)**: Never access `window`, `document`, `navigator`, or browser-only constructors during render or module evaluation; guard inside `useEffect`, `useSafeLayoutEffect`, event callbacks, or `isBrowser`.

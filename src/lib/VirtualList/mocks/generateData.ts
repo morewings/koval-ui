@@ -1,5 +1,4 @@
 // import { faker, fakerDE, fakerUK } from '@faker-js/faker';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import {uniqueNamesGenerator, animals, colors, starWars} from 'unique-names-generator';
 
 import {createArray} from '@/internal/utils/createArray.ts';

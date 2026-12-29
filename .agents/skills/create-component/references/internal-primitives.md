@@ -17,6 +17,7 @@ Always check and reuse these private modules before introducing new utilities, h
 | `useLinkRefs(...refs)` | Synchronizes multiple React refs onto a single DOM element |
 | `useSafeLayoutEffect` | `useLayoutEffect` in browser, `useEffect` on server (SSR-safe) |
 | `useControllableState` | Manages controlled + uncontrolled value/defaultValue state pairs |
+| `useSyncedState(value, transform?)` | Keeps mutable local state synced with an external prop via render-time `Object.is` comparison (avoids `setState` in `useEffect`) |
 | `useCallbackRef` | Stable callback reference avoiding effect re-subscriptions |
 | `useFocusTrap(el, active, enabled)` | Keyboard `Tab` / `Shift+Tab` focus containment inside overlays |
 | `useDismiss` / `useOutsideClick` | Escape key and outside pointer click dismissal for popovers/menus |

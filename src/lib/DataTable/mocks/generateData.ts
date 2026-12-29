@@ -1,5 +1,4 @@
 // import { faker, fakerDE, fakerUK } from '@faker-js/faker';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import {uniqueNamesGenerator, names, countries} from 'unique-names-generator';
 
 import {getRandomNumberRange, getRandomFloatingRange} from '@/internal/utils/getRandomNumber.ts';

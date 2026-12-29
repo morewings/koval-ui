@@ -1,14 +1,17 @@
 {
-  "extends" : "./tsconfig.json",
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "allowJs": true
+  },
   "include": [
     "**/*.stories.tsx",
     "**/*.stories.ts",
     "*.config.ts",
     "src",
-    ".eslintrc.cjs",
     "commitlint.config.js",
     "release.config.cjs",
     "convertTheme.ts",
+    "wrapInLayerPlugin.ts",
     ".storybook/*.ts",
     ".storybook/*.tsx",
     "eslint.config.js",

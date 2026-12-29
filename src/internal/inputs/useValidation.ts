@@ -1,5 +1,5 @@
 import type {Dispatch, FormEvent, SetStateAction} from 'react';
-import {useCallback, useState} from 'react';
+import {useCallback, useMemo, useState} from 'react';
 import AwesomeDebouncePromise from 'awesome-debounce-promise';
 
 import type {ValidationProps, ValidatorFn} from './ValidationProps.ts';
@@ -45,10 +45,10 @@ const useValidatorFn = <TEvent extends FormEvent, TElement extends HTMLInputElem
 
     const createValidatorExternal = useCallback(() => {}, []);
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    const debouncedValidator = useCallback(AwesomeDebouncePromise(validatorFn!, 1000), [
-        validatorFn,
-    ]);
+    const debouncedValidator = useMemo(
+        () => AwesomeDebouncePromise(validatorFn!, 1000),
+        [validatorFn]
+    );
 
     const createValidatorAsync = useCallback(
         async (mode: InputMode, event: TEvent) => {
