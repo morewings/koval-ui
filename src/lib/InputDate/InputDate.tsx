@@ -63,6 +63,7 @@ export const InputDate = forwardRef<HTMLInputElement, Props>(
     ) => {
         const hasValidators =
             Boolean(validation) ||
+            Boolean(nativeProps.required) ||
             typeof nativeProps.min === 'string' ||
             typeof nativeProps.max === 'string';
 
@@ -96,7 +97,11 @@ export const InputDate = forwardRef<HTMLInputElement, Props>(
         const handleFocus = useCallback(
             (event: FocusEvent<HTMLInputElement>) => {
                 onFocus(event);
-                event.target.showPicker();
+                try {
+                    event.target.showPicker();
+                } catch {
+                    // showPicker() throws NotAllowedError without transient user activation
+                }
             },
             [onFocus]
         );

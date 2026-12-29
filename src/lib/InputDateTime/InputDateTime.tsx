@@ -1,5 +1,5 @@
 import type {ChangeEvent, FC} from 'react';
-import {forwardRef, useCallback, Fragment, useEffect, useState} from 'react';
+import {forwardRef, useCallback, Fragment, useEffect, useRef, useState} from 'react';
 import classNames from 'classnames';
 
 import type {DataAttributes, LibraryProps} from '@/internal/LibraryAPI';
@@ -40,7 +40,7 @@ export const InputDateTime = forwardRef<HTMLInputElement, Props>(
             placeholder = '',
             disabled,
             value,
-            onChange = () => {},
+            onChange = noOp,
             onFocus = () => {},
             onBlur = () => {},
             onKeyDown = () => {},
@@ -50,13 +50,14 @@ export const InputDateTime = forwardRef<HTMLInputElement, Props>(
             validation,
             errorMessage,
             revalidateOnFormChange,
+            displayIcon = true,
             ...nativeProps
         },
         ref
     ) => {
         const inputRef = useInternalRef(ref);
 
-        const hasValidators = Boolean(validation);
+        const hasValidators = Boolean(validation) || Boolean(nativeProps.required);
 
         const {validateTextual, validity, setValidity} = useValidation({validation, hasValidators});
 
@@ -95,17 +96,27 @@ export const InputDateTime = forwardRef<HTMLInputElement, Props>(
             setCombined(`${date}T${time}`);
         }, [date, time]);
 
-        useEffect(() => {
-            inputRef.current?.dispatchEvent(new Event('change', {bubbles: true}));
-        }, [combined, inputRef]);
+        const isMountedRef = useRef(false);
 
         useEffect(() => {
-            inputRef.current?.addEventListener('change', event => {
-                // TODO: improve type
+            const element = inputRef.current;
+            const handleMarionetteChange = (event: Event) => {
                 validateTextual(event as unknown as ChangeEvent<HTMLInputElement>);
                 onChange(event as unknown as ChangeEvent<HTMLInputElement>);
-            });
+            };
+            element?.addEventListener('change', handleMarionetteChange);
+            return () => {
+                element?.removeEventListener('change', handleMarionetteChange);
+            };
         }, [inputRef, onChange, validateTextual]);
+
+        useEffect(() => {
+            if (!isMountedRef.current) {
+                isMountedRef.current = true;
+                return;
+            }
+            inputRef.current?.dispatchEvent(new Event('change', {bubbles: true}));
+        }, [combined, inputRef]);
 
         return (
             <Fragment>
@@ -131,7 +142,12 @@ export const InputDateTime = forwardRef<HTMLInputElement, Props>(
                         validation={validity}
                         displayIcon={false}
                     />
-                    <InputTime value={time} onChange={handleSetTime} validation={validity} />
+                    <InputTime
+                        value={time}
+                        onChange={handleSetTime}
+                        validation={validity}
+                        displayIcon={displayIcon}
+                    />
                 </div>
             </Fragment>
         );

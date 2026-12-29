@@ -59,6 +59,7 @@ export const InputTime = forwardRef<HTMLInputElement, Props>(
         const inputRef = useInternalRef(ref);
         const hasValidators =
             Boolean(validation) ||
+            Boolean(nativeProps.required) ||
             typeof nativeProps.min === 'string' ||
             typeof nativeProps.max === 'string';
 
@@ -75,7 +76,11 @@ export const InputTime = forwardRef<HTMLInputElement, Props>(
 
         const handleIconClick = useCallback(() => {
             inputRef.current?.focus();
-            inputRef.current?.showPicker();
+            try {
+                inputRef.current?.showPicker();
+            } catch {
+                // showPicker() throws NotAllowedError without transient user activation
+            }
         }, [inputRef]);
 
         const handleKeyDown = useCallback(
@@ -94,11 +99,9 @@ export const InputTime = forwardRef<HTMLInputElement, Props>(
 
         const handleChange = useCallback(
             (event: ChangeEvent<HTMLInputElement>) => {
-                const isValid = event.target.checkValidity();
-                isValid && setValidity(ValidationState.valid);
                 onChange(event);
             },
-            [onChange, setValidity]
+            [onChange]
         );
 
         return (

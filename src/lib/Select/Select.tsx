@@ -64,6 +64,7 @@ export const Select = forwardRef<HTMLSelectElement, Props>(
             revalidateOnFormChange,
             validation,
             errorMessage,
+            displayIcon = true,
             ...nativeProps
         },
         ref
@@ -76,7 +77,7 @@ export const Select = forwardRef<HTMLSelectElement, Props>(
             [size]
         );
 
-        const hasValidators = Boolean(validation);
+        const hasValidators = Boolean(validation) || Boolean(nativeProps.required);
 
         const {validateTextual, validity, setValidity} = useValidation({validation, hasValidators});
 
@@ -126,7 +127,7 @@ export const Select = forwardRef<HTMLSelectElement, Props>(
                     </select>
                     {!multiple && <IconExpand className={classes.icon} />}
                 </div>
-                {validity && <ValidationIcon className={classes.validation} />}
+                {displayIcon && validity && <ValidationIcon className={classes.validation} />}
             </LocalRoot>
         );
     }

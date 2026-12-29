@@ -82,10 +82,14 @@ export const InputNumber = forwardRef<HTMLInputElement, Props>(
         );
 
         useEffect(() => {
-            inputRef.current?.addEventListener(SPINNER_EVENT_TYPE, event => {
-                // TODO: improve type
+            const element = inputRef.current;
+            const handleSpinnerChange = (event: Event) => {
                 onChange(event as unknown as ChangeEvent<HTMLInputElement>);
-            });
+            };
+            element?.addEventListener(SPINNER_EVENT_TYPE, handleSpinnerChange);
+            return () => {
+                element?.removeEventListener(SPINNER_EVENT_TYPE, handleSpinnerChange);
+            };
         }, [inputRef, onChange]);
 
         const handleInvalid = useCallback(() => {
