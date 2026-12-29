@@ -105,8 +105,8 @@
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",
     "@vitejs/plugin-react": "6.0.5",
-    "@vitest/browser-playwright": "4.1.12",
-    "@vitest/coverage-v8": "4.1.12",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
     "@yelo/rollup-node-external": "1.0.1",
     "alias-kitchen": "0.2.4",
     "chromatic": "18.1.0",
@@ -147,7 +147,7 @@
     "vite": "8.1.7",
     "vite-plugin-dts": "4.5.4",
     "vite-plugin-svgr": "5.2.0",
-    "vitest": "4.1.12",
+    "vitest": "5.1.2",
     "vitest-browser-react": "2.2.0"
   }
 }
