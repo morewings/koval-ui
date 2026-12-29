@@ -56,7 +56,7 @@ const useValidatorFn = <TEvent extends FormEvent, TElement extends HTMLInputElem
             const value = getValue(event, mode);
             const formState = getFormState((event.target as TElement)!.form);
             setValidity(ValidationState.inProgress);
-            let validationError = '';
+            let validationError: string;
             try {
                 validationError = await debouncedValidator(
                     value,
@@ -64,7 +64,9 @@ const useValidatorFn = <TEvent extends FormEvent, TElement extends HTMLInputElem
                     formState
                 );
             } catch (error) {
-                (event.target as TElement).setCustomValidity(error as string);
+                validationError =
+                    (error instanceof Error ? error.message : String(error ?? '')) ||
+                    ValidationState.error;
             }
             (event.target as TElement).setCustomValidity(validationError);
             reportValidity(event);

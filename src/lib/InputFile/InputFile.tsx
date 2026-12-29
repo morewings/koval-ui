@@ -74,7 +74,7 @@ export const InputFile = forwardRef<HTMLInputElement, Props>(
 
         const id = useInternalId(idProp);
         const [filename, setFileName] = useState('');
-        const hasValidators = Boolean(validation);
+        const hasValidators = Boolean(validation) || Boolean(nativeProps.required);
         const {validateTextual, validity, setValidity} = useValidation({
             validation,
             hasValidators,
@@ -87,7 +87,7 @@ export const InputFile = forwardRef<HTMLInputElement, Props>(
         const handleChange = useCallback(
             (event: ChangeEvent<HTMLInputElement>) => {
                 onChange(event);
-                setFileName(event.target.files![0].name);
+                setFileName(event.target.files?.[0]?.name ?? '');
             },
             [onChange, setFileName]
         );

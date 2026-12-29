@@ -40,6 +40,10 @@ export const InputRadio = forwardRef<HTMLInputElement, Props>(
             id: idProp,
             label,
             required,
+            revalidateOnFormChange: _revalidateOnFormChange,
+            validation: _validation,
+            errorMessage: _errorMessage,
+            displayIcon: _displayIcon,
             ...nativeProps
         },
         ref

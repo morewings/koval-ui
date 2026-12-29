@@ -97,8 +97,12 @@ import {ComponentName} from 'koval-ui';
    ```bash
    CI=true pnpm fix:code && CI=true pnpm fix:mdx && CI=true pnpm lint:types
    ```
-2. Run Storybook smoke/interaction tests and static docs build:
+2. Run Storybook smoke/interaction tests as a standalone command (no `CI=true` prefix):
    ```bash
-   CI=true pnpm test:storybook && CI=true pnpm build:docs
+   pnpm test:storybook
    ```
-3. For live visual verification across themes and viewports, inspect the story in the **local Chrome browser via Chrome MCP** following `storybook-workbench`.
+3. Run the static docs build (separate check, sandboxed):
+   ```bash
+   CI=true pnpm build:docs
+   ```
+4. For live visual verification across themes and viewports, inspect the story in the **local Chrome browser via Chrome MCP** following `storybook-workbench`.

@@ -66,15 +66,17 @@ koval-ui/
 
 ## 4. Essential Commands
 
-> **Note for Sandboxed Agents (`pnpm` v11+/v12+)**: Pass `--config.verify-deps-before-run=false` (e.g., `CI=true pnpm --config.verify-deps-before-run=false lint:types`) when running scripts inside an offline/filesystem sandbox. Otherwise `pnpm`'s `verifyDepsBeforeRun` check may try to recreate `node_modules` when `~/Library/pnpm/store` is outside the sandbox. If `pnpm-lock.yaml` changed, run `pnpm install` outside the sandbox first.
+> **Note for Sandboxed Agents (`pnpm` v11+/v12+)**: Pass `--config.verify-deps-before-run=false` (e.g., `CI=true pnpm --config.verify-deps-before-run=false lint:types`) **only** when running scripts inside an offline/filesystem sandbox. Otherwise `pnpm`'s `verifyDepsBeforeRun` check may try to recreate `node_modules` when `~/Library/pnpm/store` is outside the sandbox. If `pnpm-lock.yaml` changed, run `pnpm install` outside the sandbox first.
+>
+> **Vitest Command Prefix Rule**: Prefer `package.json` scripts (`pnpm test`, `pnpm test:storybook`, `pnpm test:coverage`) for full suites and `pnpm vitest run --config=vitest.config.ts ...` for targeted file runs or custom flags. Always omit `CI=true` and `--config.verify-deps-before-run=false` and run Vitest as a standalone command (no `&&` chaining) so global command-prefix auto-approval matches when running outside the sandbox for Playwright Chromium localhost access.
 
 - **Type Check**: `CI=true pnpm lint:types` (`tsc --pretty --noEmit`)
 - **Lint JS/TS**: `CI=true pnpm lint:code` (auto-fix: `CI=true pnpm fix:code`)
 - **Lint CSS**: `CI=true pnpm lint:style` (auto-fix: `CI=true pnpm fix:style`)
 - **Format MDX**: `CI=true pnpm fix:mdx` (`prettier ./src/**/*.mdx --write --check`)
-- **Unit Tests**: `CI=true pnpm test` (`vitest run --project=unit` in headless Chromium)
-- **Storybook Tests**: `CI=true pnpm test:storybook` (`vitest run --project=storybook`)
-- **Combined Tests & Coverage**: `CI=true pnpm test:coverage` (`vitest run --coverage` across both `unit` and `storybook` projects, generating merged V8 coverage in `coverage/`)
+- **Unit Tests**: `pnpm test` (`vitest run --project=unit` in headless Chromium)
+- **Storybook Tests**: `pnpm test:storybook` (`vitest run --project=storybook`)
+- **Combined Tests & Coverage**: `pnpm test:coverage` (`vitest run --coverage` across both `unit` and `storybook` projects, generating merged V8 coverage in `coverage/`)
 - **Build Library**: `CI=true pnpm build` (cleans `dist/` and runs `vite build`)
 - **Build Docs**: `CI=true pnpm build:docs` (`storybook build`)
 - **Sync Theme CSS**: `CI=true pnpm convert:theme` (run whenever `src/lib/Theme/theme.ts` changes)
