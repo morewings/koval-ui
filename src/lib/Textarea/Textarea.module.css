@@ -1,7 +1,7 @@
 @import url("@/internal/inputs/stateSelectorsTextual.css");
 
 .vars {
-    --resize: "";
+    --resize: both;
 }
 
 .wrapper {

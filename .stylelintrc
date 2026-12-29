@@ -25,5 +25,12 @@
   "plugins": [
     "stylelint-order"
   ],
+  "languageOptions": {
+    "syntax": {
+      "types": {
+        "custom-selector": "':' <extension-name>"
+      }
+    }
+  },
   "ignoreFiles": ["**/*.snap"]
 }

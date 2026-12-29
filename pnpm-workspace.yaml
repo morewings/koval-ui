@@ -11,6 +11,5 @@ minimumReleaseAgeExclude:
   - "@storybook/react@11.1.2"
   - eslint-plugin-storybook@11.1.2
   - storybook@11.1.2
-peerDependencyRules:
-  allowedVersions:
-    eslint-plugin-react>eslint: "10"
+overrides:
+  "eslint-plugin-react>eslint:peer": "10"
