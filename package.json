@@ -137,7 +137,7 @@
     "playwright": "1.61.0",
     "postcss": "8.5.35",
     "postcss-preset-env": "11.3.2",
-    "prettier": "3.8.3",
+    "prettier": "3.10.3",
     "react": "18.3.1",
     "react-dom": "18.3.1",
     "semantic-release": "26.0.3",
