@@ -65,6 +65,26 @@ export default defineConfig({
     },
     test: {
         passWithNoTests: true,
+        coverage: {
+            provider: 'v8',
+            include: ['src/lib/**/*.{ts,tsx}', 'src/internal/**/*.{ts,tsx}'],
+            exclude: [
+                '**/*.d.ts',
+                '**/index.{ts,tsx}',
+                '**/*.stories.{ts,tsx}',
+                '**/*.test.{ts,tsx}',
+                '**/mocks/**',
+                '**/demoComponents/**',
+                'src/internal/testUtils/**',
+                'src/internal/LibraryAPI/libraryAPITestCase.tsx',
+                'src/internal/inputs/storybook/**',
+                'src/internal/locale/localeControl.ts',
+                'src/internal/Actions/mockActions.ts',
+                'src/internal/inputs/validatorMocks.ts',
+            ],
+            reporter: ['text', 'json-summary', 'json', 'html'],
+            reportOnFailure: true,
+        },
         browser: {
             screenshotFailures: false,
             headless: true,
