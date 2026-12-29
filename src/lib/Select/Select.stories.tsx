@@ -107,14 +107,14 @@ export const Primary: Story = {
                 <option value="Option 2">Option 2</option>
                 <option value="Option 3">Option 3</option>
                 <option value="Option 4">Option 4</option>
-                <option selected={true} value="Option 5">
-                    Option 5
-                </option>
+                <option value="Option 5">Option 5</option>
                 <option value="Option long">Option that has too long of a value to fit</option>
             </Select>
         );
     },
-    args: {},
+    args: {
+        defaultValue: 'Option 5',
+    },
     argTypes: {
         value: {
             table: {

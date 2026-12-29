@@ -21,7 +21,7 @@ import classes from './Select.module.css';
 export type Props = DataAttributes &
     LibraryProps &
     NativePropsInteractive &
-    Omit<CallbackPropsTextual<HTMLSelectElement>, 'defaultValue'> &
+    CallbackPropsTextual<HTMLSelectElement> &
     ValidationProps & {
         /** Option elements (`<option>` or `<optgroup>`) rendered inside the select */
         children?: ReactNode;
@@ -51,6 +51,7 @@ export const Select = forwardRef<HTMLSelectElement, Props>(
             className,
             disabled,
             value,
+            defaultValue,
             onChange = () => {},
             onFocus = () => {},
             onBlur = () => {},
@@ -113,6 +114,7 @@ export const Select = forwardRef<HTMLSelectElement, Props>(
                         ref={inputRef}
                         disabled={disabled}
                         value={value}
+                        defaultValue={defaultValue}
                         onChange={handleChange}
                         onFocus={onFocus}
                         onBlur={onBlur}

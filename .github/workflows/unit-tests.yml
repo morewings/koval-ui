@@ -55,7 +55,7 @@ jobs:
         run: pnpm install
 
       - name: Run Unit & Storybook tests with coverage
-        run: pnpm run coverage --reporter=default --reporter=github-actions
+        run: pnpm run test:coverage --reporter=default --reporter=github-actions
 
       - name: Report test coverage
         if: (success() || failure()) && hashFiles('coverage/coverage-summary.json') != ''

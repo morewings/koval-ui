@@ -74,7 +74,7 @@ koval-ui/
 - **Format MDX**: `CI=true pnpm fix:mdx` (`prettier ./src/**/*.mdx --write --check`)
 - **Unit Tests**: `CI=true pnpm test` (`vitest run --project=unit` in headless Chromium)
 - **Storybook Tests**: `CI=true pnpm test:storybook` (`vitest run --project=storybook`)
-- **Test Coverage**: `CI=true pnpm coverage`
+- **Combined Tests & Coverage**: `CI=true pnpm test:coverage` (`vitest run --coverage` across both `unit` and `storybook` projects, generating merged V8 coverage in `coverage/`)
 - **Build Library**: `CI=true pnpm build` (cleans `dist/` and runs `vite build`)
 - **Build Docs**: `CI=true pnpm build:docs` (`storybook build`)
 - **Sync Theme CSS**: `CI=true pnpm convert:theme` (run whenever `src/lib/Theme/theme.ts` changes)

@@ -38,8 +38,8 @@ export default defineConfig({
             svgrOptions: {
                 typescript: true,
             },
-            esbuildOptions: {
-                loader: 'tsx',
+            oxcOptions: {
+                lang: 'tsx',
             },
             include: '**/*.svg?react',
         }),
