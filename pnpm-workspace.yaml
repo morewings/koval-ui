@@ -1,6 +1,16 @@
 allowBuilds:
   esbuild: true
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - "@storybook/addon-docs@11.1.2"
+  - "@storybook/addon-links@11.1.2"
+  - "@storybook/addon-mcp@11.1.2"
+  - "@storybook/addon-vitest@11.1.2"
+  - "@storybook/builder-vite@11.1.2"
+  - "@storybook/react-vite@11.1.2"
+  - "@storybook/react@11.1.2"
+  - eslint-plugin-storybook@11.1.2
+  - storybook@11.1.2
 peerDependencyRules:
   allowedVersions:
     eslint-plugin-react>eslint: "10"

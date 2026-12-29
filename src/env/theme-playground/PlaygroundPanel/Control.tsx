@@ -2,7 +2,7 @@ import type {FC} from 'react';
 // @ts-expect-error TODO: maybe fix later
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 import React, {useCallback} from 'react';
-import {styled} from 'storybook/theming';
+import {styled} from 'storybook/theming/emotion';
 import {ColorControl} from '@storybook/addon-docs/blocks';
 
 import {useSyncedState} from '../../../internal/hooks/useSyncedState.ts';

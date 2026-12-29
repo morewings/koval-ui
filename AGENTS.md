@@ -159,8 +159,9 @@ Every public component under `src/lib/<ComponentName>/` follows a consistent str
 - **Theming — Always Ask, Never Guess**: Theming in Koval UI is active, ongoing work. Never invent, extrapolate, or guess `--kg-*` token names, colors, contrast pairings, preset overrides, or `PublicThemeType` exposure. Always ask the user for exact decisions before modifying theme context.
 - **Granular Procedural Skills (`.agents/skills/`)**: Load the matching skill before starting work:
   - `create-component` — Scaffold/extend `src/lib/` components across all 6 archetypes + `src/internal/` primitives catalog.
-  - `create-story` — Author Storybook 10 CSF3 `*.stories.tsx` and companion `*.mdx` pages using shared `@/internal` controls/mocks.
+  - `create-story` — Author Storybook 11 CSF3 `*.stories.tsx` and companion `*.mdx` pages using shared `@/internal` controls/mocks.
   - `storybook-workbench` — Run `pnpm start:docs`, use `@storybook/addon-mcp` (`/mcp`), inspect `/iframe.html` in local Chrome via Chrome MCP, and maintain `.storybook/*`.
+  - `ui-review` — Create a curated Storybook 11 Review page (`npx storybook tools stories changed` + `review create`) grouping stories affected by UI/style/theme changes.
   - `write-tests` — Author `vitest-browser-react` unit tests (`libraryAPITestCase`, `<Provider>`, async validation, portals) and story `play` tests.
   - `manage-themes` — Clarify and apply theme token, preset (`Podil`/`Dnipro`/`Dovzhenko`), and `convert:theme` changes.
   - `verify-changes` — Execute full static analysis, MDX formatting, tests, `pnpm build`, and `pnpm build:docs` checks.

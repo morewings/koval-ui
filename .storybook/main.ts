@@ -34,6 +34,25 @@ const config: StorybookConfig = {
     },
 
     staticDirs: ['../public'],
+    storySorts: [
+        {
+            method: 'alphabetical',
+            order: [
+                'Intro',
+                'Theme',
+                'Layout',
+                ['Description'],
+                'Inputs',
+                ['Description'],
+                'Typography',
+                ['Description'],
+                'Embeds & IFrame',
+                ['Description'],
+                'Components',
+                ['Description'],
+            ],
+        },
+    ],
 };
 
 export default config;
