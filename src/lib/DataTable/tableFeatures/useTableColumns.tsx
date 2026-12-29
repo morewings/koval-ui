@@ -1,6 +1,8 @@
 import type {DisplayColumnDef, AccessorColumnDef, FilterFnOption} from '@tanstack/react-table';
 import type {FC} from 'react';
-import {type ComponentProps, useEffect, useMemo, useState} from 'react';
+import {type ComponentProps, useMemo} from 'react';
+
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 import {CellWrapper} from './../cells/CellWrapper.tsx';
 import {ColumnHeaderCell} from './../cells/ColumnHeaderCell.tsx';
@@ -171,11 +173,7 @@ export const useTableColumns = ({columnsProp = [], selectable}: Props) => {
         ]);
     }, [columnsProp, selectable]);
 
-    const [columns, setColumns] = useState(initialColumns);
-
-    useEffect(() => {
-        setColumns(initialColumns);
-    }, [initialColumns]);
+    const [columns, setColumns] = useSyncedState(initialColumns);
 
     const editableColumns = useMemo(
         () =>

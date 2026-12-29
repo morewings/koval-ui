@@ -1,5 +1,4 @@
 import type {FC} from 'react';
-// eslint-disable-next-line import/no-extraneous-dependencies
 import {uniqueNamesGenerator} from 'unique-names-generator';
 
 import {Dl} from '@/lib/Text';

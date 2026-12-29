@@ -1,5 +1,7 @@
 import type {ColumnFiltersState} from '@tanstack/react-table';
-import {useState, useEffect} from 'react';
+import {useEffect} from 'react';
+
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 export type Props = {
     columnFiltersProp: ColumnFiltersState;
@@ -7,10 +9,7 @@ export type Props = {
 };
 
 export const useColumnFilters = ({columnFiltersProp, onFiltersChange}: Props) => {
-    const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>(columnFiltersProp);
-    useEffect(() => {
-        setColumnFilters(columnFiltersProp);
-    }, [columnFiltersProp]);
+    const [columnFilters, setColumnFilters] = useSyncedState(columnFiltersProp);
 
     useEffect(() => {
         onFiltersChange(columnFilters);

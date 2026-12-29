@@ -1,5 +1,7 @@
 import {useRef} from 'react';
 
+import {useSafeLayoutEffect} from './useSafeLayoutEffect.ts';
+
 /**
  * React hook to detect first render
  * @example
@@ -10,9 +12,11 @@ import {useRef} from 'react';
  */
 export const useIsFirstRender = () => {
     const isFirst = useRef(true);
-    if (isFirst.current) {
+
+    useSafeLayoutEffect(() => {
         isFirst.current = false;
-        return true;
-    }
+    }, []);
+
+    // eslint-disable-next-line react-hooks/refs
     return isFirst.current;
 };

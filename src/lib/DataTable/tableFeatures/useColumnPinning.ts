@@ -1,5 +1,7 @@
-import {useState, useEffect, useMemo} from 'react';
+import {useMemo} from 'react';
 import type {ColumnPinningState} from '@tanstack/react-table';
+
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 import {ROW_SELECTION_ID} from './../columns/rowSelection.tsx';
 
@@ -28,11 +30,8 @@ export const useColumnPinning = ({
         [columnPinningProp, hasSelectableColumn]
     );
 
-    const [columnPinning, setColumnPinning] = useState<ColumnPinningState>(normalizedPinningState);
-
-    useEffect(() => {
-        setColumnPinning(normalizedPinningState);
-    }, [normalizedPinningState]);
+    const [columnPinning, setColumnPinning] =
+        useSyncedState<ColumnPinningState>(normalizedPinningState);
 
     return {columnPinning, setColumnPinning};
 };

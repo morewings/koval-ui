@@ -1,6 +1,6 @@
 export const getRandomNumber = (seed?: number) => {
-    let normalizedSeed = seed === undefined ? Math.random() + 1 : seed;
-    const x = Math.sin(normalizedSeed++) * 10000;
+    const normalizedSeed = seed === undefined ? Math.random() + 1 : seed;
+    const x = Math.sin(normalizedSeed) * 10000;
     return x - Math.floor(x);
 };
 

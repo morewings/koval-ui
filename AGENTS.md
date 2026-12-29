@@ -96,10 +96,12 @@ koval-ui/
   - `arrowParens: 'avoid'`
 
 ### TypeScript Conventions
+- **Arrow functions**: Always prefer arrow functions (`export const useFoo = (...) => { ... };`) over `function` declarations for components, hooks, and helpers. For overloaded signatures, type the arrow function with a callable `type` alias rather than `function` overload declarations.
 - **`type` over `interface`**: Always declare `type` aliases; `interface` is forbidden (`@typescript-eslint/consistent-type-definitions: ['error', 'type']`). `enum` is allowed for variant/size/mode constants.
 - **Explicit `import type`**: Always separate type imports from value imports (`@typescript-eslint/consistent-type-imports: 'error'`).
 - **Unused variables**: `noUnusedLocals` and `noUnusedParameters` are enforced. Prefix intentionally unused parameters or destructured variables with `_` (e.g., `_event`).
 - **Empty functions**: Empty arrow functions `() => {}` are allowed for default callbacks; standard empty function declarations are forbidden.
+- **React 18 & Hooks Compiler rules**: `eslint-plugin-react-hooks` v7 compiler rules are enabled (`set-state-in-effect`, `refs`, `use-memo`, etc.) while maintaining React `>=18.3.1` compatibility. Reuse `@/internal/hooks/useSyncedState.ts` instead of prop-syncing `useEffect` calls, and avoid React 19-only APIs.
 
 ### Import Ordering & Boundaries (`eslint.config.js`)
 - Group imports in this exact order, separated by **one empty line** (`newlines-between: 'always'`):
@@ -107,9 +109,9 @@ koval-ui/
   2. External packages (`react`, `classnames`, `@floating-ui/react-dom`, etc.)
   3. Internal `@/**` alias (`@/lib/...`, `@/internal/...`)
   4. Relative paths (`../`, `./`)
-- **No circular imports**: `import/no-cycle` is an error.
+- **No circular imports**: `import-x/no-cycle` is an error.
 - **Dependency boundaries**:
-  - Non-test, non-story files in `src/lib/` and `src/internal/` **must not** import from `devDependencies` (`import/no-extraneous-dependencies`). Only `dependencies` and `peerDependencies` are allowed in runtime code.
+  - Non-test, non-story files in `src/lib/` and `src/internal/` **must not** import from `devDependencies` (`import-x/no-extraneous-dependencies`). Only `dependencies` and `peerDependencies` are allowed in runtime code.
   - Files in `src/lib/` **must not** import anything from `src/env/`.
 
 ### CSS & Styling Rules (`.stylelintrc`)

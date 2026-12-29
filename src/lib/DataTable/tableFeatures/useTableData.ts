@@ -1,12 +1,9 @@
-import {useEffect, useState} from 'react';
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 import type {TableData} from './../types.ts';
 
 export const useTableData = (tableDataProp: TableData) => {
-    const [tableData, setTableData] = useState(() => [...tableDataProp]);
+    const [tableData, setTableData] = useSyncedState(tableDataProp, data => [...data]);
 
-    useEffect(() => {
-        setTableData(() => [...tableDataProp]);
-    }, [tableDataProp]);
     return {tableData, setTableData};
 };

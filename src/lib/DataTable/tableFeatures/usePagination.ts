@@ -1,5 +1,7 @@
-import {useCallback, useEffect, useState} from 'react';
+import {useCallback, useEffect} from 'react';
 import type {PaginationState} from '@tanstack/react-table';
+
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 import type {TableData} from './../types.ts';
 
@@ -10,11 +12,7 @@ export type Props = {
 };
 
 export const usePagination = ({paginationProp, onPaginationChange}: Props) => {
-    const [pagination, setPagination] = useState<PaginationState>(paginationProp);
-
-    useEffect(() => {
-        setPagination(paginationProp);
-    }, [paginationProp]);
+    const [pagination, setPagination] = useSyncedState(paginationProp);
 
     useEffect(() => {
         onPaginationChange(pagination);

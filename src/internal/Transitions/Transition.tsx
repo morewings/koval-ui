@@ -1,8 +1,7 @@
 import type {FC, MutableRefObject, ReactNode} from 'react';
-import {useMemo} from 'react';
-import {useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 
-import {useEventListener} from '@/internal/hooks/useEventListener.ts';
+import {useCallbackRef} from '@/internal/hooks/useCallbackRef.ts';
 import {useIsFirstRender} from '@/internal/hooks/useIsFirstRender.tsx';
 import {useSafeLayoutEffect} from '@/internal/hooks/useSafeLayoutEffect.ts';
 
@@ -77,7 +76,7 @@ export const Transition: FC<Props> = ({
         }
     }, [classNames, nodeRef, show, shouldRender, isFirstRender]);
 
-    const handleAnimationEnd = () => {
+    const handleAnimationEnd = useCallbackRef(() => {
         if (show && shouldRender) {
             onEnter();
             nodeRef.current?.classList.remove(...classNames.enter);
@@ -88,9 +87,14 @@ export const Transition: FC<Props> = ({
             nodeRef.current?.classList.add(...classNames.exitDone);
             setRender(false);
         }
-    };
+    });
 
-    useEventListener('animationend', handleAnimationEnd, nodeRef.current);
+    useEffect(() => {
+        const node = nodeRef.current;
+        if (!node) return;
+        node.addEventListener('animationend', handleAnimationEnd);
+        return () => node.removeEventListener('animationend', handleAnimationEnd);
+    }, [nodeRef, show, shouldRender, unmountNode, handleAnimationEnd]);
 
     return (show || shouldRender || !unmountNode) && children;
 };

@@ -1,5 +1,7 @@
-import {useState, useEffect} from 'react';
+import {useEffect} from 'react';
 import type {SortingState} from '@tanstack/react-table';
+
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 // import type {ProcessingModes} from './types.ts';
 
@@ -10,11 +12,7 @@ export type Props = {
 };
 
 export const useSorting = ({sortingProp, onSortingChange}: Props) => {
-    const [sorting, setSorting] = useState<SortingState>(sortingProp);
-
-    useEffect(() => {
-        setSorting(sortingProp);
-    }, [sortingProp]);
+    const [sorting, setSorting] = useSyncedState(sortingProp);
 
     useEffect(() => {
         onSortingChange(sorting);

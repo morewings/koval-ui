@@ -19,7 +19,7 @@ Use this workflow to validate changes against all local pre-commit checks and Gi
 
 ## 1. Static Analysis & Formatting Checks
 
-Run TypeScript, ESLint (`src/**`), and Stylelint (`./src/**/*.css`):
+Run TypeScript, ESLint (`src` and `.storybook`), and Stylelint (`./src/**/*.css`):
 
 ```bash
 CI=true pnpm lint:types && CI=true pnpm lint:code && CI=true pnpm lint:style
