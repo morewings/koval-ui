@@ -118,8 +118,8 @@ importers:
         specifier: 0.2.4
         version: 0.2.4
       chromatic:
-        specifier: 18.1.0
-        version: 18.1.0
+        specifier: 19.0.3
+        version: 19.0.3
       commitizen:
         specifier: 4.3.2
         version: 4.3.2(@types/node@24.13.3)(typescript@5.9.3)
@@ -2675,8 +2675,8 @@ packages:
   chardet@2.2.0:
     resolution: {integrity: sha512-rddelWYNPRrXq6PtNEN2S3f6t9ILzvqaN5pVgi4kqt9jHQaXIial9PznB5iSPVlQSLNaaH22ItWz3EJtQ10+OA==}
 
-  chromatic@18.1.0:
-    resolution: {integrity: sha512-I9av8lUc5CQRlYzwKpmOG9cwYvZ4AFmTvtHeNrzOMC1353F9xYw45CHpSNIsNKuOiqqmzci9esXQd5akl0fi6w==}
+  chromatic@19.0.3:
+    resolution: {integrity: sha512-PgMMOw6+FG4QVIF6XJ4Wz02SVOJa+su+e0nGlu7Ue0CFuE2GZHchqN1IsKjcpaOgReozVj/kcfN9RV7GlNopdQ==}
     engines: {node: '>=22.0.0'}
     hasBin: true
     peerDependencies:
@@ -8092,7 +8092,7 @@ snapshots:
 
   chardet@2.2.0: {}
 
-  chromatic@18.1.0:
+  chromatic@19.0.3:
     dependencies:
       semver: 7.7.4
 

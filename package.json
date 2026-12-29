@@ -109,7 +109,7 @@
     "@vitest/coverage-v8": "5.1.2",
     "@yelo/rollup-node-external": "1.0.1",
     "alias-kitchen": "0.2.4",
-    "chromatic": "18.1.0",
+    "chromatic": "19.0.3",
     "commitizen": "4.3.2",
     "commitlint": "21.3.0",
     "cz-conventional-changelog": "3.3.0",
