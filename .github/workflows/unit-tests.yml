@@ -11,10 +11,11 @@ permissions:
   contents: read
   actions: read
   checks: write
+  pull-requests: write
 
 jobs:
   unit-tests:
-    name: 'Unit tests'
+    name: 'Unit & Storybook tests'
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.61.1-noble
@@ -53,8 +54,12 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Test Unit
-        run: pnpm run test --reporter=github-actions
+      - name: Run Unit & Storybook tests with coverage
+        run: pnpm run coverage --reporter=default --reporter=github-actions
 
-      - name: Test UI/Storybook
-        run: pnpm run test:storybook --reporter=github-actions
+      - name: Report test coverage
+        if: (success() || failure()) && hashFiles('coverage/coverage-summary.json') != ''
+        uses: davelosert/vitest-coverage-report-action@v2
+        with:
+          vite-config-path: vitest.config.ts
+          comment-on: ${{ github.event.pull_request.head.repo.full_name == github.repository && 'pr' || 'none' }}
