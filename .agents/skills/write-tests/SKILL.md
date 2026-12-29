@@ -47,24 +47,24 @@ For detailed patterns (store hooks under `<Provider>`, `AsyncFunction` validatio
 
 ## 3. Running & Verifying Tests
 
-> **Sandbox Note**: Vitest browser mode binds a localhost HTTP port, which fails with `ERR_ACCESS_DENIED` inside a network-isolated sandbox. Run static checks (`lint:types`, `lint:code`) sandboxed with `--config.verify-deps-before-run=false`, and run Vitest commands outside the sandbox only when localhost binding is blocked.
+> **Sandbox & Prefix Note**: Vitest browser mode binds a localhost HTTP port, which fails with `ERR_ACCESS_DENIED` inside a network-isolated sandbox. Run static checks (`lint:types`, `lint:code`, `fix:code`) sandboxed with `--config.verify-deps-before-run=false`. Prefer `package.json` scripts (`pnpm test`, `pnpm test:storybook`, `pnpm test:coverage`) for full suites and `pnpm vitest run --config=vitest.config.ts ...` for targeted file runs or custom flags—always without `CI=true`, without `--config.verify-deps-before-run=false`, and without `&&` chaining so global command-prefix auto-approval matches cleanly when running outside the sandbox.
 
 - **Run a single unit test file**:
   ```bash
-  CI=true pnpm vitest run --config=vitest.config.ts --project=unit src/lib/<Name>/<Name>.test.tsx
+  pnpm vitest run --config=vitest.config.ts --project=unit src/lib/<Name>/<Name>.test.tsx
   ```
 - **Run all unit tests**:
   ```bash
-  CI=true pnpm test
+  pnpm test
   ```
 - **Run Storybook tests (single story file or full suite)**:
   ```bash
-  CI=true pnpm vitest run --config=vitest.config.ts --project=storybook src/lib/<Name>/<Name>.stories.tsx
-  CI=true pnpm test:storybook
+  pnpm vitest run --config=vitest.config.ts --project=storybook src/lib/<Name>/<Name>.stories.tsx
+  pnpm test:storybook
   ```
 - **Run combined `unit` + `storybook` tests with merged V8 coverage** (scoped to `src/lib/` and `src/internal/`, outputs reports to `coverage/`):
   ```bash
-  CI=true pnpm test:coverage
+  pnpm test:coverage
   ```
 - **Lint & typecheck test files**:
   ```bash

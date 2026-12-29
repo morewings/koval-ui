@@ -15,7 +15,7 @@ Use this workflow to validate changes against all local pre-commit checks and Gi
 >
 > **Strict Browser Policy (Local Chrome via Chrome MCP ONLY)**: For any interactive visual check in a browser, **always use the local Google Chrome browser via Chrome MCP** (never Playwright scripts, Puppeteer, webview browsers, or other browser alternatives).
 >
-> **Sandbox Tip (`pnpm` v11+/v12+)**: Inside a sandbox where `~/Library/pnpm/store` is inaccessible, pass `--config.verify-deps-before-run=false` to `pnpm` scripts (e.g., `CI=true pnpm --config.verify-deps-before-run=false lint:types`) so `pnpm` does not attempt to recreate `node_modules`.
+> **Sandbox Tip (`pnpm` v11+/v12+)**: Inside a sandbox where `~/Library/pnpm/store` is inaccessible, pass `--config.verify-deps-before-run=false` **only** to sandboxed `pnpm` scripts (e.g., `CI=true pnpm --config.verify-deps-before-run=false lint:types`) so `pnpm` does not attempt to recreate `node_modules`. Do **not** add `CI=true` or `--config.verify-deps-before-run=false` to unsandboxed Vitest commands.
 
 ## 1. Static Analysis & Formatting Checks
 
@@ -41,23 +41,23 @@ CI=true pnpm convert:theme
 
 ## 3. Vitest Browser Tests (`unit` & `storybook`)
 
-> Note: Vitest browser mode binds a local HTTP port; if running inside a network-restricted sandbox produces `ERR_ACCESS_DENIED`, execute only the test command outside the sandbox.
+> Note: Vitest browser mode binds a local HTTP port; if running inside a network-restricted sandbox produces `ERR_ACCESS_DENIED`, execute only the test command outside the sandbox. Omit `CI=true` and `--config.verify-deps-before-run=false`, keep Vitest standalone (no `&&` chaining), prefer `package.json` scripts (`pnpm test`, `pnpm test:storybook`, `pnpm test:coverage`), and use `pnpm vitest run --config=vitest.config.ts ...` for targeted file runs.
 
 - **Run all unit tests**:
   ```bash
-  CI=true pnpm test
+  pnpm test
   ```
 - **Run a single unit test file**:
   ```bash
-  CI=true pnpm vitest run --config=vitest.config.ts --project=unit src/lib/<Component>/<Component>.test.tsx
+  pnpm vitest run --config=vitest.config.ts --project=unit src/lib/<Component>/<Component>.test.tsx
   ```
 - **Run Storybook story tests** (when stories, decorators, or interactive UI behavior changed):
   ```bash
-  CI=true pnpm test:storybook
+  pnpm test:storybook
   ```
 - **Run combined `unit` + `storybook` tests with merged V8 coverage** (matches PR CI in `.github/workflows/unit-tests.yml`, writing reports to `coverage/`):
   ```bash
-  CI=true pnpm test:coverage
+  pnpm test:coverage
   ```
 
 ## 4. Production Library & Storybook Docs Builds

@@ -73,7 +73,7 @@ Two distinct MCP servers are available when working on Koval UI docs and stories
 
 - **Automated story tests (`@storybook/addon-vitest`)**:
   ```bash
-  CI=true pnpm test:storybook
+  pnpm test:storybook
   ```
   Executes all stories in `vitest.config.ts` (`project: 'storybook'`), except stories opted out with `tags: ['!test']`.
 - **Visual regression (`chromatic`)**:

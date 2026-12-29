@@ -97,8 +97,8 @@ export const InputText = forwardRef<HTMLInputElement, Props>(
         );
 
         const handleInvalid = useCallback(() => {
-            required && setValidity(ValidationState.error);
-        }, [required, setValidity]);
+            setValidity(ValidationState.error);
+        }, [setValidity]);
 
         const handleSelect = useCallback(
             (event: ChangeEvent<HTMLInputElement>) => {

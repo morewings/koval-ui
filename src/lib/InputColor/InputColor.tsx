@@ -12,7 +12,12 @@ import type {
     NativePropsInteractive,
 } from '@/internal/inputs';
 import {useRevalidateOnFormChange} from '@/internal/inputs';
-import {useExternalValidation, useValidation, useValidationIcon} from '@/internal/inputs';
+import {
+    ValidationState,
+    useExternalValidation,
+    useValidation,
+    useValidationIcon,
+} from '@/internal/inputs';
 import {useInternalId} from '@/internal/hooks/useInternalId.ts';
 import {useInternalRef} from '@/internal/hooks/useInternalRef.ts';
 
@@ -62,7 +67,7 @@ export const InputColor = forwardRef<HTMLInputElement, Props>(
         },
         ref
     ) => {
-        const hasValidators = Boolean(validation);
+        const hasValidators = Boolean(validation) || Boolean(nativeProps.required);
 
         const {validity, setValidity, validateTextual} = useValidation({
             validation,
@@ -78,7 +83,7 @@ export const InputColor = forwardRef<HTMLInputElement, Props>(
         const ValidationIcon = useValidationIcon(validity);
 
         const {LocalRoot, setTheme} = useLocalTheme();
-        const displayValue = (value ?? defaultValue) as string;
+        const displayValue = String(value ?? defaultValue ?? '');
         const theme = useMemo(
             () => ({
                 'selected-color': displayValue,
@@ -123,6 +128,10 @@ export const InputColor = forwardRef<HTMLInputElement, Props>(
             [setTheme]
         );
 
+        const handleInvalid = useCallback(() => {
+            setValidity(ValidationState.error);
+        }, [setValidity]);
+
         const hasPredefinedColors = predefinedColors.length > 0;
         const predefinedColorsListId = `${id}_predefinedColors`;
 
@@ -135,13 +144,15 @@ export const InputColor = forwardRef<HTMLInputElement, Props>(
                         ref={inputRef}
                         type="color"
                         disabled={disabled}
-                        defaultValue={displayValue}
+                        defaultValue={displayValue || undefined}
                         className={classes.input}
                         onBlur={handleBlur}
                         onKeyUp={onKeyUp}
                         onKeyDown={onKeyDown}
                         onFocus={handleFocus}
                         onChange={handleChange}
+                        onInput={validateTextual}
+                        onInvalid={handleInvalid}
                         list={hasPredefinedColors ? predefinedColorsListId : undefined}
                     />
                     <IconSwatches className={classNames(classes.icon)} />
