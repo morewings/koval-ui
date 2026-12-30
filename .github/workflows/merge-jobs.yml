@@ -56,10 +56,14 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
-      - name: Build and publish NPM package
+      - name: Build NPM package
+        run: pnpm run build
+
+      - name: Publish NPM package
         env:
           GITHUB_TOKEN: ${{ secrets.GH_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          pnpm run build
-          pnpm run semantic-release
+          # @semantic-release/npm invokes the npm CLI (version/publish), which rejects
+          # devEngines.packageManager = pnpm with EBADDEVENGINES unless forced.
+          NPM_CONFIG_FORCE: "true"
+        run: pnpm run semantic-release

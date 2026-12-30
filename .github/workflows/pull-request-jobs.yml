@@ -56,5 +56,5 @@ jobs:
           pnpm run lint:code --quiet
           pnpm run lint:style --quiet
           pnpm run build
-          pnpm run semantic-release --dry-run
+          NPM_CONFIG_FORCE=true pnpm run semantic-release --dry-run
           pnpm run convert:theme
