@@ -1,13 +1,17 @@
-export type Source = {
+export type MediaSource = {
+    /**
+     * Provide the media resource URL
+     * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source#src
+     */
     src: string;
     /**
-     * Provide the source video MIME type
-     * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#type
+     * Provide the media resource MIME type (optionally including a codecs parameter)
+     * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source#type
      */
     type?: string;
     /**
-     * Provide media condition for the source video
-     * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#media
+     * Provide a CSS media query condition for selecting this media source
+     * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source#media
      * @see https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries
      */
     mediaCondition?: string;

@@ -1,15 +1,21 @@
-import type {MutableRefObject} from 'react';
-import {type ChangeEvent, useCallback, useEffect, useState} from 'react';
+import type {ChangeEvent, MutableRefObject} from 'react';
+import {useCallback, useEffect} from 'react';
+
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 import {PlayModes} from './types.ts';
 
 export type Props = {
     embedRef: MutableRefObject<HTMLMediaElement | null>;
     playMode: keyof typeof PlayModes;
+    sourceSignature?: string;
 };
 
-export const useTime = ({embedRef, playMode}: Props) => {
-    const [currentTime, setCurrentTime] = useState(0);
+export const useTime = ({embedRef, playMode, sourceSignature}: Props) => {
+    const [currentTime, setCurrentTime] = useSyncedState<string | undefined, number>(
+        sourceSignature,
+        () => 0
+    );
 
     useEffect(() => {
         const handler = () => {
@@ -22,14 +28,14 @@ export const useTime = ({embedRef, playMode}: Props) => {
         return () => {
             clearInterval(intervalId);
         };
-    }, [currentTime, playMode, embedRef]);
+    }, [currentTime, playMode, embedRef, setCurrentTime]);
 
     const handleSetTime = useCallback(
         (event: ChangeEvent<HTMLInputElement>) => {
             setCurrentTime(event.target.valueAsNumber);
             embedRef.current!.currentTime = event.target.valueAsNumber;
         },
-        [embedRef]
+        [embedRef, setCurrentTime]
     );
 
     return {handleSetTime, currentTime, setCurrentTime};

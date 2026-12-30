@@ -1,6 +1,7 @@
 import type {Meta, StoryObj} from '@storybook/react-vite';
 import {fn} from 'storybook/test';
 
+import type {Props} from './Video.tsx';
 import {Video} from './Video.tsx';
 import poster from './poster.png';
 import webmVideo from './dub.webm';
@@ -25,7 +26,6 @@ const meta = {
         showControls: true,
         showTitle: true,
         preload: 'auto',
-        onCanPlay: fn(),
         onReady: fn(),
         onError: fn(),
         onPlay: fn(),
@@ -36,14 +36,10 @@ const meta = {
             control: 'number',
         },
         src: {
-            table: {
-                disable: true,
-            },
+            control: false,
         },
         sources: {
-            table: {
-                disable: true,
-            },
+            control: false,
         },
         className: {
             table: {
@@ -56,11 +52,6 @@ const meta = {
             },
         },
         role: {
-            table: {
-                disable: true,
-            },
-        },
-        onCanPlay: {
             table: {
                 disable: true,
             },
@@ -89,11 +80,11 @@ const meta = {
 } as Meta<typeof Video>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<Props>;
 
 export const Primary: Story = {
     name: 'Single source example',
-    render: args => {
+    render: (args: Props) => {
         return <Video {...args} />;
     },
     args: {
@@ -103,7 +94,7 @@ export const Primary: Story = {
 
 export const Sources: Story = {
     name: 'Sources list example',
-    render: args => {
+    render: (args: Props) => {
         return <Video {...args} />;
     },
     args: {

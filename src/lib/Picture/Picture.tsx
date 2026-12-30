@@ -3,6 +3,7 @@ import {useCallback, useMemo, forwardRef} from 'react';
 import classNames from 'classnames';
 
 import type {DataAttributes, LibraryProps} from '@/internal/LibraryAPI';
+import type {MediaSource} from '@/internal/MediaEmbeds';
 import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 import {SkeletonShape} from '@/lib/Skeleton';
 
@@ -11,24 +12,7 @@ import classes from './Picture.module.css';
 export type IntrinsicWidth = `${number}w`;
 export type DensityDescriptor = `${number}x`;
 
-export type Source = {
-    /**
-     * Provide the source image url
-     * @see https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/src
-     * @see https://developer.mozilla.org/en-US/docs/Web/Media/Formats/Image_types
-     */
-    src: string;
-    /**
-     * Provide the source image MIME type
-     * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#type
-     */
-    type?: string;
-    /**
-     * Provide media condition for the source image
-     * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#media
-     * @see https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_media_queries
-     */
-    mediaCondition?: string;
+export type PictureSource = MediaSource & {
     /**
      * Provide the source image display width in pixels
      * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#width
@@ -40,31 +24,33 @@ export type Source = {
      */
     height?: number;
 } & (
-    | {
-          /**
-           * Provide the source image width descriptor. Has to be a positive integer directly followed by w. E.g. 480w
-           * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#srcset
-           * @see https://developer.mozilla.org/en-US/docs/Glossary/Intrinsic_Size
-           */
-          intrinsicWidth: IntrinsicWidth;
-          /**
-           * Provide width of the slot the image will fill when the media condition is true
-           * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#sizes
-           */
-          slotWidth?: string;
-          density?: never;
-      }
-    | {
-          intrinsicWidth?: never;
-          slotWidth?: never;
-          /**
-           * Provide the source image pixel density descriptor. Has to be a positive floating point number directly followed by x. E.g. 2x
-           * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#srcset
-           * @see https://developer.mozilla.org/en-US/docs/Glossary/Intrinsic_Size
-           */
-          density?: DensityDescriptor;
-      }
-);
+        | {
+              /**
+               * Provide the source image width descriptor. Has to be a positive integer directly followed by w. E.g. 480w
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#srcset
+               * @see https://developer.mozilla.org/en-US/docs/Glossary/Intrinsic_Size
+               */
+              intrinsicWidth: IntrinsicWidth;
+              /**
+               * Provide width of the slot the image will fill when the media condition is true
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#sizes
+               */
+              slotWidth?: string;
+              density?: never;
+          }
+        | {
+              intrinsicWidth?: never;
+              slotWidth?: never;
+              /**
+               * Provide the source image pixel density descriptor. Has to be a positive floating point number directly followed by x. E.g. 2x
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/source#srcset
+               * @see https://developer.mozilla.org/en-US/docs/Glossary/Intrinsic_Size
+               */
+              density?: DensityDescriptor;
+          }
+    );
+
+export type Source = PictureSource;
 
 type SourceMode = 'width' | 'density';
 
@@ -95,7 +81,7 @@ type CompiledSource = {
     height?: number;
 };
 
-const compileSources = (fallbackSrc: string, sources?: Source[]): CompiledSource[] => {
+const compileSources = (fallbackSrc: string, sources?: PictureSource[]): CompiledSource[] => {
     if (!sources || sources.length === 0) {
         return [];
     }
@@ -204,9 +190,9 @@ export type Props = DataAttributes &
         alt?: string;
         /**
          * Provide alternative sources configs array
-         * @see Source
+         * @see PictureSource
          */
-        sources?: Source[];
+        sources?: PictureSource[];
         /**
          * Set image loading behavior
          * @see https://developer.mozilla.org/en-US/docs/Web/API/HTMLImageElement/loading

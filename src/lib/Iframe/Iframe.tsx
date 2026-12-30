@@ -5,13 +5,13 @@ import type {
     SyntheticEvent,
 } from 'react';
 import {useCallback} from 'react';
-import {useState} from 'react';
 import {useMemo} from 'react';
 import {forwardRef} from 'react';
 import classNames from 'classnames';
 import {useLocalTheme} from 'css-vars-hook';
 
 import type {DataAttributes, LibraryProps} from '@/internal/LibraryAPI';
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 import {SkeletonShape} from '@/lib/Skeleton';
 
 import classes from './Iframe.module.css';
@@ -114,14 +114,17 @@ export const Iframe = forwardRef<HTMLIFrameElement, Props>(
         },
         ref
     ) => {
-        const [isLoaded, setIsLoaded] = useState(false);
+        const [isLoaded, setIsLoaded] = useSyncedState<string, boolean>(
+            `${src ?? ''}\0${srcDoc ?? ''}`,
+            () => false
+        );
 
         const handleLoad = useCallback(
             (event: SyntheticEvent<HTMLIFrameElement>) => {
                 onLoad(event);
                 setIsLoaded(true);
             },
-            [onLoad]
+            [onLoad, setIsLoaded]
         );
 
         const sandbox =
@@ -160,8 +163,9 @@ export const Iframe = forwardRef<HTMLIFrameElement, Props>(
                         allow={allow}
                         referrerPolicy={referrerPolicy}
                         allowFullScreen={allowFullScreen}
-                        sandbox={sandbox}
-                    />
+                        sandbox={sandbox}>
+                        {children}
+                    </iframe>
                     {!isLoaded && (
                         <SkeletonShape
                             width={width}
