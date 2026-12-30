@@ -2,6 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react-vite';
 // import {fn} from 'storybook/test';
 
 import {IconFile, CloudUpload} from '@/internal/Icons';
+import {createImagePlaceholder} from '@/internal/image-placeholder';
 import {Figure} from '@/lib/Figure';
 import {Picture} from '@/lib/Picture';
 
@@ -21,7 +22,7 @@ const simpleSet = [
     </Tab>,
     <Tab name="bar" icon={IconFile} key="bar">
         <Figure>
-            <Picture width={666} height={333} src="https://picsum.photos/666/333" />
+            <Picture width={666} height={333} src={createImagePlaceholder(666, 333)} />
         </Figure>
     </Tab>,
     <Tab name="bazz" icon={CloudUpload} key="bazz">

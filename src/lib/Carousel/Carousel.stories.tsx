@@ -3,16 +3,43 @@ import {fn} from 'storybook/test';
 
 import {Picture} from '@/lib/Picture';
 import {Figure} from '@/lib/Figure';
+import {theme} from '@/lib/Theme';
+import {createImagePlaceholder} from '@/internal/image-placeholder';
 
 import type {Props} from './Carousel.tsx';
 import {Carousel} from './Carousel.tsx';
+
+const SLIDE_COLORS = [
+    theme.colorDo,
+    theme.colorRe,
+    theme.colorMi,
+    theme.colorFa,
+    theme.colorSol,
+    theme.colorLa,
+];
+
+const primarySlides = SLIDE_COLORS.map((bg, index) => {
+    const label = `Slide #${index + 1}`;
+    return {
+        alt: label,
+        src: createImagePlaceholder(666, 333, {bg, text: label}),
+    };
+});
+
+const complexSlides = SLIDE_COLORS.map((bg, index) => {
+    const label = `Slide #${index + 1}`;
+    return {
+        alt: label,
+        caption: `Image #${index + 1}`,
+        src: createImagePlaceholder(666, 360, {bg, text: label}),
+    };
+});
 
 const meta = {
     title: 'Components/Carousel',
     component: Carousel,
     parameters: {
         layout: 'fullscreen',
-        chromatic: {disableSnapshot: true},
     },
     args: {
         onRotate: fn(),
@@ -49,42 +76,9 @@ export const Primary: Story = {
     render: args => {
         return (
             <Carousel {...args}>
-                <Picture
-                    src="https://picsum.photos/666/333?1"
-                    width={666}
-                    height={333}
-                    alt="Image description"
-                />
-                <Picture
-                    src="https://picsum.photos/666/333?2"
-                    width={666}
-                    height={333}
-                    alt="Image description"
-                />
-                <Picture
-                    src="https://picsum.photos/666/333?3"
-                    width={666}
-                    height={333}
-                    alt="Image description"
-                />
-                <Picture
-                    src="https://picsum.photos/666/333?4"
-                    width={666}
-                    height={333}
-                    alt="Image description"
-                />
-                <Picture
-                    src="https://picsum.photos/666/333?5"
-                    width={666}
-                    height={333}
-                    alt="Image description"
-                />
-                <Picture
-                    src="https://picsum.photos/666/333?6"
-                    width={666}
-                    height={333}
-                    alt="Image description"
-                />
+                {primarySlides.map(({src, alt}) => (
+                    <Picture key={alt} src={src} width={666} height={333} alt={alt} />
+                ))}
             </Carousel>
         );
     },
@@ -102,54 +96,11 @@ export const ComplexContent: Story = {
     render: args => {
         return (
             <Carousel {...args}>
-                <Figure caption="Image #1">
-                    <Picture
-                        src="https://picsum.photos/666/360?1"
-                        width={666}
-                        height={360}
-                        alt="Image description"
-                    />
-                </Figure>
-                <Figure caption="Image #2">
-                    <Picture
-                        src="https://picsum.photos/666/360?2"
-                        width={666}
-                        height={360}
-                        alt="Image description"
-                    />
-                </Figure>
-                <Figure caption="Image #3">
-                    <Picture
-                        src="https://picsum.photos/666/360?3"
-                        width={666}
-                        height={360}
-                        alt="Image description"
-                    />
-                </Figure>
-                <Figure caption="Image #4">
-                    <Picture
-                        src="https://picsum.photos/666/360?4"
-                        width={666}
-                        height={360}
-                        alt="Image description"
-                    />
-                </Figure>
-                <Figure caption="Image #5">
-                    <Picture
-                        src="https://picsum.photos/666/360?5"
-                        width={666}
-                        height={360}
-                        alt="Image description"
-                    />
-                </Figure>
-                <Figure caption="Image #6">
-                    <Picture
-                        src="https://picsum.photos/666/360?6"
-                        width={666}
-                        height={360}
-                        alt="Image description"
-                    />
-                </Figure>
+                {complexSlides.map(({src, caption, alt}) => (
+                    <Figure key={alt} caption={caption}>
+                        <Picture src={src} width={666} height={360} alt={alt} />
+                    </Figure>
+                ))}
             </Carousel>
         );
     },

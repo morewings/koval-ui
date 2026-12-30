@@ -45,7 +45,7 @@ Always use Storybook 10 entry points (do **not** use legacy Storybook 7/8 packag
 
 ## 3. Controls, Mocks & Story Patterns
 
-Before defining custom `argTypes`, reuse Koval UI's shared controls and mocks in `src/internal/` (`prefixControl`, `validationControl*`, `patternControl`, `localeControl`, `actionsMock*`). Full catalog and mapping examples live in [story-controls-and-mocks.md](./references/story-controls-and-mocks.md).
+Before defining custom `argTypes`, reuse Koval UI's shared controls and mocks in `src/internal/` (`prefixControl`, `validationControl*`, `patternControl`, `localeControl`, `actionsMock*`, `createImagePlaceholder`). Full catalog and mapping examples live in [story-controls-and-mocks.md](./references/story-controls-and-mocks.md).
 
 - **Hide base/noise props from Controls table**: Disable `className`, `id`, `role`, and `on*` callbacks via `{table: {disable: true}}` in `argTypes`, while binding event spies (`onClick: fn()`, `onChange: fn()`) in `meta.args`.
 - **Map non-serializable props via radio controls**: For icon components (`FC`), JSX slots, validator functions, or complex data presets, use `options: [...]`, `mapping: {...}`, and `control: {type: 'radio', labels: {...}}`.
@@ -56,6 +56,7 @@ Before defining custom `argTypes`, reuse Koval UI's shared controls and mocks in
 - **Multi-component directories** (`Text/`, `Number/`, `Name/`, `Layout/`, `Skeleton/`, `Navigation/`): Create one `<SubComponent>.stories.tsx` and one `<SubComponent>.mdx` per public component rather than combining unrelated components into one story file.
 - **Chromatic determinism & CI performance**:
   - Always seed `@faker-js/faker` (`const SEED = 666;`) so visual regression snapshots in Chromatic are deterministic.
+  - Never use external image URLs (such as `picsum.photos`) in stories or story mocks. Use `createImagePlaceholder(width, height, options?)` from `@/internal/image-placeholder` so stories work offline and keep Chromatic snapshots enabled (avoid `chromatic: {disableSnapshot: true}`). For virtualized/high-volume story mocks (e.g., `VirtualList`), cache generated data URLs in a module-level `Map`.
   - Add `tags: ['!test']` to heavy benchmark/stress stories (e.g., 50k rows in `DataTable.stories.tsx`) so `pnpm test:storybook` stays fast.
 
 ## 4. Companion `<Component>.mdx` Structure

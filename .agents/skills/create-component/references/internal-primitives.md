@@ -47,6 +47,7 @@ Always check and reuse these private modules before introducing new utilities, h
 ## 5. UI Composition & State (`Actions`, `Portal`, `Transitions`, `store`, `locale`, `MediaEmbeds`, `utils`)
 
 - **`@/internal/Actions`**: `ActionButton`, `Actions`, `ActionsTree`, `Variants` — standardized footer/toolbar action button rows used by `Card`, `Dialog`, `Drawer`, `Notification`, and `Menu`.
+- **`@/internal/image-placeholder`**: `createImagePlaceholder` — *Story/mock-only* canvas placeholder generator (import only in `*.stories.tsx` and story mocks, never in runtime library component code).
 - **`@/internal/Portal`**: SSR-safe React portal container for floating overlays.
 - **`@/internal/Transitions`**: `Transition`, `SlideBottom`, `SlideLeft`, `SlideRight`, and `Transitions.module.css` keyframe classes.
 - **`@/internal/store/createStoreProvider.tsx`**: Lightweight `useReducer` + React Context provider factory for imperative overlays (`Dialog`, `Drawer`, `Toast`, `Notification`).

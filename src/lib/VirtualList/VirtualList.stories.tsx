@@ -41,7 +41,6 @@ const meta = {
     component: VirtualList,
     parameters: {
         layout: 'fullscreen',
-        chromatic: {disableSnapshot: true},
     },
     args: {},
     argTypes: {
