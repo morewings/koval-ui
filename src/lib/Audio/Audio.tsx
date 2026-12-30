@@ -1,9 +1,9 @@
 import type {ReactNode, SyntheticEvent} from 'react';
-import {forwardRef, useMemo, useState} from 'react';
+import {forwardRef, useMemo} from 'react';
 import classNames from 'classnames';
 import {useLocalTheme} from 'css-vars-hook';
 
-import {Picture} from '@/lib';
+import {Picture} from '@/lib/Picture';
 import {
     IconPlay,
     IconPause,
@@ -14,11 +14,12 @@ import {
 } from '@/internal/Icons';
 import {useInternalRef} from '@/internal/hooks/useInternalRef.ts';
 import type {DataAttributes, LibraryProps} from '@/internal/LibraryAPI';
-import type {Source} from '@/internal/MediaEmbeds';
+import type {MediaSource} from '@/internal/MediaEmbeds';
 import {
     PlayModes,
     usePlay,
     getFileName,
+    getMediaSourceSignature,
     useLoadingState,
     getFormattedTime,
     useTime,
@@ -55,22 +56,39 @@ export type Props = DataAttributes &
          */
         onPause?: (event: SyntheticEvent<Element>) => void;
         /**
-         * Provide audio file url
-         * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio#src
-         */
-        src?: string;
-        /**
-         * Provide audio sources configs array. An advanced alternative to `src` prop
-         * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source
-         */
-        sources?: Source[];
-        /**
          * Provide a title for the audio
          */
         title?: string;
         /** Optional fallback content rendered inside the audio element */
         children?: ReactNode;
-    };
+    } & (
+        | {
+              /**
+               * Provide audio file URL. Mutually exclusive with `sources`
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio#src
+               */
+              src: string;
+              /**
+               * Provide audio sources configs array. Mutually exclusive with `src`
+               * @see MediaSource
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source
+               */
+              sources?: never;
+          }
+        | {
+              /**
+               * Provide audio file URL. Mutually exclusive with `sources`
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/audio#src
+               */
+              src?: never;
+              /**
+               * Provide audio sources configs array. Mutually exclusive with `src`
+               * @see MediaSource
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source
+               */
+              sources: MediaSource[];
+          }
+    );
 
 /**
  * @see https://koval.support/docs/embeds/audio
@@ -87,29 +105,44 @@ export const Audio = forwardRef<HTMLAudioElement, Props>(
             src,
             poster,
             title,
-            sources = [],
+            sources,
             ...nativeProps
         },
         refProp
     ) => {
         const embedRef = useInternalRef(refProp);
 
-        const [duration, setDuration] = useState(0);
+        const hasSources = Boolean(sources && sources.length > 0);
+        const resolvedSrc = hasSources ? undefined : src;
+        const fallbackSrc = hasSources ? sources?.[0]?.src : src;
+        const sourceSignature = useMemo(
+            () => getMediaSourceSignature(src, sources),
+            [sources, src]
+        );
 
-        const {handleLoadedMetaData, handleError, handleCanPlay, readyToPlay} = useLoadingState({
+        const {
+            handleLoadedMetaData,
+            handleError,
+            handleCanPlay,
+            readyToPlay,
+            duration,
+            currentSrc,
+        } = useLoadingState<HTMLAudioElement>({
             embedRef,
+            sourceSignature,
+            fallbackSrc,
             onError,
             onReady,
-            setDuration,
         });
 
-        const {handlePlay, handleTogglePlay, handlePause, playMode} = usePlay({
+        const {handlePlay, handleTogglePlay, handlePause, playMode} = usePlay<HTMLAudioElement>({
             embedRef,
             onPlay,
             onPause,
+            sourceSignature,
         });
 
-        const {handleSetTime, currentTime} = useTime({embedRef, playMode});
+        const {handleSetTime, currentTime} = useTime({embedRef, playMode, sourceSignature});
 
         const {volume, handleSetVolume, muted, handleToggleMuted} = useSound({
             embedRef,
@@ -118,7 +151,7 @@ export const Audio = forwardRef<HTMLAudioElement, Props>(
 
         const {LocalRoot} = useLocalTheme();
 
-        const theme = useMemo(() => ({background: `url(${poster})`}), [poster]);
+        const theme = useMemo(() => ({background: poster ? `url(${poster})` : 'none'}), [poster]);
 
         const PlayIcon =
             playMode === PlayModes.pause || playMode === PlayModes.pristine ? IconPlay : IconPause;
@@ -130,13 +163,11 @@ export const Audio = forwardRef<HTMLAudioElement, Props>(
                 className={classNames(classes.wrapper, className)}>
                 <div className={classes.title}>
                     <IconAudio className={classes.icon} />
-                    <span className={classes.text}>
-                        {title || getFileName(embedRef.current?.currentSrc)}
-                    </span>
+                    <span className={classes.text}>{title || getFileName(currentSrc)}</span>
                     <a
                         className={classes.download}
-                        href={embedRef.current?.currentSrc}
-                        download={getFileName(embedRef.current?.currentSrc)}>
+                        href={currentSrc}
+                        download={getFileName(currentSrc)}>
                         <IconDownloadVideo />
                     </a>
                 </div>
@@ -199,20 +230,27 @@ export const Audio = forwardRef<HTMLAudioElement, Props>(
                     <audio
                         className={classes.nativePlayer}
                         ref={embedRef}
-                        src={src}
+                        src={resolvedSrc}
                         onPlay={handlePlay}
                         onPause={handlePause}
                         onLoadedMetadata={handleLoadedMetaData}
                         onCanPlay={handleCanPlay}
                         onError={handleError}
                         muted={muted}>
-                        {sources.map(({src, type, mediaCondition}) => {
+                        {sources?.map(({src: sourceSrc, type, mediaCondition}, index) => {
+                            const normalizedType = type?.trim() || undefined;
+                            const normalizedMedia = mediaCondition?.trim() || undefined;
                             return (
-                                <source key={src} src={src} type={type} media={mediaCondition} />
+                                <source
+                                    key={`${sourceSrc}\0${normalizedType ?? ''}\0${normalizedMedia ?? ''}\0${index}`}
+                                    src={sourceSrc}
+                                    type={normalizedType}
+                                    media={normalizedMedia}
+                                />
                             );
                         })}
+                        {children}
                     </audio>
-                    {children}
                 </div>
             </LocalRoot>
         );

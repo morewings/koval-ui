@@ -73,7 +73,7 @@ export const Primary: Story = {
     args: {
         src: createImagePlaceholder(300, 333, {
             bg: theme.colorDo,
-            text: 'Landscape / Default (300×333)',
+            text: 'Landscape',
         }),
         width: 300,
         height: 333,
@@ -82,7 +82,7 @@ export const Primary: Story = {
             {
                 src: createImagePlaceholder(600, 666, {
                     bg: theme.colorMi,
-                    text: 'Portrait (600×666)',
+                    text: 'Portrait',
                 }),
                 mediaCondition: '(orientation: portrait)',
             },

@@ -1,5 +1,7 @@
 import type {SyntheticEvent, MutableRefObject} from 'react';
-import {useCallback, useState} from 'react';
+import {useCallback} from 'react';
+
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 import {PlayModes} from './types.ts';
 
@@ -7,21 +9,26 @@ export type Props<TElement> = {
     onPlay: (event: SyntheticEvent<TElement>) => void;
     onPause: (event: SyntheticEvent<TElement>) => void;
     embedRef: MutableRefObject<TElement | null>;
+    sourceSignature?: string;
 };
 
 export const usePlay = <TElement extends HTMLMediaElement>({
     onPlay,
     onPause,
     embedRef,
+    sourceSignature,
 }: Props<TElement>) => {
-    const [playMode, setPlayMode] = useState<PlayModes>(PlayModes.pristine);
+    const [playMode, setPlayMode] = useSyncedState<string | undefined, PlayModes>(
+        sourceSignature,
+        () => PlayModes.pristine
+    );
 
     const handlePlay = useCallback(
         (event: SyntheticEvent<TElement>) => {
             setPlayMode(PlayModes.play);
             onPlay(event);
         },
-        [onPlay]
+        [onPlay, setPlayMode]
     );
 
     const handlePause = useCallback(
@@ -29,7 +36,7 @@ export const usePlay = <TElement extends HTMLMediaElement>({
             setPlayMode(PlayModes.pause);
             onPause(event);
         },
-        [onPause]
+        [onPause, setPlayMode]
     );
 
     const handleTogglePlay = useCallback(() => {
@@ -40,7 +47,7 @@ export const usePlay = <TElement extends HTMLMediaElement>({
             embedRef.current?.play();
             setPlayMode(PlayModes.play);
         }
-    }, [playMode, embedRef]);
+    }, [playMode, embedRef, setPlayMode]);
 
     return {handlePlay, handlePause, handleTogglePlay, playMode};
 };

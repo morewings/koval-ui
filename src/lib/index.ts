@@ -55,7 +55,8 @@ export {
 } from './Text';
 export {Figure} from './Figure';
 export {Picture} from './Picture';
-export type {PictureProps, PictureSource} from './Picture';
+export type {PictureProps, PictureSource, IntrinsicWidth, DensityDescriptor} from './Picture';
+export type {MediaSource} from '@/internal/MediaEmbeds';
 export {Dialog, useDialogState} from './Dialog';
 export {Carousel} from './Carousel';
 export {Tabs, Tab} from './Tabs';
@@ -72,7 +73,7 @@ export {Breadcrumbs} from './Breadcrumbs';
 export {ButtonGroup} from './ButtonGroup';
 export {SkeletonShape, SkeletonAction, SkeletonFrame, SkeletonText} from './Skeleton';
 export {Iframe} from './Iframe';
-export type {PermissionsConfig, SandboxConfig} from './Iframe';
+export type {IframeProps, PermissionsConfig, SandboxConfig} from './Iframe';
 export {NumberCurrency, NumberDecimal, NumberPercent, NumberUnit} from './Number';
 export {DateTime} from './DateTime';
 export {DataTable, ProcessingModes, RenderModes, ColumnTypes, SortingModes} from './DataTable';
@@ -96,6 +97,8 @@ export type {
 export {NameCurrency, NameLanguage, NameRegion, NameTime} from './Name';
 export {Flag} from './Flag';
 export {Audio} from './Audio';
+export type {AudioProps} from './Audio';
 export {VirtualList} from './VirtualList';
 export {Video} from './Video';
+export type {VideoProps} from './Video';
 export {TextToSpeech} from './TextToSpeech';

@@ -1,12 +1,4 @@
-import {
-    Meta,
-    ArgTypes,
-    Story,
-    Canvas,
-    Source,
-    Markdown,
-    Primary,
-} from "@storybook/addon-docs/blocks";
+import { Meta, ArgTypes, Canvas, Markdown, Primary } from "@storybook/addon-docs/blocks";
 import { Audio } from "./Audio.tsx";
 import * as AudioStories from "./Audio.stories.tsx";
 
@@ -16,7 +8,7 @@ import * as AudioStories from "./Audio.stories.tsx";
 
 ## Description
 
-`Audio` component plays provided audio file using a `HTMLAudioElement`.
+`Audio` component plays an audio file using `HTMLAudioElement`. Provide either a single `src` URL or a `sources` array of `MediaSource` objects — the two props are mutually exclusive.
 
 ## Imports
 
@@ -29,3 +21,11 @@ import {Audio} from 'koval-ui';
 <Primary />
 
 <ArgTypes of={Audio} />
+
+## Stories
+
+### With sources list
+
+Pass a `sources` array of `MediaSource` configs with MIME types (and optional `mediaCondition`) to let the browser choose the best supported audio format.
+
+<Canvas of={AudioStories.SrcList} />

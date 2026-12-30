@@ -1,6 +1,7 @@
 import type {Meta, StoryObj} from '@storybook/react-vite';
-// import {fn} from 'storybook/test';
+import {fn} from 'storybook/test';
 
+import type {Props} from './Audio.tsx';
 import {Audio} from './Audio.tsx';
 import audioFile from './sample.mp3';
 import posterFile from './poster.jpeg';
@@ -14,6 +15,10 @@ const meta = {
     },
     args: {
         title: 'Sons of AI - Koval Revolution',
+        onReady: fn(),
+        onError: fn(),
+        onPlay: fn(),
+        onPause: fn(),
     },
     argTypes: {
         className: {
@@ -31,10 +36,11 @@ const meta = {
                 disable: true,
             },
         },
+        src: {
+            control: false,
+        },
         sources: {
-            table: {
-                disable: true,
-            },
+            control: false,
         },
         onReady: {
             table: {
@@ -74,11 +80,11 @@ const meta = {
 } as Meta<typeof Audio>;
 
 export default meta;
-type Story = StoryObj<typeof meta>;
+type Story = StoryObj<Props>;
 
 export const Primary: Story = {
     name: 'With src',
-    render: args => {
+    render: (args: Props) => {
         return <Audio {...args} />;
     },
     args: {
@@ -88,13 +94,14 @@ export const Primary: Story = {
 
 export const SrcList: Story = {
     name: 'With sources list',
-    render: args => {
+    render: (args: Props) => {
         return <Audio {...args} />;
     },
     args: {
         sources: [
             {
                 src: audioFile,
+                type: 'audio/mpeg',
             },
         ],
     },

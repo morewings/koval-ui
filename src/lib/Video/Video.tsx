@@ -1,5 +1,5 @@
 import type {SyntheticEvent} from 'react';
-import {useState, useCallback, forwardRef, useMemo} from 'react';
+import {useCallback, forwardRef, useMemo} from 'react';
 import classNames from 'classnames';
 import {useLocalTheme} from 'css-vars-hook';
 
@@ -15,9 +15,10 @@ import {
     IconVideo,
 } from '@/internal/Icons';
 import {useInternalRef} from '@/internal/hooks/useInternalRef.ts';
-import type {Source} from '@/internal/MediaEmbeds';
+import type {MediaSource} from '@/internal/MediaEmbeds';
 import {
     getFileName,
+    getMediaSourceSignature,
     usePlay,
     PlayModes,
     useLoadingState,
@@ -115,18 +116,34 @@ export type Props = DataAttributes &
          * Set a callback to run when the user pauses the video
          */
         onPause?: (event: SyntheticEvent<HTMLVideoElement>) => void;
-        /**
-         * Provide video url
-         * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#src
-         */
-        src?: string;
-        /**
-         * Provide video sources configs array. An advanced alternative to `src` prop
-         * @see SourceDensity
-         * @see SourceWidth
-         */
-        sources?: Source[];
-    };
+    } & (
+        | {
+              /**
+               * Provide video URL. Mutually exclusive with `sources`
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#src
+               */
+              src: string;
+              /**
+               * Provide video sources configs array. Mutually exclusive with `src`
+               * @see MediaSource
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source
+               */
+              sources?: never;
+          }
+        | {
+              /**
+               * Provide video URL. Mutually exclusive with `sources`
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Element/video#src
+               */
+              src?: never;
+              /**
+               * Provide video sources configs array. Mutually exclusive with `src`
+               * @see MediaSource
+               * @see https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/source
+               */
+              sources: MediaSource[];
+          }
+    );
 
 const getFormattedTime = (totalSeconds = 0) => {
     const minutes = new Intl.NumberFormat(undefined, {minimumIntegerDigits: 2}).format(
@@ -157,7 +174,7 @@ export const Video = forwardRef<HTMLVideoElement, Props>(
             height,
             poster,
             src,
-            sources = [],
+            sources,
             loop = false,
             muted: mutedProp = false,
             preload = PreloadModes.auto,
@@ -178,26 +195,41 @@ export const Video = forwardRef<HTMLVideoElement, Props>(
     ) => {
         const embedRef = useInternalRef(ref);
 
+        const hasSources = Boolean(sources && sources.length > 0);
+        const resolvedSrc = hasSources ? undefined : src;
+        const fallbackSrc = hasSources ? sources?.[0]?.src : src;
+        const sourceSignature = useMemo(
+            () => getMediaSourceSignature(src, sources),
+            [sources, src]
+        );
+
         const {playMode, handleTogglePlay, handlePlay, handlePause} = usePlay<HTMLVideoElement>({
             embedRef,
             onPlay,
             onPause,
+            sourceSignature,
         });
 
-        const [duration, setDuration] = useState(0);
-
-        const {handleLoadedMetaData, handleError, handleCanPlay, readyToPlay} = useLoadingState({
+        const {
+            handleLoadedMetaData,
+            handleError,
+            handleCanPlay,
+            readyToPlay,
+            duration,
+            currentSrc,
+        } = useLoadingState<HTMLVideoElement>({
             embedRef,
+            sourceSignature,
+            fallbackSrc,
             onError,
             onReady,
-            setDuration,
         });
 
         const {isFullScreen, handleFullscreen} = useFullscreen(embedRef);
 
         const {volume, handleSetVolume, muted, handleToggleMuted} = useSound({embedRef, mutedProp});
 
-        const {handleSetTime, currentTime} = useTime({embedRef, playMode});
+        const {handleSetTime, currentTime} = useTime({embedRef, playMode, sourceSignature});
 
         const IconTogglePlay = useMemo(() => {
             return playMode === PlayModes.pause || playMode === PlayModes.pristine
@@ -225,7 +257,7 @@ export const Video = forwardRef<HTMLVideoElement, Props>(
                 <video
                     {...nativeProps}
                     title={title}
-                    src={src}
+                    src={resolvedSrc}
                     poster={poster}
                     className={classNames(classes.video, className)}
                     controls={isFullScreen}
@@ -241,8 +273,17 @@ export const Video = forwardRef<HTMLVideoElement, Props>(
                     onPause={handlePause}
                     onPlay={handlePlay}
                     ref={embedRef}>
-                    {sources.map(({src, type, mediaCondition}) => {
-                        return <source key={src} src={src} type={type} media={mediaCondition} />;
+                    {sources?.map(({src: sourceSrc, type, mediaCondition}, index) => {
+                        const normalizedType = type?.trim() || undefined;
+                        const normalizedMedia = mediaCondition?.trim() || undefined;
+                        return (
+                            <source
+                                key={`${sourceSrc}\0${normalizedType ?? ''}\0${normalizedMedia ?? ''}\0${index}`}
+                                src={sourceSrc}
+                                type={normalizedType}
+                                media={normalizedMedia}
+                            />
+                        );
                     })}
                 </video>
                 {playMode === PlayModes.pristine && (
@@ -257,13 +298,11 @@ export const Video = forwardRef<HTMLVideoElement, Props>(
                 {playMode !== PlayModes.pristine && showTitle && (
                     <div className={classes.overlayTitle}>
                         <IconVideo className={classes.icon} />
-                        <span className={classes.title}>
-                            {title || getFileName(embedRef.current?.currentSrc)}
-                        </span>
+                        <span className={classes.title}>{title || getFileName(currentSrc)}</span>
                         {showDownload && (
                             <a
-                                href={embedRef.current?.currentSrc}
-                                download={getFileName(embedRef.current?.currentSrc)}
+                                href={currentSrc}
+                                download={getFileName(currentSrc)}
                                 className={classes.button}>
                                 <IconDownloadVideo className={classes.icon} />
                             </a>

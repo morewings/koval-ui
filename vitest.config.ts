@@ -58,6 +58,7 @@ export default defineConfig({
             'awesome-debounce-promise',
             'classnames',
             'css-vars-hook',
+            'react-dom/client',
             'storybook/test',
             'use-debounce',
             'vitest-browser-react',
@@ -112,6 +113,9 @@ export default defineConfig({
             },
             {
                 extends: true,
+                optimizeDeps: {
+                    include: ['unique-names-generator'],
+                },
                 plugins: [
                     // The plugin will run tests for the stories defined in your Storybook config
                     // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest

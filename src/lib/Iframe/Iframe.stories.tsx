@@ -8,7 +8,7 @@ const meta = {
     title: 'Embeds & IFrame/Iframe',
     component: Iframe,
     parameters: {
-        layout: 'fullsreen',
+        layout: 'fullscreen',
         chromatic: {disableSnapshot: true},
     },
     args: {

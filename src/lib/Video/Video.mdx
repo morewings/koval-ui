@@ -1,12 +1,4 @@
-import {
-    Meta,
-    ArgTypes,
-    Story,
-    Canvas,
-    Source,
-    Markdown,
-    Primary,
-} from "@storybook/addon-docs/blocks";
+import { Meta, ArgTypes, Canvas, Markdown, Primary } from "@storybook/addon-docs/blocks";
 import { Video } from "./Video.tsx";
 import * as VideoStories from "./Video.stories.tsx";
 
@@ -16,7 +8,7 @@ import * as VideoStories from "./Video.stories.tsx";
 
 ## Description
 
-`Video` component plays provided video file using a `HTMLVideoElement`.
+`Video` component plays a video file using `HTMLVideoElement`. Provide either a single `src` URL or a `sources` array of `MediaSource` objects — the two props are mutually exclusive.
 
 ## Imports
 
@@ -29,3 +21,11 @@ import {Video} from 'koval-ui';
 <Primary />
 
 <ArgTypes of={Video} />
+
+## Stories
+
+### Sources list example
+
+Pass a `sources` array of `MediaSource` configs with MIME types (and optional `mediaCondition`) to let the browser choose the best supported video format.
+
+<Canvas of={VideoStories.Sources} />
