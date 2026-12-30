@@ -1,12 +1,4 @@
-import {
-    Meta,
-    ArgTypes,
-    Story,
-    Canvas,
-    Source,
-    Markdown,
-    Primary,
-} from "@storybook/addon-docs/blocks";
+import { Meta, ArgTypes, Canvas, Markdown, Primary } from "@storybook/addon-docs/blocks";
 import { Picture } from "./Picture.tsx";
 import * as PictureStories from "./Picture.stories.tsx";
 
@@ -16,7 +8,7 @@ import * as PictureStories from "./Picture.stories.tsx";
 
 ## Description
 
-`Picture` component provides more streamlined access to `HTMLPictureElement` parameters.
+`Picture` wraps `HTMLPictureElement` with lazy loading and a skeleton placeholder. It supports a fallback `src`, art direction (`mediaCondition`), resolution switching (`intrinsicWidth` + `slotWidth` or `density`), and format switching (`type`). Matching `sources` entries sharing the same `type`, `mediaCondition`, and descriptor mode are compiled into a single `<source>` element with a combined `srcset` and `sizes` attribute.
 
 ## Imports
 
@@ -29,3 +21,53 @@ import {Picture} from 'koval-ui';
 <Primary />
 
 <ArgTypes of={Picture} />
+
+## Stories
+
+### Art direction (mediaCondition)
+
+Use `mediaCondition` on `sources` to switch between different image crops or aspect ratios across viewport sizes, falling back to `src` when no condition matches.
+
+<Canvas of={PictureStories.ArtDirection} />
+
+### Resolution switching (intrinsicWidth & slotWidth)
+
+Provide multiple `intrinsicWidth` candidates with `slotWidth` so the browser picks the best image resolution for the active layout slot size.
+
+<Canvas of={PictureStories.SlotWidthResolution} />
+
+### Art direction + slot width
+
+Combine `mediaCondition`, `intrinsicWidth`, and `slotWidth` to serve different crops per breakpoint while letting the browser select the right resolution for each slot.
+
+<Canvas of={PictureStories.ArtDirectionWithSlotWidth} />
+
+### Pixel density & format switching
+
+Use `type` and `density` (`1x`, `2x`) to serve modern image formats and high-DPI variants, keeping `src` as the `1x` fallback.
+
+<Canvas of={PictureStories.PixelDensityAndFormat} />
+
+### Loading state
+
+Displays a skeleton placeholder reserving the image dimensions while the image is loading.
+
+<Canvas of={PictureStories.Loading} />
+
+### Custom src
+
+Exposes the `src` control to test custom image URLs directly.
+
+<Canvas of={PictureStories.CustomSrc} />
+
+### Error state
+
+Displays the loader background with an error border when the image fails to load.
+
+<Canvas of={PictureStories.ErrorState} />
+
+### Responsive
+
+Scales fluidly to fit the container width while preserving the image aspect ratio.
+
+<Canvas of={PictureStories.Responsive} />

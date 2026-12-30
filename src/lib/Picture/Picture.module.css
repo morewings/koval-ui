@@ -20,10 +20,29 @@
     &.loading {
         opacity: 0;
     }
+
+    &.picture-error {
+        inset: 0;
+        pointer-events: none;
+        position: absolute;
+    }
 }
 
 .skeleton {
     left: 0;
     position: absolute;
     top: 0;
+
+    &.error {
+        animation: none;
+        background: var(--loading-color);
+        border: var(--kg-border-width-200) solid var(--kg-color-error);
+        box-sizing: border-box;
+        inset: 0;
+    }
+
+    &.sized {
+        inset: auto;
+        position: relative;
+    }
 }
