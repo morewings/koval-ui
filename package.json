@@ -10,7 +10,7 @@
   },
   "license": "MIT",
   "private": false,
-  "version": "0.22.3",
+  "version": "0.22.4",
   "type": "module",
   "devEngines": {
     "packageManager": {
