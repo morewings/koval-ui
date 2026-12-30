@@ -5,9 +5,12 @@ import {fn} from 'storybook/test';
 
 import {Button} from '@/lib';
 import {ButtonGroup} from '@/lib/ButtonGroup';
+import {createImagePlaceholder} from '@/internal/image-placeholder';
 
 import {Notification} from './Notification.tsx';
 import {useNotificationState} from './useNotificationState.tsx';
+
+const notificationIcon = createImagePlaceholder(33, 33, {text: 'K'});
 
 const meta = {
     title: 'Components/Notification',
@@ -55,7 +58,7 @@ export const Primary: Story = {
         title: 'Foo notification',
         id: 'foo',
         body: 'Notification body',
-        icon: 'https://picsum.photos/33/33',
+        icon: notificationIcon,
     },
 };
 
@@ -78,14 +81,14 @@ export const Multiple: Story = {
                     title="Foo notification"
                     id="foo"
                     body="Notification body"
-                    icon="https://picsum.photos/33/33"
+                    icon={notificationIcon}
                 />
                 <Notification
                     {...args}
                     title="Bar notification"
                     id="bar"
                     body="Notification body"
-                    icon="https://picsum.photos/33/33"
+                    icon={notificationIcon}
                 />
             </Fragment>
         );

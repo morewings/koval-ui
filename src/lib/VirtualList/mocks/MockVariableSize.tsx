@@ -3,8 +3,30 @@ import {uniqueNamesGenerator} from 'unique-names-generator';
 
 import {Dl} from '@/lib/Text';
 import {Picture} from '@/lib/Picture';
+import {theme} from '@/lib/Theme';
+import {createImagePlaceholder} from '@/internal/image-placeholder';
 
 import classes from './MockContent.module.css';
+
+const COLORS = [
+    theme.colorDo,
+    theme.colorRe,
+    theme.colorMi,
+    theme.colorFa,
+    theme.colorSol,
+    theme.colorLa,
+];
+
+const placeholderCache = new Map<string, string>();
+
+const getPlaceholder = (height: number, bg: string) => {
+    const key = `${height}-${bg}`;
+    const cached = placeholderCache.get(key);
+    if (cached) return cached;
+    const url = createImagePlaceholder(160, height, {bg});
+    placeholderCache.set(key, url);
+    return url;
+};
 
 export type Props = {
     header: string;
@@ -49,7 +71,7 @@ export const MockVariableSize: FC<Props> = ({header, description, character, see
         <div className={classes.wrapper}>
             <div className={classes.info}>
                 <Picture
-                    src={`https://picsum.photos/160/${test}/`}
+                    src={getPlaceholder(test, COLORS[Math.abs(seed) % COLORS.length])}
                     width={160}
                     height={test}
                     alt={description}

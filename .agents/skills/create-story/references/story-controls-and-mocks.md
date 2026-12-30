@@ -51,7 +51,55 @@ actions: {
 },
 ```
 
-## 4. Custom Non-Serializable Prop Mapping Pattern
+## 4. Placeholder Images (`@/internal/image-placeholder`)
+
+Never hardcode external image URLs (such as `picsum.photos`) in stories or story mocks—they break offline, slow down tests, and cause nondeterministic Chromatic diffs. Use `createImagePlaceholder(width, height, options?)` from `@/internal/image-placeholder` instead (*story/mock-only*: do not import it in public `src/lib/` runtime component code).
+
+### Options (`ImagePlaceholderOptions`)
+
+| Option | Default | Behavior |
+| :--- | :--- | :--- |
+| `bg?: string` | `theme.colorDo` (`#e3a075`) | Background fill color (any valid CSS color string). |
+| `fg?: string` | Auto (`#ffffff` or `#000000`) | Foreground color for label text, corner brackets, and dot grid. When omitted, picks `#ffffff` on dark `bg` or `#000000` on light `bg` via WCAG 2.1 relative luminance. |
+| `text?: string` | `` `${width}×${height}` `` | Centered label rendered in `'Rubik Variable', system-ui, sans-serif` at normal weight (`400`), clamped to `12px`–`56px`. |
+| `frame?: boolean` | `true` | Draws `4px` L-shaped corner brackets (`minSide >= 48`) and a subtle `6px`-rhythm dot grid (`minSide >= 96`). Pass `false` for solid background + text only. |
+| `mimeType?: 'image/png' \| 'image/webp' \| 'image/jpeg'` | `'image/webp'` | Output data URL MIME type. |
+
+### Usage Patterns
+
+- **Standard story image** (`Picture`, `Figure`, `Tabs`, `Card`):
+  ```tsx
+  import {createImagePlaceholder} from '@/internal/image-placeholder';
+
+  const src = createImagePlaceholder(666, 333);
+  ```
+- **Multi-slide distinct colors & labels** (`Carousel`):
+  ```tsx
+  import {theme} from '@/lib/Theme';
+  import {createImagePlaceholder} from '@/internal/image-placeholder';
+
+  const SLIDE_COLORS = [
+      theme.colorDo,
+      theme.colorRe,
+      theme.colorMi,
+      theme.colorFa,
+      theme.colorSol,
+      theme.colorLa,
+  ];
+
+  const slides = SLIDE_COLORS.map((bg, index) => {
+      const label = `Slide #${index + 1}`;
+      return {alt: label, src: createImagePlaceholder(666, 333, {bg, text: label})};
+  });
+  ```
+- **Tiny icons** (`Notification`):
+  ```tsx
+  const icon = createImagePlaceholder(33, 33, {text: 'K'});
+  ```
+- **High-volume / virtualized mocks** (`VirtualList`):
+  Cache generated data URLs in a module-level `Map` keyed by `${height}-${bg}` (or `bg` for fixed sizes) so scrolling through thousands of rows reuses a small set of canvases instead of generating one per row.
+
+## 5. Custom Non-Serializable Prop Mapping Pattern
 
 Storybook URL args cannot serialize React components or JSX elements directly. Always map string keys to components/elements:
 
@@ -74,7 +122,7 @@ prefix: {
 },
 ```
 
-## 5. Standard `argTypes` Table Cleanup Snippet
+## 6. Standard `argTypes` Table Cleanup Snippet
 
 Keep the Storybook Controls panel focused on user-configurable props by hiding base `LibraryProps` and callbacks:
 

@@ -1,6 +1,8 @@
 import type {Meta, StoryObj} from '@storybook/react-vite';
 // import {fn} from 'storybook/test';
 
+import {createImagePlaceholder} from '@/internal/image-placeholder';
+
 import type {Props} from './Picture.tsx';
 import {Picture} from './Picture.tsx';
 
@@ -9,7 +11,6 @@ const meta = {
     component: Picture,
     parameters: {
         layout: 'centered',
-        chromatic: {disableSnapshot: true},
     },
     args: {},
     argTypes: {
@@ -40,13 +41,13 @@ export const Primary: Story = {
         return <Picture {...args} />;
     },
     args: {
-        src: 'https://picsum.photos/300/333',
+        src: createImagePlaceholder(300, 333),
         width: 300,
         height: 333,
         alt: 'Image description',
         sources: [
             {
-                src: 'https://picsum.photos/600/666',
+                src: createImagePlaceholder(600, 666),
                 mediaCondition: '(orientation: portrait)',
             },
         ],
@@ -61,7 +62,7 @@ export const Responsive: Story = {
         return <Picture {...args} />;
     },
     args: {
-        src: 'https://picsum.photos/999/666',
+        src: createImagePlaceholder(999, 666),
         width: 999,
         height: 666,
         alt: 'Image description',

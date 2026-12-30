@@ -44,6 +44,7 @@ koval-ui/
 │   │   ├── Actions/          # Shared action buttons & action tree primitives
 │   │   ├── hooks/            # SSR-safe hooks (useInternalId, useInternalRef, useSafeLayoutEffect, etc.)
 │   │   ├── Icons/            # Internal SVG icon components (*.svg?react)
+│   │   ├── image-placeholder/# Deterministic canvas placeholder images for stories (createImagePlaceholder)
 │   │   ├── inputs/           # Shared input prop types, validation hooks, and CSS state selectors
 │   │   ├── LibraryAPI/       # Base component prop types (LibraryProps, DataAttributes)
 │   │   ├── locale/           # Intl, locale, currency, country, and unit utilities
@@ -141,6 +142,7 @@ Every public component under `src/lib/<ComponentName>/` follows a consistent str
   - Scoped styles driven by `--kg-*` variables and local `--*` custom properties.
 - **`<ComponentName>.stories.tsx`**:
   - Storybook 10 CSF3 format (`import type {Meta, StoryObj} from '@storybook/react-vite';` and `import {fn} from 'storybook/test';`).
+  - Use `createImagePlaceholder` from `@/internal/image-placeholder` for placeholder images instead of external URLs (such as `picsum.photos`) so stories stay offline-safe and Chromatic-deterministic.
 - **`<ComponentName>.mdx`**:
   - Storybook docs page using `@storybook/addon-docs/blocks` (`Meta`, `Markdown`, `Primary`, `ArgTypes`).
 - **`<ComponentName>.test.tsx`**:

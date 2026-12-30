@@ -3,6 +3,7 @@ import {fn} from 'storybook/test';
 
 import {P, H2} from '@/lib';
 import {IconFile, CloudUpload} from '@/internal/Icons';
+import {createImagePlaceholder} from '@/internal/image-placeholder';
 
 import {Card} from './Card.tsx';
 
@@ -54,7 +55,7 @@ const meta = {
             options: ['noHeaderImage', 'withHeaderImage'], // An array of serializable values
             mapping: {
                 noHeaderImage: undefined,
-                withHeaderImage: 'https://picsum.photos/999/999',
+                withHeaderImage: createImagePlaceholder(999, 999),
             }, // Maps serializable option values to complex arg values
             control: {
                 type: 'radio', // Type 'select' is automatically inferred when 'options' is defined

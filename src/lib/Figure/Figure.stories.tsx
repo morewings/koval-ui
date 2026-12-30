@@ -2,6 +2,7 @@ import type {Meta, StoryObj} from '@storybook/react-vite';
 
 import {Picture} from '@/lib/Picture';
 import {Text, Table} from '@/lib/Text';
+import {createImagePlaceholder} from '@/internal/image-placeholder';
 
 import {Figure} from './Figure.tsx';
 
@@ -41,14 +42,15 @@ const TableElement = (
     </Table>
 );
 
-const PictureComponent = <Picture width={666} height={332} src="https://picsum.photos/666/333" />;
+const PictureComponent = (
+    <Picture width={666} height={332} src={createImagePlaceholder(666, 332)} />
+);
 
 const meta = {
     title: 'Components/Figure',
     component: Figure,
     parameters: {
         layout: 'centered',
-        chromatic: {disableSnapshot: true},
     },
     args: {
         caption: 'This is caption!',

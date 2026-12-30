@@ -77,6 +77,6 @@ Two distinct MCP servers are available when working on Koval UI docs and stories
   ```
   Executes all stories in `vitest.config.ts` (`project: 'storybook'`), except stories opted out with `tags: ['!test']`.
 - **Visual regression (`chromatic`)**:
-  `.github/workflows/visual-testing.yml` builds `build:docs` and uploads changed stories to Chromatic (`--only-changed`). Keep all story dates, numbers, and Faker datasets deterministic (seeded).
+  `.github/workflows/visual-testing.yml` builds `build:docs` and uploads changed stories to Chromatic (`--only-changed`). Keep all story dates, numbers, and Faker datasets deterministic (seeded), and use `createImagePlaceholder` from `@/internal/image-placeholder` instead of external image URLs (such as `picsum.photos`) so Chromatic snapshots stay enabled and deterministic.
 
 For details on `.storybook/main.ts`, `.storybook/preview.tsx`, `.storybook/manager.ts`, and the custom Theme Playground addon in `src/env/theme-playground/`, read [storybook-architecture.md](./references/storybook-architecture.md).
