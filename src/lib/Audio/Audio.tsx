@@ -144,7 +144,7 @@ export const Audio = forwardRef<HTMLAudioElement, Props>(
 
         const {handleSetTime, currentTime} = useTime({embedRef, playMode, sourceSignature});
 
-        const {volume, handleSetVolume, muted, handleToggleMuted} = useSound({
+        const {volume, handleSetVolume, muted, handleToggleMuted, canAdjustVolume} = useSound({
             embedRef,
             mutedProp: false,
         });
@@ -197,18 +197,21 @@ export const Audio = forwardRef<HTMLAudioElement, Props>(
                                         <IconVolume className={classes.volumeIcon} />
                                     )}
                                 </button>
-                                <input
-                                    min={0}
-                                    max={1}
-                                    step={0.01}
-                                    type="range"
-                                    value={muted ? 0 : volume}
-                                    onChange={handleSetVolume}
-                                    className={classNames(
-                                        rangeInputClasses.range,
-                                        classes.volumeInput
-                                    )}
-                                />
+                                {canAdjustVolume && (
+                                    <input
+                                        min={0}
+                                        max={1}
+                                        step={0.01}
+                                        type="range"
+                                        name="volume"
+                                        value={muted ? 0 : volume}
+                                        onChange={handleSetVolume}
+                                        className={classNames(
+                                            rangeInputClasses.range,
+                                            classes.volumeInput
+                                        )}
+                                    />
+                                )}
                             </div>
                         </div>
                         <div className={classes.control}>

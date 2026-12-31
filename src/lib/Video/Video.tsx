@@ -227,7 +227,10 @@ export const Video = forwardRef<HTMLVideoElement, Props>(
 
         const {isFullScreen, handleFullscreen} = useFullscreen(embedRef);
 
-        const {volume, handleSetVolume, muted, handleToggleMuted} = useSound({embedRef, mutedProp});
+        const {volume, handleSetVolume, muted, handleToggleMuted, canAdjustVolume} = useSound({
+            embedRef,
+            mutedProp,
+        });
 
         const {handleSetTime, currentTime} = useTime({embedRef, playMode, sourceSignature});
 
@@ -344,19 +347,21 @@ export const Video = forwardRef<HTMLVideoElement, Props>(
                                     <button className={classes.button} onClick={handleToggleMuted}>
                                         <IconToggleVolume className={classes.icon} />
                                     </button>
-                                    <input
-                                        type="range"
-                                        name="volume"
-                                        min={0}
-                                        max={1}
-                                        step={0.01}
-                                        value={muted ? 0 : volume}
-                                        onChange={handleSetVolume}
-                                        className={classNames(
-                                            rangeInputClasses.range,
-                                            classes.range
-                                        )}
-                                    />
+                                    {canAdjustVolume && (
+                                        <input
+                                            type="range"
+                                            name="volume"
+                                            min={0}
+                                            max={1}
+                                            step={0.01}
+                                            value={muted ? 0 : volume}
+                                            onChange={handleSetVolume}
+                                            className={classNames(
+                                                rangeInputClasses.range,
+                                                classes.range
+                                            )}
+                                        />
+                                    )}
                                 </fieldset>
                                 {enablePictureInPicture && (
                                     <button className={classes.button} onClick={handlePip}>

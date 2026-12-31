@@ -139,17 +139,20 @@
     flex-direction: column;
     flex-grow: 1;
     height: calc(var(--kg-size-unit) * 12);
+    min-width: 0;
     padding-right: calc(var(--kg-size-unit) * 4);
 
     .control {
         align-items: center;
         display: flex;
+        gap: calc(var(--kg-size-unit) * 2);
         height: 50%;
     }
 }
 
 .time {
     color: var(--kg-color-re);
+    flex-shrink: 0;
     font-variant-numeric: tabular-nums;
     font-weight: var(--kg-font-weight-bold);
 }
@@ -162,23 +165,27 @@
 
 .volume-control {
     align-items: center;
-    display: none;
+    display: flex;
     gap: calc(var(--kg-size-unit) * 2);
     margin-left: auto;
-    width: calc(var(--kg-size-unit) * 24);
-
-    @media (--viewport-sm) {
-        display: flex;
-    }
+    min-width: 0;
 
     & .volume-input {
         --track-color: var(--kg-color-re);
 
-        width: 100%;
+        flex: 0 1 calc(var(--kg-size-unit) * 18);
+        min-width: 0;
+        width: calc(var(--kg-size-unit) * 18);
+
+        /* Hide volume slider on touch-primary devices (smartphones/tablets) that use hardware volume controls */
+        @media (--device-touch) {
+            display: none;
+        }
     }
 
     & .muted-button {
         cursor: pointer;
+        flex-shrink: 0;
     }
 
     & .volume-icon {
