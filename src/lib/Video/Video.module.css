@@ -269,12 +269,12 @@
         --track-color: var(--kg-background-000);
         --thumb-color: var(--kg-color-do);
 
-        /* Don't display volume control on mobile devices (aka small screens). Device settings should be used instead */
-        display: none;
+        display: block;
         width: calc(var(--kg-size-unit) * 16);
 
-        @media (--viewport-sm) {
-            display: block;
+        /* Hide volume slider on touch-primary devices (smartphones/tablets) that use hardware volume controls */
+        @media (--device-touch) {
+            display: none;
         }
     }
 }

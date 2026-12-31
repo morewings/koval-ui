@@ -8,3 +8,9 @@ export {useLoadingState} from './useLoadingState.ts';
 export {getFormattedTime} from './getFormattedTime.ts';
 export {useTime} from './useTime.ts';
 export {useSound} from './useSound.ts';
+export {
+    TOUCH_DEVICE_MEDIA_QUERY,
+    isMediaVolumeWritable,
+    resetMediaVolumeWritableCache,
+    useCanAdjustVolume,
+} from './useCanAdjustVolume.ts';

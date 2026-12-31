@@ -1,3 +1,5 @@
+@import url("@/lib/Layout/customMedia.css");
+
 .range {
     --track-height: calc(var(--kg-size-unit) / 3);
     --slider-height: calc(var(--kg-size-unit) * 2);
@@ -7,6 +9,12 @@
     --thumb-color-active: var(--kg-background-000);
 
     filter: drop-shadow(var(--kg-text-shadow));
+
+    @media (--device-touch) {
+        --slider-height: calc(var(--kg-size-unit) * 3);
+
+        height: var(--slider-height);
+    }
 
     &::-moz-range-track {
         background: var(--track-color);
@@ -36,6 +44,7 @@
     &::-moz-range-thumb {
         background-color: var(--thumb-color);
         border: none;
+        border-radius: 50%;
         cursor: grab;
         height: var(--slider-height);
         transition: background-color var(--kg-time-sm) ease-in-out;

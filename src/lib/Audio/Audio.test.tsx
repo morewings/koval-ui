@@ -1,8 +1,12 @@
 import {createRef} from 'react';
-import {afterEach, describe, expect, test, vi} from 'vitest';
-import {page} from 'vitest/browser';
+import {afterEach, beforeEach, describe, expect, test, vi} from 'vitest';
+import {page, userEvent} from 'vitest/browser';
 
 import {libraryAPITestCase} from '@/internal/LibraryAPI/libraryAPITestCase.tsx';
+import {
+    TOUCH_DEVICE_MEDIA_QUERY,
+    resetMediaVolumeWritableCache,
+} from '@/internal/MediaEmbeds/useCanAdjustVolume.ts';
 
 import {Audio} from './Audio.tsx';
 
@@ -20,8 +24,13 @@ const _assertAudioSourceExclusivity = () => (
 void _assertAudioSourceExclusivity;
 
 describe('Audio', () => {
+    beforeEach(() => {
+        resetMediaVolumeWritableCache();
+    });
+
     afterEach(() => {
         vi.restoreAllMocks();
+        resetMediaVolumeWritableCache();
     });
 
     libraryAPITestCase(Audio, 'Audio', {
@@ -95,5 +104,64 @@ describe('Audio', () => {
         expect(container.querySelector('audio')?.hasAttribute('src')).toBe(false);
         expect(container.querySelector('source')?.getAttribute('src')).toBe('/audio/second.ogg');
         expect(container.querySelector('[class*="text"]')?.textContent).toBe('second.ogg');
+    });
+
+    test('renders volume slider and mute button on narrow desktop viewports', async () => {
+        await page.viewport(360, 640);
+        const {container} = await page.render(<Audio src="/audio/track.mp3" />);
+        const volumeInput = container.querySelector('input[name="volume"]');
+        const muteButton = container.querySelector('[class*="muted-button"]');
+
+        expect(volumeInput).not.toBeNull();
+        expect(muteButton).not.toBeNull();
+        await expect.element(volumeInput as HTMLElement).toBeVisible();
+        await expect.element(muteButton as HTMLElement).toBeVisible();
+    });
+
+    test('omits volume slider but keeps mute toggle on touch-primary devices', async () => {
+        const originalMatchMedia = window.matchMedia.bind(window);
+        vi.spyOn(window, 'matchMedia').mockImplementation((query: string) => {
+            if (query === TOUCH_DEVICE_MEDIA_QUERY) {
+                return {
+                    matches: true,
+                    media: query,
+                    addEventListener: () => {},
+                    removeEventListener: () => {},
+                } as unknown as MediaQueryList;
+            }
+            return originalMatchMedia(query);
+        });
+
+        const {container} = await page.render(<Audio src="/audio/track.mp3" />);
+        const audio = container.querySelector('audio')!;
+        const muteButton = container.querySelector('[class*="muted-button"]') as HTMLButtonElement;
+
+        expect(container.querySelector('input[name="volume"]')).toBeNull();
+        expect(muteButton).not.toBeNull();
+        expect(audio.muted).toBe(false);
+
+        await userEvent.click(muteButton);
+        expect(audio.muted).toBe(true);
+    });
+
+    test('omits volume slider but keeps mute toggle when media volume is read-only', async () => {
+        const originalCreateElement = document.createElement.bind(document);
+        vi.spyOn(document, 'createElement').mockImplementation(((tagName: string) => {
+            const element = originalCreateElement(tagName);
+            if (tagName === 'audio') {
+                Object.defineProperty(element, 'volume', {
+                    get: () => 1,
+                    set: () => {},
+                    configurable: true,
+                });
+            }
+            return element;
+        }) as typeof document.createElement);
+
+        const {container} = await page.render(<Audio src="/audio/track.mp3" />);
+        const muteButton = container.querySelector('[class*="muted-button"]');
+
+        expect(container.querySelector('input[name="volume"]')).toBeNull();
+        expect(muteButton).not.toBeNull();
     });
 });
