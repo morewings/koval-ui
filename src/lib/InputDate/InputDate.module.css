@@ -24,6 +24,14 @@
     width: var(--toggle-width);
 }
 
+.toggle:has(.input:--readOnlySelector) {
+    cursor: default;
+}
+
+.toggle:has(.input:--disabledSelector) {
+    cursor: not-allowed;
+}
+
 .icon {
     color: var(--kg-color-sol);
     cursor: pointer;
@@ -48,10 +56,19 @@
     &:--disabledSelector {
         cursor: not-allowed;
     }
+
+    &:--readOnlySelector {
+        cursor: default;
+    }
 }
 
 .input:--disabledSelector + .icon {
     color: var(--kg-background-100);
+    cursor: not-allowed;
+}
+
+.input:--readOnlySelector + .icon {
+    cursor: default;
 }
 
 .input:--focusSelector + .icon {
@@ -95,11 +112,10 @@
     border-color: var(--kg-color-re);
 }
 
-.toggle:has(.input:--readOnlySelector) + .label:hover,
-.toggle:has(.input:--readOnlySelector:hover) + .label,
-.toggle:has(.input:--readOnlySelector:focus) + .label {
+.toggle:has(.input:--readOnlySelector) + .label {
     background-color: var(--kg-color-mi);
-    border: var(--kg-border-width-300) solid var(--kg-color-do);
+    border-color: var(--kg-color-do);
+    cursor: text;
     user-select: all;
 }
 
@@ -116,7 +132,7 @@
 }
 
 .wrapper:hover {
-    & .input:not(:--disabledSelector) + .icon {
+    & .input:not(:--disabledSelector, :--readOnlySelector) + .icon {
         color: var(--kg-color-re);
     }
 
