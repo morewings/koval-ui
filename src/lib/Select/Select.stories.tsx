@@ -167,3 +167,35 @@ Controlled.parameters = {
         },
     },
 };
+
+export const Grouped: Story = {
+    name: 'Groups and disabled options',
+    render: args => {
+        return (
+            <Select {...args}>
+                <optgroup label="Ukraine">
+                    <option value="kyiv">Kyiv</option>
+                    <option value="lviv">Lviv</option>
+                    <option value="odesa" disabled>
+                        Odesa (unavailable)
+                    </option>
+                </optgroup>
+                <optgroup label="Europe">
+                    <option value="warsaw">Warsaw</option>
+                    <option value="prague">Prague</option>
+                    <option value="vienna">Vienna</option>
+                </optgroup>
+            </Select>
+        );
+    },
+    args: {
+        defaultValue: 'kyiv',
+    },
+    argTypes: {
+        value: {
+            table: {
+                disable: true,
+            },
+        },
+    },
+};
