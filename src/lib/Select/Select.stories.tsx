@@ -1,5 +1,5 @@
 import type {Meta, StoryObj} from '@storybook/react-vite';
-import {fn} from 'storybook/test';
+import {expect, fn} from 'storybook/test';
 import {type ChangeEvent, useCallback, useState} from 'react';
 
 import {validationControl} from '@/internal/inputs/storybook/validationControl.ts';
@@ -98,6 +98,31 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
+const isSelectOpen = (select: HTMLSelectElement) => {
+    try {
+        return select.matches(':open');
+    } catch {
+        return false;
+    }
+};
+
+const openSelect: Story['play'] = async ({args, canvas, userEvent}) => {
+    if (args.multiple) {
+        return;
+    }
+    const select = canvas.getByRole('combobox') as HTMLSelectElement;
+    await userEvent.click(select);
+    await expect(select).toHaveFocus();
+    if (!isSelectOpen(select) && typeof select.showPicker === 'function') {
+        try {
+            select.showPicker();
+        } catch {
+            // HTMLSelectElement.showPicker() requires transient user activation
+            // in environments dispatching only synthetic events (e.g. headless Vitest).
+        }
+    }
+};
+
 export const Primary: Story = {
     name: 'Non-controlled',
     render: args => {
@@ -122,6 +147,7 @@ export const Primary: Story = {
             },
         },
     },
+    play: openSelect,
 };
 
 export const Controlled: Story = {
@@ -145,51 +171,8 @@ export const Controlled: Story = {
             </Select>
         );
     },
-};
-
-Controlled.args = {
-    value: 'Option 2',
-};
-
-Controlled.argTypes = {
-    value: {
-        table: {
-            disable: true,
-        },
-    },
-};
-
-Controlled.parameters = {
-    docs: {
-        source: {
-            language: 'tsx',
-            type: 'code',
-        },
-    },
-};
-
-export const Grouped: Story = {
-    name: 'Groups and disabled options',
-    render: args => {
-        return (
-            <Select {...args}>
-                <optgroup label="Ukraine">
-                    <option value="kyiv">Kyiv</option>
-                    <option value="lviv">Lviv</option>
-                    <option value="odesa" disabled>
-                        Odesa (unavailable)
-                    </option>
-                </optgroup>
-                <optgroup label="Europe">
-                    <option value="warsaw">Warsaw</option>
-                    <option value="prague">Prague</option>
-                    <option value="vienna">Vienna</option>
-                </optgroup>
-            </Select>
-        );
-    },
     args: {
-        defaultValue: 'kyiv',
+        value: 'Option 2',
     },
     argTypes: {
         value: {
@@ -198,4 +181,46 @@ export const Grouped: Story = {
             },
         },
     },
+    parameters: {
+        docs: {
+            source: {
+                language: 'tsx',
+                type: 'code',
+            },
+        },
+    },
+    play: openSelect,
+};
+
+export const Grouped: Story = {
+    name: 'Groups and disabled options',
+    render: args => {
+        return (
+            <Select {...args}>
+                <optgroup label="Sour Route">
+                    <option value="royal-hawaiian">Royal Hawaiian</option>
+                    <option value="miami-peach">Miami Peach</option>
+                    <option value="guadelupe" disabled>
+                        Guadelupe (unavailable)
+                    </option>
+                </optgroup>
+                <optgroup label="Highball Route">
+                    <option value="rosarita">Rosarita</option>
+                    <option value="morning-glory">Morning Glory</option>
+                    <option value="sherry-cobbler">Sherry Cobbler</option>
+                </optgroup>
+            </Select>
+        );
+    },
+    args: {
+        defaultValue: 'royal-hawaiian',
+    },
+    argTypes: {
+        value: {
+            table: {
+                disable: true,
+            },
+        },
+    },
+    play: openSelect,
 };
