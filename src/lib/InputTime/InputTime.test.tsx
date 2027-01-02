@@ -6,7 +6,7 @@ import {page, userEvent} from 'vitest/browser';
 import {Button} from '@/lib/Button';
 import {Form} from '@/lib/Form';
 import iconClasses from '@/internal/Icons/Icon.module.css';
-import {ValidationState} from '@/internal/inputs';
+import {timeout, ValidationState} from '@/internal/inputs';
 import {libraryAPITestCase} from '@/internal/LibraryAPI/libraryAPITestCase.tsx';
 
 import {InputTime} from './InputTime.tsx';
@@ -188,6 +188,99 @@ describe('InputTime', () => {
 
         await userEvent.click(getByRole('button', {name: 'Reset'}));
         await expect.element(startInput).toHaveValue('09:00');
+        expect(endEl.validationMessage).toBe('');
+        expect(endEl.checkValidity()).toBe(true);
         await expect.poll(() => container.querySelector(`svg.${iconClasses.error}`)).toBeNull();
+
+        await userEvent.click(getByRole('button', {name: 'Save'}));
+        expect(handleSubmit).toHaveBeenCalledTimes(2);
+        expect(handleSubmit.mock.calls[1][1]).toEqual({start: '09:00', end: '10:00'});
+    });
+
+    test('resets value and validation icon inside a native HTML form', async () => {
+        const {container, getByLabelText, getByRole} = await page.render(
+            <form>
+                <InputTime
+                    aria-label="Native time"
+                    name="nativeTime"
+                    defaultValue="08:30"
+                    required
+                />
+                <button type="reset">Reset</button>
+            </form>
+        );
+        const input = getByLabelText('Native time');
+
+        await userEvent.fill(input, '14:15');
+        expect(container.querySelector(`svg.${iconClasses.valid}`)).not.toBeNull();
+
+        await userEvent.click(getByRole('button', {name: 'Reset'}));
+        await expect.element(input).toHaveValue('08:30');
+        await expect.poll(() => container.querySelector(`svg.${iconClasses.valid}`)).toBeNull();
+    });
+
+    test('clears invalid error icon on reset inside a native HTML form', async () => {
+        const {container, getByRole} = await page.render(
+            <form>
+                <InputTime aria-label="Required time" name="requiredTime" required />
+                <button type="submit">Send</button>
+                <button type="reset">Reset</button>
+            </form>
+        );
+
+        await userEvent.click(getByRole('button', {name: 'Send'}));
+        expect(container.querySelector(`svg.${iconClasses.error}`)).not.toBeNull();
+
+        await userEvent.click(getByRole('button', {name: 'Reset'}));
+        await expect.poll(() => container.querySelector(`svg.${iconClasses.error}`)).toBeNull();
+    });
+
+    test('preserves value and validation state when form reset is prevented', async () => {
+        const {container, getByLabelText, getByRole} = await page.render(
+            <Form onReset={event => event.preventDefault()}>
+                <InputTime
+                    aria-label="Prevented time"
+                    name="preventedTime"
+                    defaultValue="08:00"
+                    required
+                />
+                <Button type="reset">Reset</Button>
+            </Form>
+        );
+        const input = getByLabelText('Prevented time');
+
+        await userEvent.fill(input, '15:45');
+        await userEvent.click(getByRole('button', {name: 'Reset'}));
+
+        await expect.element(input).toHaveValue('15:45');
+        expect(container.querySelector(`svg.${iconClasses.valid}`)).not.toBeNull();
+    });
+
+    test('ignores stale async validation results after Form reset', async () => {
+        const asyncValidator = async (value: unknown) =>
+            value === '13:13' ? 'Slot unavailable' : '';
+
+        const {container, getByLabelText, getByRole} = await page.render(
+            <Form>
+                <InputTime
+                    aria-label="Async reset time"
+                    name="asyncTime"
+                    defaultValue="08:00"
+                    validation={asyncValidator}
+                />
+                <Button type="reset">Reset</Button>
+            </Form>
+        );
+        const input = getByLabelText('Async reset time');
+
+        await userEvent.fill(input, '13:13');
+        expect(container.querySelector(`svg.${iconClasses.loading}`)).not.toBeNull();
+
+        await userEvent.click(getByRole('button', {name: 'Reset'}));
+        await expect.poll(() => container.querySelector(`svg.${iconClasses.loading}`)).toBeNull();
+
+        await timeout(1200);
+        expect((input.element() as HTMLInputElement).validationMessage).toBe('');
+        expect(container.querySelector(`svg.${iconClasses.error}`)).toBeNull();
     });
 });

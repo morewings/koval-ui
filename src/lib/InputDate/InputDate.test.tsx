@@ -6,7 +6,7 @@ import {page, userEvent} from 'vitest/browser';
 import {Button} from '@/lib/Button';
 import {Form} from '@/lib/Form';
 import iconClasses from '@/internal/Icons/Icon.module.css';
-import {ValidationState} from '@/internal/inputs';
+import {timeout, ValidationState} from '@/internal/inputs';
 import {libraryAPITestCase} from '@/internal/LibraryAPI/libraryAPITestCase.tsx';
 
 import {InputDate} from './InputDate.tsx';
@@ -203,6 +203,132 @@ describe('InputDate', () => {
 
         await userEvent.click(getByRole('button', {name: 'Reset'}));
         await expect.element(page.elementLocator(inputEl)).toHaveValue('2026-09-01');
+        expect(
+            (container.querySelector(`label.${dateClasses.label}`) as HTMLLabelElement).textContent
+        ).toBe('2026-09-01');
         await expect.poll(() => container.querySelector(`svg.${iconClasses.valid}`)).toBeNull();
+    });
+
+    test('restores placeholder when cleared or reset and clears custom validity on Form reset', async () => {
+        const handleSubmit = vi.fn();
+        const validator = (value: unknown) => (value === '2026-01-01' ? 'Holiday unavailable' : '');
+
+        const {container, getByRole} = await page.render(
+            <Form onSubmit={handleSubmit}>
+                <InputDate
+                    aria-label="Booking date"
+                    name="bookingDate"
+                    placeholder="Pick a date"
+                    validation={validator}
+                />
+                <Button type="submit">Save</Button>
+                <Button type="reset">Reset</Button>
+            </Form>
+        );
+        const inputEl = container.querySelector('input[type="date"]') as HTMLInputElement;
+        const valueLabel = container.querySelector(
+            `label.${dateClasses.label}`
+        ) as HTMLLabelElement;
+
+        await userEvent.fill(page.elementLocator(inputEl), '2026-01-01');
+        expect(valueLabel.textContent).toBe('2026-01-01');
+        expect(inputEl.validationMessage).toBe('Holiday unavailable');
+        expect(container.querySelector(`svg.${iconClasses.error}`)).not.toBeNull();
+
+        await userEvent.fill(page.elementLocator(inputEl), '');
+        expect(valueLabel.textContent).toBe('Pick a date');
+
+        await userEvent.fill(page.elementLocator(inputEl), '2026-01-01');
+        await userEvent.click(getByRole('button', {name: 'Reset'}));
+
+        await expect.element(page.elementLocator(inputEl)).toHaveValue('');
+        await expect.poll(() => valueLabel.textContent).toBe('Pick a date');
+        expect(inputEl.validationMessage).toBe('');
+        expect(inputEl.checkValidity()).toBe(true);
+        await expect.poll(() => container.querySelector(`svg.${iconClasses.error}`)).toBeNull();
+
+        await userEvent.click(getByRole('button', {name: 'Save'}));
+        expect(handleSubmit).toHaveBeenCalledTimes(1);
+        expect(handleSubmit.mock.calls[0][1]).toEqual({bookingDate: ''});
+    });
+
+    test('resets label and validation icon inside a native HTML form', async () => {
+        const {container, getByRole} = await page.render(
+            <form>
+                <InputDate
+                    aria-label="Native date"
+                    name="nativeDate"
+                    defaultValue="2026-05-01"
+                    required
+                />
+                <button type="reset">Reset</button>
+            </form>
+        );
+        const inputEl = container.querySelector('input[type="date"]') as HTMLInputElement;
+        const valueLabel = container.querySelector(
+            `label.${dateClasses.label}`
+        ) as HTMLLabelElement;
+
+        await userEvent.fill(page.elementLocator(inputEl), '2026-06-15');
+        expect(valueLabel.textContent).toBe('2026-06-15');
+        expect(container.querySelector(`svg.${iconClasses.valid}`)).not.toBeNull();
+
+        await userEvent.click(getByRole('button', {name: 'Reset'}));
+        await expect.element(page.elementLocator(inputEl)).toHaveValue('2026-05-01');
+        await expect.poll(() => valueLabel.textContent).toBe('2026-05-01');
+        await expect.poll(() => container.querySelector(`svg.${iconClasses.valid}`)).toBeNull();
+    });
+
+    test('preserves label and validation state when form reset is prevented', async () => {
+        const {container, getByRole} = await page.render(
+            <Form onReset={event => event.preventDefault()}>
+                <InputDate
+                    aria-label="Prevented date"
+                    name="preventedDate"
+                    defaultValue="2026-05-01"
+                    required
+                />
+                <Button type="reset">Reset</Button>
+            </Form>
+        );
+        const inputEl = container.querySelector('input[type="date"]') as HTMLInputElement;
+        const valueLabel = container.querySelector(
+            `label.${dateClasses.label}`
+        ) as HTMLLabelElement;
+
+        await userEvent.fill(page.elementLocator(inputEl), '2026-07-04');
+        await userEvent.click(getByRole('button', {name: 'Reset'}));
+
+        await expect.element(page.elementLocator(inputEl)).toHaveValue('2026-07-04');
+        expect(valueLabel.textContent).toBe('2026-07-04');
+        expect(container.querySelector(`svg.${iconClasses.valid}`)).not.toBeNull();
+    });
+
+    test('ignores stale async validation results after Form reset', async () => {
+        const asyncValidator = async (value: unknown) =>
+            value === '2026-12-31' ? 'Date fully booked' : '';
+
+        const {container, getByRole} = await page.render(
+            <Form>
+                <InputDate
+                    aria-label="Async reset date"
+                    name="asyncDate"
+                    defaultValue="2026-05-01"
+                    validation={asyncValidator}
+                />
+                <Button type="reset">Reset</Button>
+            </Form>
+        );
+        const inputEl = container.querySelector('input[type="date"]') as HTMLInputElement;
+
+        await userEvent.fill(page.elementLocator(inputEl), '2026-12-31');
+        expect(container.querySelector(`svg.${iconClasses.loading}`)).not.toBeNull();
+
+        await userEvent.click(getByRole('button', {name: 'Reset'}));
+        await expect.poll(() => container.querySelector(`svg.${iconClasses.loading}`)).toBeNull();
+
+        await timeout(1200);
+        expect(inputEl.validationMessage).toBe('');
+        expect(container.querySelector(`svg.${iconClasses.error}`)).toBeNull();
     });
 });
