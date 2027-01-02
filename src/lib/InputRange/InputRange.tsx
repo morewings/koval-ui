@@ -12,6 +12,7 @@ import {ValidationState, useValidationIcon, useValidation} from '@/internal/inpu
 import {useControllableState} from '@/internal/hooks/useControllableState.ts';
 import {useInternalId} from '@/internal/hooks/useInternalId.ts';
 import {useInternalRef} from '@/internal/hooks/useInternalRef.ts';
+import {NumberDecimal} from '@/lib/Number';
 
 import classes from './InputRange.module.css';
 
@@ -163,9 +164,9 @@ export const InputRange = forwardRef<HTMLInputElement, Props>(
                         </datalist>
                     )}
                 </div>
-                {/* TODO: add htmlFor when CSS vars hook supports it */}
                 <LocalRoot as="output" theme={theme} className={classes.output}>
-                    {displayValue || Number(max) / 2} {scaleUnit}
+                    <NumberDecimal value={displayValue ? Number(displayValue) : Number(max) / 2} />{' '}
+                    {scaleUnit}
                 </LocalRoot>
                 {displayIcon && validity && <ValidationIcon className={classes.validation} />}
             </div>
