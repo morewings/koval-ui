@@ -216,4 +216,55 @@ describe('Select', () => {
         await expect.element(region).toHaveValue('local');
         await expect.poll(() => container.querySelector(`svg.${iconClasses.error}`)).toBeNull();
     });
+
+    test('applies customizable base-select styles modeled on MenuActions for single-select only', async () => {
+        const {container, getByLabelText} = await page.render(
+            <div>
+                <Select aria-label="Modern select" defaultValue="b">
+                    <option value="a">Alpha</option>
+                    <option value="b">Beta</option>
+                    <option value="c" disabled>
+                        Gamma
+                    </option>
+                </Select>
+                <Select aria-label="Multiple select" multiple>
+                    <option value="x">X</option>
+                    <option value="y">Y</option>
+                </Select>
+            </div>
+        );
+
+        const singleSelect = getByLabelText('Modern select').element() as HTMLSelectElement;
+        const multipleSelect = getByLabelText('Multiple select').element() as HTMLSelectElement;
+
+        if (CSS.supports('appearance', 'base-select')) {
+            const singleStyle = getComputedStyle(singleSelect);
+            const multipleStyle = getComputedStyle(multipleSelect);
+            expect(singleStyle.appearance).toBe('base-select');
+            expect(multipleStyle.appearance).not.toBe('base-select');
+
+            const pickerIconStyle = getComputedStyle(singleSelect, '::picker-icon');
+            expect(pickerIconStyle.display).toBe('none');
+
+            const pickerStyle = getComputedStyle(singleSelect, '::picker(select)');
+            expect(pickerStyle.borderRadius).toBe('6px');
+            expect(pickerStyle.borderTopWidth).toBe('3px');
+            expect(pickerStyle.paddingTop).toBe('0px');
+
+            const options = container.querySelectorAll('select[aria-label="Modern select"] option');
+            const firstOptionStyle = getComputedStyle(options[0]);
+            const checkedOptionStyle = getComputedStyle(options[1]);
+            const disabledOptionStyle = getComputedStyle(options[2]);
+
+            expect(firstOptionStyle.borderTopStyle).toBe('none');
+            expect(firstOptionStyle.paddingTop).toBe('12px');
+            expect(firstOptionStyle.fontSize).toBe('14px');
+            expect(firstOptionStyle.fontWeight).toBe('500');
+
+            expect(checkedOptionStyle.borderTopWidth).toBe('1px');
+            expect(getComputedStyle(options[1], '::checkmark').content).toBe('"⬅︎"');
+            expect(disabledOptionStyle.cursor).toBe('not-allowed');
+            expect(disabledOptionStyle.backgroundColor).toBe('rgb(255, 255, 255)');
+        }
+    });
 });
