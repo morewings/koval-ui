@@ -157,7 +157,10 @@
     flex-shrink: 0;
     font-size: var(--kg-font-size-medium);
     font-weight: var(--kg-font-weight-bold);
+    overflow: hidden;
     text-align: right;
+    text-overflow: clip;
+    white-space: nowrap;
     width: calc(var(--output-length) * 1ch);
 }
 
