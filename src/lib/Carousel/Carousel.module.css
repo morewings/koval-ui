@@ -67,6 +67,12 @@
         background: color-mix(in srgb, var(--kg-color-mi) 66%, transparent);
     }
 
+    &:active .icon {
+        left: 2px;
+        position: relative;
+        top: 2px;
+    }
+
     &.left {
         left: 0;
     }
