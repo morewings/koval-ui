@@ -63,7 +63,12 @@ export const InputTime = forwardRef<HTMLInputElement, Props>(
             typeof nativeProps.min === 'string' ||
             typeof nativeProps.max === 'string';
 
-        const {validity, setValidity, validateTextual} = useValidation({validation, hasValidators});
+        const {validity, setValidity, validateTextual} = useValidation({
+            validation,
+            hasValidators,
+            inputRef,
+            form: nativeProps.form,
+        });
 
         useRevalidateOnFormChange(inputRef, validateTextual, revalidateOnFormChange);
         useExternalValidation({errorMessage, inputRef, setValidity, validation});

@@ -422,21 +422,34 @@ describe('useValidation & input validation hooks', () => {
         expect(spyWith).toHaveBeenCalledTimes(callsBeforeUnmount);
     });
 
-    test('resets validity back to pristine when parent Form resets', async () => {
+    test('resets validity back to pristine and clears custom validity when parent Form resets', async () => {
+        const validator = (value: unknown) => (value === 'bad' ? 'Invalid value' : '');
         const {getByLabelText, getByTestId, getByRole} = await page.render(
             <Form>
-                <TextualHarness label="Name" name="name" hasValidators required />
+                <TextualHarness
+                    label="Name"
+                    name="name"
+                    defaultValue="Kyiv"
+                    hasValidators
+                    validation={validator}
+                    required
+                />
                 <button type="reset">Reset</button>
             </Form>
         );
 
         const input = getByLabelText('Name');
+        const inputEl = input.element() as HTMLInputElement;
         const state = getByTestId('Name-state');
 
-        await userEvent.type(input, 'Kyiv');
-        await expect.element(state).toHaveTextContent(ValidationState.valid);
+        await userEvent.clear(input);
+        await userEvent.type(input, 'bad');
+        await expect.element(state).toHaveTextContent(ValidationState.error);
+        expect(inputEl.validationMessage).toBe('Invalid value');
 
         await userEvent.click(getByRole('button', {name: 'Reset'}));
         await expect.element(state).toHaveTextContent(ValidationState.pristine);
+        expect(inputEl.validity.customError).toBe(false);
+        expect(inputEl.validationMessage).toBe('');
     });
 });

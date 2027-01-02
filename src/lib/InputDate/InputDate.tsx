@@ -1,5 +1,4 @@
 import type {ChangeEvent, FocusEvent} from 'react';
-import {useRef} from 'react';
 import {forwardRef, useCallback} from 'react';
 import classNames from 'classnames';
 
@@ -15,6 +14,7 @@ import {
 } from '@/internal/inputs';
 import {useInternalId} from '@/internal/hooks/useInternalId.ts';
 import {useInternalRef} from '@/internal/hooks/useInternalRef.ts';
+import {useSyncedState} from '@/internal/hooks/useSyncedState.ts';
 
 import classes from './InputDate.module.css';
 
@@ -35,6 +35,9 @@ export type Props = DataAttributes &
          */
         max?: string;
     };
+
+const toDateString = (rawValue: Props['value'] | Props['defaultValue']) =>
+    rawValue !== undefined ? String(rawValue) : '';
 
 /**
  * @see https://koval.support/docs/inputs
@@ -61,33 +64,52 @@ export const InputDate = forwardRef<HTMLInputElement, Props>(
         },
         ref
     ) => {
+        const id = useInternalId(idProp);
+        const inputRef = useInternalRef(ref);
+
+        const isControlled = value !== undefined;
+        const [uncontrolledValue, setUncontrolledValue] = useSyncedState(
+            defaultValue,
+            toDateString
+        );
+        const displayValue = isControlled ? toDateString(value) : uncontrolledValue;
+
         const hasValidators =
             Boolean(validation) ||
             Boolean(nativeProps.required) ||
             typeof nativeProps.min === 'string' ||
             typeof nativeProps.max === 'string';
 
-        const id = useInternalId(idProp);
-        const labelRef = useRef<HTMLLabelElement>(null);
+        const handleFormReset = useCallback(
+            (inputElement: HTMLInputElement) => {
+                if (!isControlled) {
+                    setUncontrolledValue(inputElement.value);
+                }
+            },
+            [isControlled, setUncontrolledValue]
+        );
 
-        const {validateTextual, validity, setValidity} = useValidation({validation, hasValidators});
-
-        const inputRef = useInternalRef(ref);
+        const {validateTextual, validity, setValidity} = useValidation({
+            validation,
+            hasValidators,
+            inputRef,
+            form: nativeProps.form,
+            onFormReset: handleFormReset,
+        });
 
         useExternalValidation({errorMessage, inputRef, setValidity, validation});
         useRevalidateOnFormChange(inputRef, validateTextual, revalidateOnFormChange);
 
         const ValidationIcon = useValidationIcon(validity);
 
-        const displayValue = (value ?? defaultValue) as string;
         const handleChange = useCallback(
             (event: ChangeEvent<HTMLInputElement>) => {
-                onChange(event);
-                if (labelRef?.current) {
-                    labelRef.current.innerText = event.target.value;
+                if (!isControlled) {
+                    setUncontrolledValue(event.target.value);
                 }
+                onChange(event);
             },
-            [onChange]
+            [isControlled, onChange, setUncontrolledValue]
         );
 
         const handleInvalid = useCallback(() => {
@@ -148,7 +170,7 @@ export const InputDate = forwardRef<HTMLInputElement, Props>(
                         <IconCalendar />
                     </label>
                 </div>
-                <label htmlFor={id} className={classes.label} ref={labelRef}>
+                <label htmlFor={id} className={classes.label}>
                     {displayValue || placeholder}
                 </label>
                 {displayIcon && validity && <ValidationIcon className={classes.validity} />}

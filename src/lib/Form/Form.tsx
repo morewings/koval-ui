@@ -104,8 +104,10 @@ const Form = forwardRef<HTMLFormElement, Props>(
         const handleReset = useCallback(
             (event: ChangeEvent<HTMLFormElement>) => {
                 const formState = getFormState(event.currentTarget);
-                markAsPristine();
                 onReset(event, formState);
+                if (!event.isDefaultPrevented()) {
+                    markAsPristine();
+                }
             },
             [getFormState, onReset, markAsPristine]
         );

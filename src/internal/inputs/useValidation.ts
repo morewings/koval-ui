@@ -1,46 +1,57 @@
-import type {Dispatch, FormEvent, SetStateAction} from 'react';
-import {useCallback, useMemo, useState} from 'react';
+import type {Dispatch, FormEvent, MutableRefObject, SetStateAction} from 'react';
+import {useCallback, useMemo, useRef, useState} from 'react';
 import AwesomeDebouncePromise from 'awesome-debounce-promise';
 
 import type {ValidationProps, ValidatorFn} from './ValidationProps.ts';
 import {ValidationState} from './ValidationProps.ts';
 import {defaultValidator} from './defaultValidator.ts';
+import type {FormControlElement} from './useHandleFormReset.ts';
 import {useHandleFormReset} from './useHandleFormReset.ts';
 import {getFormState} from './getFormState.ts';
 
 type InputMode = 'interactive' | 'textual';
 
-const getValue = <TEvent extends FormEvent, TElement extends HTMLInputElement>(
+type UseValidationOptions<TElement extends FormControlElement> = ValidationProps & {
+    hasValidators: boolean;
+    inputRef?: MutableRefObject<TElement | null>;
+    form?: string;
+    onFormReset?: (inputElement: TElement) => void;
+};
+
+const getValue = <TEvent extends FormEvent, TElement extends FormControlElement>(
     event: TEvent,
     mode: InputMode
 ) => {
     return mode === 'interactive'
-        ? (event.target as TElement).checked
+        ? (event.target as HTMLInputElement).checked
         : (event.target as TElement).value;
 };
 
-const useValidatorFn = <TEvent extends FormEvent, TElement extends HTMLInputElement>({
+const useValidatorFn = <TEvent extends FormEvent, TElement extends FormControlElement>({
     validatorFn,
     reportValidity,
     setValidity,
+    validationRunIdRef,
+    lastTargetRef,
 }: {
     validatorFn: ValidatorFn;
     reportValidity: (event: TEvent) => void;
     setValidity: Dispatch<SetStateAction<keyof typeof ValidationState>>;
+    validationRunIdRef: MutableRefObject<number>;
+    lastTargetRef: MutableRefObject<TElement | null>;
 }) => {
     const createValidatorSync = useCallback(
         (mode: InputMode, event: TEvent) => {
+            const target = event.target as TElement;
+            validationRunIdRef.current += 1;
+            lastTargetRef.current = target;
             const value = getValue(event, mode);
-            const formState = getFormState((event.target as TElement)!.form);
-            const validationError = validatorFn?.(
-                value,
-                (event.target as TElement).validity,
-                formState
-            );
-            (event.target as TElement).setCustomValidity(validationError as string);
+            const formState = getFormState(target.form);
+            const validationError = validatorFn?.(value, target.validity, formState);
+            target.setCustomValidity(validationError as string);
             reportValidity(event);
         },
-        [validatorFn, reportValidity]
+        [validatorFn, reportValidity, validationRunIdRef, lastTargetRef]
     );
 
     const createValidatorExternal = useCallback(() => {}, []);
@@ -52,26 +63,33 @@ const useValidatorFn = <TEvent extends FormEvent, TElement extends HTMLInputElem
 
     const createValidatorAsync = useCallback(
         async (mode: InputMode, event: TEvent) => {
-            (event.target as TElement).setCustomValidity('');
+            const target = event.target as TElement;
+            validationRunIdRef.current += 1;
+            const currentRunId = validationRunIdRef.current;
+            lastTargetRef.current = target;
+            target.setCustomValidity('');
+
             const value = getValue(event, mode);
-            const formState = getFormState((event.target as TElement)!.form);
+            const formState = getFormState(target.form);
             setValidity(ValidationState.inProgress);
+
             let validationError: string;
             try {
-                validationError = await debouncedValidator(
-                    value,
-                    (event.target as TElement).validity,
-                    formState
-                );
+                validationError = await debouncedValidator(value, target.validity, formState);
             } catch (error) {
                 validationError =
                     (error instanceof Error ? error.message : String(error ?? '')) ||
                     ValidationState.error;
             }
-            (event.target as TElement).setCustomValidity(validationError);
+
+            // Ignore stale results if another validation or a form reset happened while awaiting.
+            if (currentRunId !== validationRunIdRef.current) {
+                return;
+            }
+            target.setCustomValidity(validationError);
             reportValidity(event);
         },
-        [setValidity, debouncedValidator, reportValidity]
+        [setValidity, debouncedValidator, reportValidity, validationRunIdRef, lastTargetRef]
     );
 
     return {createValidatorSync, createValidatorAsync, createValidatorExternal};
@@ -100,18 +118,42 @@ const getMode = (validation: ValidationProps['validation']) => {
     return Modes.sync;
 };
 
-export const useValidation = <TEvent extends FormEvent, TElement extends HTMLInputElement>({
+export const useValidation = <
+    TEvent extends FormEvent = FormEvent,
+    TElement extends FormControlElement = HTMLInputElement,
+>({
     validation,
     hasValidators,
-}: ValidationProps & {hasValidators: boolean}) => {
+    inputRef,
+    form,
+    onFormReset,
+}: UseValidationOptions<TElement>) => {
     const validatorFn = createValidatorFn(validation);
     const mode = getMode(validation);
+    const validationRunIdRef = useRef(0);
+    const lastTargetRef = useRef<TElement | null>(null);
 
     const [validity, setValidity] = useState<keyof typeof ValidationState>(
         ValidationState.pristine
     );
 
-    useHandleFormReset(setValidity);
+    const handleValidationReset = useCallback(
+        (inputElement: TElement | null) => {
+            validationRunIdRef.current += 1;
+            if (mode !== Modes.external) {
+                // Fall back to `lastTargetRef` for callers that do not pass `inputRef`.
+                (inputElement ?? lastTargetRef.current)?.setCustomValidity('');
+            }
+        },
+        [mode]
+    );
+
+    useHandleFormReset(setValidity, {
+        inputRef,
+        form,
+        onValidationReset: handleValidationReset,
+        onNativeFormReset: onFormReset,
+    });
 
     const reportValidity = useCallback(
         (event: TEvent) => {
@@ -128,10 +170,15 @@ export const useValidation = <TEvent extends FormEvent, TElement extends HTMLInp
         [hasValidators, validity]
     );
 
-    const {createValidatorAsync, createValidatorSync, createValidatorExternal} = useValidatorFn({
+    const {createValidatorAsync, createValidatorSync, createValidatorExternal} = useValidatorFn<
+        TEvent,
+        TElement
+    >({
         validatorFn,
         reportValidity,
         setValidity,
+        validationRunIdRef,
+        lastTargetRef,
     });
 
     const validateInteractive = useCallback(
