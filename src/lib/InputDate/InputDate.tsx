@@ -49,6 +49,7 @@ export const InputDate = forwardRef<HTMLInputElement, Props>(
             className,
             placeholder = 'YYYY-MM-DD',
             disabled,
+            readOnly,
             value,
             onChange = () => {},
             onFocus = () => {},
@@ -104,12 +105,15 @@ export const InputDate = forwardRef<HTMLInputElement, Props>(
 
         const handleChange = useCallback(
             (event: ChangeEvent<HTMLInputElement>) => {
+                if (readOnly) {
+                    return;
+                }
                 if (!isControlled) {
                     setUncontrolledValue(event.target.value);
                 }
                 onChange(event);
             },
-            [isControlled, onChange, setUncontrolledValue]
+            [isControlled, onChange, readOnly, setUncontrolledValue]
         );
 
         const handleInvalid = useCallback(() => {
@@ -119,13 +123,15 @@ export const InputDate = forwardRef<HTMLInputElement, Props>(
         const handleFocus = useCallback(
             (event: FocusEvent<HTMLInputElement>) => {
                 onFocus(event);
-                try {
-                    event.target.showPicker();
-                } catch {
-                    // showPicker() throws NotAllowedError without transient user activation
+                if (!readOnly) {
+                    try {
+                        event.target.showPicker();
+                    } catch {
+                        // showPicker() throws NotAllowedError without transient user activation
+                    }
                 }
             },
-            [onFocus]
+            [onFocus, readOnly]
         );
         const handleBlur = useCallback(
             (event: FocusEvent<HTMLInputElement>) => {
@@ -136,9 +142,12 @@ export const InputDate = forwardRef<HTMLInputElement, Props>(
 
         const handleInput = useCallback(
             (event: ChangeEvent<HTMLInputElement>) => {
+                if (readOnly) {
+                    return;
+                }
                 validateTextual(event);
             },
-            [validateTextual]
+            [readOnly, validateTextual]
         );
 
         return (
@@ -156,6 +165,7 @@ export const InputDate = forwardRef<HTMLInputElement, Props>(
                         className={classes.input}
                         type="date"
                         disabled={disabled}
+                        readOnly={readOnly}
                         value={value}
                         defaultValue={defaultValue}
                         onChange={handleChange}
@@ -170,7 +180,7 @@ export const InputDate = forwardRef<HTMLInputElement, Props>(
                         <IconCalendar />
                     </label>
                 </div>
-                <label htmlFor={id} className={classes.label}>
+                <label htmlFor={readOnly ? undefined : id} className={classes.label}>
                     {displayValue || placeholder}
                 </label>
                 {displayIcon && validity && <ValidationIcon className={classes.validity} />}

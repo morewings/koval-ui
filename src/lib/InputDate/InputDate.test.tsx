@@ -331,4 +331,75 @@ describe('InputDate', () => {
         expect(inputEl.validationMessage).toBe('');
         expect(container.querySelector(`svg.${iconClasses.error}`)).toBeNull();
     });
+
+    test('supports readOnly state, skips picker, allows copying date text, and submits value in Form', async () => {
+        const handleSubmit = vi.fn();
+        const onFocus = vi.fn();
+        const onBlur = vi.fn();
+        const onChange = vi.fn();
+
+        const {container, getByRole, rerender} = await page.render(
+            <Form onSubmit={handleSubmit}>
+                <InputDate
+                    id="ro-date"
+                    aria-label="ReadOnly date"
+                    name="roDate"
+                    defaultValue="2026-08-24"
+                    readOnly
+                    onFocus={onFocus}
+                    onBlur={onBlur}
+                    onChange={onChange}
+                />
+                <Button type="submit">Save</Button>
+            </Form>
+        );
+        const inputEl = container.querySelector('input[type="date"]') as HTMLInputElement;
+        const valueLabel = container.querySelector(
+            `label.${dateClasses.label}`
+        ) as HTMLLabelElement;
+
+        expect(inputEl.readOnly).toBe(true);
+        expect(inputEl.disabled).toBe(false);
+        expect(valueLabel.hasAttribute('for')).toBe(false);
+        expect(valueLabel.textContent).toBe('2026-08-24');
+
+        const labelStyle = getComputedStyle(valueLabel);
+        expect(labelStyle.userSelect).toBe('all');
+        expect(labelStyle.cursor).toBe('text');
+        expect(labelStyle.borderTopColor).toBe('rgb(227, 160, 117)');
+
+        const showPickerSpy = vi.spyOn(inputEl, 'showPicker').mockImplementation(() => {});
+        inputEl.focus();
+        expect(onFocus).toHaveBeenCalledTimes(1);
+        expect(showPickerSpy).not.toHaveBeenCalled();
+
+        await userEvent.keyboard('{ArrowUp}');
+        expect(inputEl.value).toBe('2026-08-24');
+        expect(onChange).not.toHaveBeenCalled();
+
+        inputEl.blur();
+        expect(onBlur).toHaveBeenCalledTimes(1);
+        expect(onChange).not.toHaveBeenCalled();
+
+        await userEvent.click(valueLabel);
+        expect(window.getSelection()?.toString()).toBe('2026-08-24');
+
+        await userEvent.click(getByRole('button', {name: 'Save'}));
+        expect(handleSubmit).toHaveBeenCalledTimes(1);
+        expect(handleSubmit.mock.calls[0][1]).toEqual({roDate: '2026-08-24'});
+
+        await rerender(
+            <InputDate
+                key="disabled-ro"
+                aria-label="Disabled readOnly date"
+                defaultValue="2026-08-24"
+                disabled
+                readOnly
+            />
+        );
+        const disabledLabel = container.querySelector(
+            `label.${dateClasses.label}`
+        ) as HTMLLabelElement;
+        expect(getComputedStyle(disabledLabel).cursor).toBe('not-allowed');
+    });
 });
